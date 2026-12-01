@@ -3,7 +3,7 @@
 
 main:
   - name: Notes
-    pageRef: /apuntes
+    pageRef: /recursos-fisica-quimica/apuntes
     identifier: apuntes
     weight: 1
     params:
@@ -11,37 +11,37 @@ main:
       overview: 📚 All notes
       emoji: 📚
   - name: 13-14 year-olds
-    pageRef: /apuntes-2eso
+    pageRef: /recursos-fisica-quimica/apuntes/2eso
     parent: apuntes
     weight: 1
     params:
       emoji: 📗
   - name: 14-15 year-olds
-    pageRef: /apuntes-3eso
+    pageRef: /recursos-fisica-quimica/apuntes/3eso
     parent: apuntes
     weight: 2
     params:
       emoji: 📘
   - name: 15-16 year-olds
-    pageRef: /apuntes-4eso
+    pageRef: /recursos-fisica-quimica/apuntes/4eso
     parent: apuntes
     weight: 3
     params:
       emoji: 📙
   - name: 16-17 year-olds
-    pageRef: /apuntes-1bach
+    pageRef: /recursos-fisica-quimica/apuntes/1bach
     parent: apuntes
     weight: 4
     params:
       emoji: 📕
   - name: 17-18 year-olds
-    pageRef: /apuntes-2bach
+    pageRef: /recursos-fisica-quimica/apuntes/2bach
     parent: apuntes
     weight: 5
     params:
       emoji: 📓
   - name: Nomenclature of Chemistry
-    pageRef: /apuntes-formulacion-nomenclatura-quimica
+    pageRef: /recursos-fisica-quimica/apuntes/formulacion-nomenclatura-quimica
     parent: apuntes
     weight: 6
     params:
@@ -59,11 +59,11 @@ main:
     pageRef: /tutoriales/presentacion-informacion
     weight: 2
   - name: 🔗 Online Resources
-    pageRef: /recursos-online
+    pageRef: /enlaces-interes/recursos-online
     identifier: enlaces-interes
     weight: 4
   - name: ✍️ Blog
-    pageRef: /post
+    pageRef: /blog
     weight: 5
   - name: 👥 Team
     pageRef: /equipo

@@ -1,0 +1,7 @@
+{{- $bundle := . -}}
+{{- with .Parent -}}
+  {{- if .Params.topic_bundle -}}
+    {{- $bundle = . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $bundle.Resources -}}

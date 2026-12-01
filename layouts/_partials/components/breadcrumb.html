@@ -12,14 +12,16 @@
 {{ define "breadcrumb" }}
   {{ with .Parent }}
     {{ template "breadcrumb" . }}
-    <li class="breadcrumb-item">
-      <a href="{{ .RelPermalink }}">
-        {{ if .IsHome }}
-          {{ partial "components/breadcrumb-logo" (urlize site.Title) }}
-        {{ else }}
-          {{ .LinkTitle | emojify }}
-        {{ end }}
-      </a>
-    </li>
+    {{ if .RelPermalink }}
+      <li class="breadcrumb-item">
+        <a href="{{ .RelPermalink }}">
+          {{ if .IsHome }}
+            {{ partial "components/breadcrumb-logo" (urlize site.Title) }}
+          {{ else }}
+            {{ .LinkTitle | emojify }}
+          {{ end }}
+        </a>
+      </li>
+    {{ end }}
   {{ end }}
 {{ end }}

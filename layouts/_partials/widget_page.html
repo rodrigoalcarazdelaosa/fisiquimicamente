@@ -27,8 +27,12 @@
 {{ end }}
 
 {{/* Load Hugo Blox */}}
+{{ $blocks := $headless_bundle.Resources.ByType "page" }}
+{{ if $headless_bundle.IsSection }}
+  {{ $blocks = where $headless_bundle.Pages "Params.widget" "!=" nil }}
+{{ end }}
 {{ $foundDivider := false }}
-{{ range $index, $block := where ( $headless_bundle.Resources.ByType "page" ) ".Params.active" "!=" false }}
+{{ range $index, $block := where $blocks ".Params.active" "!=" false }}
   {{ $isDivider := and (not $foundDivider) (in (slice "blank" "markdown") (lower ($block.Params.widget | default "markdown"))) (not (in (slice "💡Consejos" "💡Consells") $block.Params.subtitle)) }}
   {{ partial "functions/parse_block_v1" (dict "page" $ "block" $block "isDivider" $isDivider) }}
   {{ if $isDivider }}{{ $foundDivider = true }}{{ end }}

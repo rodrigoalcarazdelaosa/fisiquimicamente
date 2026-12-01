@@ -10,12 +10,13 @@
 */}}
 
 {{/* Search for an image "*featured*" in post folder */}}
-{{ $resource := (.Resources.ByType "image").GetMatch "*featured*" }}
+{{ $images := (partial "functions/page_resources.html" .).ByType "image" }}
+{{ $resource := $images.GetMatch "*featured*" }}
 {{ if eq $resource nil }}
   {{/* Otherwise fall back the image file specified in front matter */}}
   {{ $filename := .Params.image.filename }}
   {{/* Search in post folder */}}
-  {{ $resource = (.Resources.ByType "image").GetMatch $filename }}
+  {{ $resource = $images.GetMatch $filename }}
   {{/* Otherwise in `assets/media/` folder */}}
   {{ if eq $resource nil }} {{ $resource = resources.GetMatch (path.Join "media" $filename) }} {{ end }}
 {{ end }}

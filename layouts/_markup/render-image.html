@@ -17,7 +17,7 @@
 {{/* Workaround Hugo v0.81 error on Windows when `resources.Get (path.Join "media" <URL>)` */}}
 {{- $img := "" -}}
 {{- if not $is_remote -}}
-  {{- $img = (.Page.Resources.ByType "image").GetMatch $destination -}}
+  {{- $img = ((partial "functions/page_resources.html" .Page).ByType "image").GetMatch $destination -}}
   {{- if not $img -}}
     {{- $img = resources.Get (path.Join "media" $destination) -}}
   {{- end -}}

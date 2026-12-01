@@ -2,6 +2,21 @@
 {{- /* Upstream Hugo bug - RSS dates can be in future: https://github.com/gohugoio/hugo/issues/3918 */ -}}
 {{- $page_context := cond .IsHome site . -}}
 {{- $pages := $page_context.RegularPages -}}
+{{- $link := .Permalink -}}
+{{- $image := .Scratch.Get "og_image" -}}
+{{- $legacy_type := .Params.legacy_feed_type -}}
+{{- if .IsHome -}}
+  {{- $pages = $pages | union (where (where site.Pages "Kind" "section") "Type" "widget_page") -}}
+{{- else if $legacy_type -}}
+  {{- $pages = where site.RegularPages "Type" $legacy_type -}}
+  {{- $link = strings.TrimSuffix "index.xml" $link -}}
+  {{- if ne $legacy_type "slides" -}}
+    {{- $suffix := cond (eq site.Language.Lang "es") "" (printf "-%s" site.Language.Lang) -}}
+    {{- with resources.GetMatch (printf "media/sharing%s.*" $suffix) -}}
+      {{- $image = .Permalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 {{- $limit := site.Config.Services.RSS.Limit -}}
 {{- if ge $limit 1 -}}
   {{- $pages = $pages | first $limit -}}
@@ -10,7 +25,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>{{ if ne .Title site.Title }}{{ with .Title }}{{.}} | {{ end }}{{end}}{{ site.Title }}</title>
-    <link>{{ .Permalink }}</link>
+    <link>{{ $link }}</link>
     {{- with .OutputFormats.Get "RSS" }}
       {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
     {{ end -}}
@@ -19,11 +34,11 @@
     {{- with site.Language.Locale }}<language>{{.}}</language>{{end -}}
     {{- with site.Copyright }}<copyright>{{ replace (replace . "{year}" now.Year) "&copy;" "©" | plainify }}</copyright>{{end -}}
     {{- if not .Lastmod.IsZero }}<lastBuildDate>{{ .Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>{{ end -}}
-    {{- if .Scratch.Get "og_image" }}
+    {{- with $image }}
     <image>
-      <url>{{ .Scratch.Get "og_image" }}</url>
-      <title>{{ .Title | default site.Title }}</title>
-      <link>{{ .Permalink }}</link>
+      <url>{{ . }}</url>
+      <title>{{ $.Title | default site.Title }}</title>
+      <link>{{ $link }}</link>
     </image>
     {{end -}}
     {{ range $pages }}

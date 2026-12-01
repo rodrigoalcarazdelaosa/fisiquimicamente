@@ -18,7 +18,7 @@
   {{ $destination := .Params.banner.image }}
   {{ $is_remote := strings.HasPrefix $destination "http" }}
   {{- if not $is_remote -}}
-    {{- $img = (.Page.Resources.ByType "image").GetMatch $destination -}}
+    {{- $img = ((partial "functions/page_resources.html" .Page).ByType "image").GetMatch $destination -}}
     {{- if not $img -}}
       {{- $img = resources.Get (path.Join "media" $destination) -}}
     {{- end -}}

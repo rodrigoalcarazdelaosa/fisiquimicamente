@@ -4,7 +4,9 @@
 widget: people
 
 # This file represents a page section.
-headless: true
+build:
+  list: local
+  render: never
 
 # Order that this section appears on the page.
 weight: 1

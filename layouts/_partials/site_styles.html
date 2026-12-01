@@ -1,5 +1,5 @@
 {{- $isBook := eq .Type "book" -}}
-{{- $isWidgetPage := and (not $isBook) (or .IsHome (and .IsPage (eq .Type "widget_page"))) -}}
+{{- $isWidgetPage := and (not $isBook) (or .IsHome (eq .Type "widget_page")) -}}
 {{- $content := "" -}}
 {{- if $isWidgetPage -}}
   {{/* Render the widgets once so styles can be chosen from their actual markup. */}}
@@ -18,7 +18,7 @@
 
 {{- $shareClasses := slice "share-box" "subscribe-box" "comments-box" -}}
 {{- $hasSharing := or (intersect $classes $shareClasses) (and .IsPage (not $isBook) (not $isWidgetPage)) (and $isBook .Params.commentable site.Params.features.comment.provider) -}}
-{{- $hasPagination := or (in $classes "pagination") (and .IsBranch (not .IsHome) (not $isBook)) -}}
+{{- $hasPagination := or (in $classes "pagination") (and .IsBranch (not $isWidgetPage) (not $isBook)) -}}
 {{- $hasPager := or (in $classes "post-nav") (and $isBook (ne .Params.pager false)) (and .IsPage .Params.pager) -}}
 {{- $pageComponents := slice
   (dict "name" "pager" "module" "wowchemy/components/pager" "enabled" $hasPager)

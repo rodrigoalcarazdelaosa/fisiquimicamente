@@ -10,7 +10,7 @@ editable: false  # Allow visitors to edit the page? Supported by the Page, Post,
 breadcrumbs: [""]
 ---
 
-The [📚 <span style="font-variant:small-caps;">**notes**</span>]({{< ref "/apuntes" >}}), [🤝 <span style="font-variant:small-caps;">**tutorials**</span>]({{< ref "/tutoriales" >}}) and [✍️ <span style="font-variant:small-caps;">**blog**</span>]({{< ref "/post" >}}) posts are under an [Attribution-ShareAlike 4.0 International Creative Commons License](https://creativecommons.org/licenses/by-sa/4.0/deed.en).
+The [📚 <span style="font-variant:small-caps;">**notes**</span>]({{< ref "/recursos-fisica-quimica/apuntes" >}}), [🤝 <span style="font-variant:small-caps;">**tutorials**</span>]({{< ref "/tutoriales" >}}) and [✍️ <span style="font-variant:small-caps;">**blog**</span>]({{< ref "/blog" >}}) posts are under an [Attribution-ShareAlike 4.0 International Creative Commons License](https://creativecommons.org/licenses/by-sa/4.0/deed.en).
 
 {{< figure src="/icon/by-sa.svg" lightbox="false" width="50%" >}}
 

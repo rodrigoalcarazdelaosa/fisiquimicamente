@@ -1,7 +1,9 @@
 ---
 active: false
 widget: hero-lottie
-headless: true
+build:
+  list: local
+  render: never
 weight: 1
 title: 💼 Recursos de Física i Química
 hero_media: "lottie/recursos.json"

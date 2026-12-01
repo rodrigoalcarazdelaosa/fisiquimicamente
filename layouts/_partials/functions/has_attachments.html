@@ -1,6 +1,7 @@
 {{/* Return true if the page has attachments or link buttons to display. */}}
 
 {{ $page := . }}
+{{ $page_resources := partial "functions/page_resources.html" $page }}
 
 {{ $pdf_link := false }}
 {{/* Prevent Hugo warning ".File.ContentBaseName on zero object." for content not backed by a Markdown file, */}}
@@ -8,14 +9,14 @@
 {{/* The file check is required when called from `_default/list.html`, the fallback list view for the above cases. */}}
 {{ with $page.File }}
   {{ $slug := $page.File.ContentBaseName }}
-  {{ $resource := $page.Resources.GetMatch (printf "%s.pdf" $slug) }}
+  {{ $resource := $page_resources.GetMatch (printf "%s.pdf" $slug) }}
   {{ with $resource }}
     {{ $pdf_link = true }}
   {{ end }}
 {{ end }}
 
 {{ $cite_link := false }}
-{{ $resource := $page.Resources.GetMatch "cite.bib" }}
+{{ $resource := $page_resources.GetMatch "cite.bib" }}
 {{ with $resource }}
   {{ $cite_link = true }}
 {{ end }}

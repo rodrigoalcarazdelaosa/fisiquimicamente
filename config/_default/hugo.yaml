@@ -39,7 +39,7 @@ permalinks:
   authors: "/autor/:slug/"
   tags: "/etiqueta/:slug/"
   categories: "/categoria/:slug/"
-  post: "/blog/:year/:month/:day/:slug"
+  blog: "/blog/:year/:month/:day/:slug"
 disableAliases: true
 outputs:
   home: [HTML, RSS, JSON, WebAppManifest, headers, redirects]
