@@ -60,4 +60,11 @@ export function initTooltips() {
   window.addEventListener('scroll', position, {capture: true, passive: true});
   window.addEventListener('resize', position);
   document.addEventListener('keydown', event => { if (event.key === 'Escape') hide(); });
+
+  return function setTooltipLabel(target, label) {
+    target.dataset.originalTitle = label;
+    if (active !== target) return;
+    tip.lastElementChild.textContent = label;
+    position();
+  };
 }

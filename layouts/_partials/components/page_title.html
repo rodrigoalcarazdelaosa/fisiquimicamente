@@ -1,0 +1,9 @@
+{{- $edit := partial "page_edit.html" .page -}}
+{{- if $edit }}
+<div class="page-title-actions">
+  <h1>{{ .title }}</h1>
+  {{ $edit }}
+</div>
+{{- else }}
+<h1>{{ .title }}</h1>
+{{- end }}

@@ -17,9 +17,9 @@
   color: nord.$nord0;
 
   &:not([hidden]) { display: block; }
-  :where(button, textarea) { font: inherit; }
+  :where(button:not(.btn), textarea) { font: inherit; }
   button, summary { cursor: pointer; }
-  button:focus-visible, textarea:focus-visible, summary:focus-visible {
+  button:not(.btn):focus-visible, textarea:focus-visible, summary:focus-visible {
     outline: 3px solid nord.$nord10;
     outline-offset: 3px;
   }
@@ -35,14 +35,14 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 3rem;
-  height: 3rem;
-  padding: 0;
-  color: nord.$nord6;
-  background: nord.$nord0;
-  border: 0;
-  border-radius: 50%;
-  box-shadow: 0 0.5rem 1.5rem rgba(nord.$nord0, 0.25);
+  background-color: var(--page-background);
+
+  @include breakpoints.down(lg) {
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border-radius: 50%;
+  }
 
   .notes-tutor-icon {
     flex-shrink: 0;
@@ -51,7 +51,6 @@
     line-height: 1;
   }
   .notes-tutor-toggle-label { display: none; }
-  &[aria-expanded="true"] { color: nord.$nord0; background: nord.$nord8; }
 }
 
 @include breakpoints.up(xl) {
@@ -78,18 +77,10 @@
   }
 
   .notes-tutor-toggle {
-    display: flex;
     width: fit-content;
-    height: auto;
     margin-left: auto;
     margin-right: var(--notes-tutor-control-inset);
     gap: 0.6rem;
-    padding: 0.65rem 0.9rem;
-    color: nord.$nord0;
-    background: nord.$nord6;
-    border: 1px solid nord.$nord4;
-    border-radius: 0.6rem;
-    box-shadow: 0 3px 14px rgba(nord.$nord0, 0.08);
 
     .notes-tutor-toggle-label { display: inline; }
   }
@@ -101,18 +92,7 @@
   }
 }
 
-.dark .notes-tutor {
-  color: nord.$nord6;
-  .notes-tutor-toggle { color: nord.$nord6; background: nord.$nord1; border-color: nord.$nord3; }
-  .notes-tutor-toggle[aria-expanded="true"] { color: nord.$nord0; background: nord.$nord8; }
-  @include breakpoints.down(lg) {
-    .notes-tutor-toggle, .notes-tutor-toggle[aria-expanded="true"] { color: nord.$nord0; background: nord.$nord6; }
-  }
-}
-
-@media (hover: hover) {
-  .notes-tutor .notes-tutor-toggle:hover { color: nord.$nord0; background: nord.$nord8; }
-}
+.dark .notes-tutor { color: nord.$nord6; }
 
 .notes-tutor-load-status {
   display: block;

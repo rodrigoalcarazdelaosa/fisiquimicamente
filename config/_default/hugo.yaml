@@ -19,8 +19,6 @@ cascade:
 ############################
 
 defaultContentLanguage: es
-hasCJKLanguage: false
-defaultContentLanguageInSubdir: false
 removePathAccents: true
 
 ############################
@@ -29,11 +27,8 @@ removePathAccents: true
 
 enableGitInfo: true
 summaryLength: 30
-pagination:
-  pagerSize: 10
 enableEmoji: true
 enableRobotsTXT: true
-footnotereturnlinkcontents: <sup>^</sup>
 ignoreFiles: [\.ipynb$, .ipynb_checkpoints$, \.Rmd$, \.Rmarkdown$, _cache$]
 permalinks:
   authors: "/autor/:slug/"
@@ -43,7 +38,6 @@ permalinks:
 disableAliases: true
 outputs:
   home: [HTML, RSS, JSON, WebAppManifest, headers, redirects]
-  section: [HTML, RSS]
 mediaTypes:
   text/netlify:
     delimiter: ''
@@ -81,7 +75,6 @@ markup:
     parser:
       attribute:
         block: true
-        title: true
     extensions:
       passthrough:
         enable: true
@@ -98,8 +91,6 @@ markup:
               - $
       extras:
         # Enable subscript, superscript, and highlighting with ~,^, and == wrappers
-        insert:
-          enable: false
         mark:
           enable: true
         subscript:
@@ -110,7 +101,6 @@ markup:
     startLevel: 2
     endLevel: 3
   highlight:
-    lineNos: false
     lineNumbersInTable: false
     noClasses: false
     guessSyntax: true

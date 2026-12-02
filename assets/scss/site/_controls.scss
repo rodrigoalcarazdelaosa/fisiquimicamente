@@ -281,7 +281,7 @@ a.badge-light:focus, a.badge-light.focus {
 .bs-tooltip-top .arrow::before {
   top: 0;
   border-width: 0.4rem 0.4rem 0;
-  border-top-color: nord.$nord0;
+  border-top-color: var(--tooltip-background);
 }
 
 .bs-tooltip-right {
@@ -297,7 +297,7 @@ a.badge-light:focus, a.badge-light.focus {
 .bs-tooltip-right .arrow::before {
   right: 0;
   border-width: 0.4rem 0.4rem 0.4rem 0;
-  border-right-color: nord.$nord0;
+  border-right-color: var(--tooltip-background);
 }
 
 .bs-tooltip-bottom {
@@ -311,7 +311,7 @@ a.badge-light:focus, a.badge-light.focus {
 .bs-tooltip-bottom .arrow::before {
   bottom: 0;
   border-width: 0 0.4rem 0.4rem;
-  border-bottom-color: nord.$nord0;
+  border-bottom-color: var(--tooltip-background);
 }
 
 .bs-tooltip-left {
@@ -327,16 +327,16 @@ a.badge-light:focus, a.badge-light.focus {
 .bs-tooltip-left .arrow::before {
   left: 0;
   border-width: 0.4rem 0 0.4rem 0.4rem;
-  border-left-color: nord.$nord0;
+  border-left-color: var(--tooltip-background);
 }
 
 .tooltip-inner {
   max-width: 200px;
   padding: 0.25rem 0.5rem;
   font-family: theme.$font-nav, serif;
-  color: nord.$nord6;
+  color: var(--page-text);
   text-align: center;
-  background-color: nord.$nord0;
+  background-color: var(--tooltip-background);
   border-radius: 0.25rem;
 }
 

@@ -1,5 +1,53 @@
-# Keep the author taxonomy and Rodrigo's personal section at their public paths.
 mounts:
+  # Publish icons from their source files while preserving URLs used by content and CSS.
+  - source: static
+    target: static
+  - source: assets/icon
+    target: static/icon
+  - source: assets/media/icons
+    target: static/icon
+    files: [RSS.svg, discord.svg, paypal.svg, telegram.svg, whatsapp.svg]
+  - source: assets/media
+    target: static/icon
+    files: [logo-fisiquimicament*.svg, logo-physichemically*.svg]
+  - source: assets/media
+    target: static/media
+    files:
+      - divider*-dark.svg
+      - logo-diapositivas.svg
+      - logo-mob*-dark.svg
+      - logo-original*-dark.svg
+      - interaccion-gravitatoria-2Bach-fisica/tipos-orbitas.svg
+  - source: assets/media/logo.svg
+    target: static/media/logo-dark.svg
+  - source: assets/media/logo.svg
+    target: static/media/logo-en-dark.svg
+
+  # Keep the published sticker URLs even when both themes share one source.
+  - source: assets/media/lottie
+    target: static/media/lottie
+    files: [actividades-dark.json, coffee.tgs, home-dark.tgs]
+  - { source: assets/media/lottie/apuntes.tgs, target: static/media/lottie/apuntes-dark.tgs }
+  - { source: assets/media/lottie/blog.tgs, target: static/media/lottie/blog-dark.tgs }
+  - { source: assets/media/lottie/consejos.tgs, target: static/media/lottie/consejos-dark.tgs }
+  - { source: assets/media/lottie/contacto-sticker.tgs, target: static/media/lottie/contacto-dark.tgs }
+  - { source: assets/media/lottie/contacto-sticker.tgs, target: static/media/lottie/contacto-sticker-dark.tgs }
+  - { source: assets/media/lottie/ebau.tgs, target: static/media/lottie/ebau-dark.tgs }
+  - { source: assets/media/lottie/enlaces-interes.tgs, target: static/media/lottie/enlaces-interes-dark.tgs }
+  - { source: assets/media/lottie/equipo.tgs, target: static/media/lottie/equipo-dark.tgs }
+  - { source: assets/media/lottie/home-ano-nuevo.tgs, target: static/media/lottie/home-ano-nuevo-dark.tgs }
+  - { source: assets/media/lottie/home-halloween.tgs, target: static/media/lottie/home-halloween-dark.tgs }
+  - { source: assets/media/lottie/home-navidad.tgs, target: static/media/lottie/home-navidad-dark.tgs }
+  - { source: assets/media/lottie/oposiciones.tgs, target: static/media/lottie/oposiciones-dark.tgs }
+  - { source: assets/media/lottie/paginas-amigas.tgs, target: static/media/lottie/paginas-amigas-dark.tgs }
+  - { source: assets/media/lottie/por-temas.tgs, target: static/media/lottie/por-temas-dark.tgs }
+  - { source: assets/media/lottie/practicas-laboratorio.tgs, target: static/media/lottie/practicas-laboratorio-dark.tgs }
+  - { source: assets/media/lottie/radiofisica.tgs, target: static/media/lottie/radiofisica-dark.tgs }
+  - { source: assets/media/lottie/recursos-fisica-quimica.tgs, target: static/media/lottie/recursos-fisica-quimica-dark.tgs }
+  - { source: assets/media/lottie/recursos-online.tgs, target: static/media/lottie/recursos-online-dark.tgs }
+  - { source: assets/media/lottie/tutoriales.tgs, target: static/media/lottie/tutoriales-dark.tgs }
+
+  # Keep the author taxonomy and Rodrigo's personal section at their public paths.
   - source: content/es
     target: content
     files: ["! equipo/autores/**"]

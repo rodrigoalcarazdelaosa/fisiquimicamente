@@ -41,7 +41,11 @@
       {{end}}
 
       {{/* Fallback to filename as title (useful for default Obsidian note structure) */}}
-      <h1>{{ cond (ne .File nil) (.Title | default (title .File.ContentBaseName)) .Title }}</h1>
+      {{ $title := .Title }}
+      {{ with .File }}
+        {{ $title = $title | default (title .ContentBaseName) }}
+      {{ end }}
+      {{ partial "components/page_title.html" (dict "page" . "title" $title) }}
 
       <article class="article-style">
 
@@ -65,8 +69,6 @@
 
       <div class="body-footer">
         <p>{{ i18n "last_updated" }} {{ $.Lastmod | time.Format site.Params.locale.date_format }}</p>
-
-        {{ partial "page_edit" . }}
 
         {{ partial "comments" . }}
 

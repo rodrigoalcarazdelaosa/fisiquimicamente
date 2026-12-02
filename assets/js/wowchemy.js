@@ -161,7 +161,7 @@ function initPage() {
   }
   prepareContent();
   initNavigation();
-  initTooltips();
+  const setTooltipLabel = initTooltips();
   initCarousels();
   if (search.search_config) {
     initSearchDialog();
@@ -169,7 +169,7 @@ function initPage() {
   }
   document.querySelectorAll('.projects-container:is(.js-layout-row, .js-layout-masonry)').forEach(initPortfolio);
 
-  initThemeControl();
+  initThemeControl(setTooltipLabel);
 
   if (document.querySelector('tgs-player, lottie-player')) {
     import(playersURL).catch(error => console.error('Could not load animation players', error));

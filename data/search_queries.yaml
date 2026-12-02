@@ -1,0 +1,57 @@
+es:
+  - query: Pósters resumen tipo 🥩
+    link: /recursos-fisica-quimica/apuntes
+  - query: 🗒️ Actividades
+    link: /recursos-fisica-quimica/actividades
+  - query: 🧩 Juegos
+    link: /recursos-fisica-quimica/juegos
+  - query: 🧪 Prácticas de laboratorio
+    link: /recursos-fisica-quimica/practicas-laboratorio
+  - query: 📖 Historia de la Ciencia
+    link: /recursos-fisica-quimica/historia-ciencia
+  - query: 🎓 Recursos EBAU
+    link: /recursos-fisica-quimica/ebau
+  - query: 📝 Ejercicios resueltos de oposiciones
+    link: /recursos-fisica-quimica/formacion-profesorado/oposiciones
+  - query: ☢️ Radiofísica
+    link: /recursos-fisica-quimica/radiofisica
+  - query: LaTeX
+    link: /tutoriales/latex
+  - query: 💻 Recursos online
+    link: /enlaces-interes/recursos-online
+  - query: ✍️ Blog
+    link: /blog
+  - query: Partituras para 🎸 guitarra
+    link: /equipo/rodrigo-alcaraz-de-la-osa/intereses-formacion/#guitarra
+  - query: 📬 Contacto
+    link: /#contacto
+
+en:
+  - query: Summary Posters (Cheat Sheets)
+    link: /physics-chemistry-notes/
+  - query: LaTeX
+    link: /tutorials/latex
+  - query: 💻 Online Resources
+    link: /online-resources
+  - query: ✍️ Blog
+    link: /blog
+  - query: 🎸 Guitar Scores
+    link: /team/rodrigo-alcaraz-de-la-osa/interests-education/#guitar
+  - query: 📬 Contact
+    link: /#contact
+
+ca:
+  - query: Pòsters resum
+    link: /recursos-fisica-quimica/apunts
+  - query: 🎓 Recursos PAU/PBAU
+    link: /recursos-fisica-quimica/pau-pbau
+  - query: LaTeX
+    link: /tutorials/latex
+  - query: 💻 Recursos online
+    link: /recursos-online
+  - query: ✍️ Blog
+    link: /blog
+  - query: Partitures per 🎸 guitarra
+    link: /equip/rodrigo-alcaraz-de-la-osa/interessos-formacio/#guitarra
+  - query: 📬 Contacte
+    link: /#contacte

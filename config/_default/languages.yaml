@@ -3,6 +3,7 @@ es:
   baseURL: "https://fisiquimicamente.com/"
   weight: 1
   locale: es
+  label: Español
   contentDir: content/es
 
 # Inglés
@@ -10,6 +11,7 @@ en:
   baseURL: "https://physichemically.com/"
   weight: 2
   locale: en
+  label: English
   contentDir: content/en
   title: PhysiChemically
   permalinks:
@@ -20,24 +22,17 @@ en:
   params:
     marketing:
       seo:
-        org_name: PhysiChemically
         description: "Physics and Chemistry Resources, Tutorials and Current Science."
-    features:
-      repository:
-        content_dir: content/en
 
 # Catalán
 ca:
   baseURL: "https://fisiquimicament.com/"
   weight: 3
   locale: ca
+  label: Català
   contentDir: content/ca
   title: FisiQuímicament
   params:
     marketing:
       seo:
-        org_name: FisiQuímicament
         description: "Recursos de Física i Química, tutorials i ciència d'actualitat."
-    features:
-      repository:
-        content_dir: content/ca

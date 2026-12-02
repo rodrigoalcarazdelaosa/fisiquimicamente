@@ -15,7 +15,7 @@ editable: false # Allow visitors to edit the page? Supported by the Page, Post, 
 
 <div align="center">
 <a href="https://www.paypal.com/donate/?business=5DYE3DLPRQTQG&no_recurring=0&item_name=Gr%C3%A0cies%21+Amb+la+teva+contribuci%C3%B3+est%C3%A0s+ajudant+que+FisiQu%C3%ADmicament+segueixi+millorant.&currency_code=EUR" target="_blank" rel="noopener">
-<tgs-player autoplay loop mode="normal" style="width:50%;height:auto" src="/media/lottie/coffee.tgs" data-toggle="tooltip" data-placement="right" title aria-label="PayPal" data-original-title="Invítanos a un cafè">
+<tgs-player autoplay loop mode="normal" style="width:50%;height:auto" src="/media/lottie/coffee.tgs" data-toggle="tooltip" data-placement="right" title aria-label="PayPal" data-original-title="Convida’ns a un cafè">
 		</tgs-player>
 </a>
 </div>

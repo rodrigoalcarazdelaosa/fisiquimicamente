@@ -1,282 +1,116 @@
-- id: toggle_navigation
-  translation: Barra de navegació
-- id: table_of_contents
-  translation: Índex
-- id: on_this_page
-  translation: En aquesta pàgina
-- id: section_permalink
-  translation: Enllaç a aquesta secció
-- id: back_to_top
-  translation: Back to top
-- id: home
-  translation: Home
-- id: close
-  translation: Tancar
-- id: footnote
-  translation: Nota al peu
-- id: languages
-  translation: Idiomes
-- id: related
-  translation: Relacionat
-- id: minute_read
-  translation: min de lectura
-- id: previous
-  translation: Anterior
-- id: next
-  translation: Següent
-- id: main_navigation
-  translation: Navegació principal
-- id: phet_simulation
-  translation: Simulació PhET
-- id: figure
-  translation: "Figura %d:"
-- id: edit_page
-  translation: Edita aquesta pàgina
-- id: theme_selector
-  translation: Canvia el tema
-- id: theme_light
-  translation: Clar
-- id: theme_dark
-  translation: Fosc
-- id: theme_auto
-  translation: Automàtic
-- id: btn_preprint
-  translation: Preimpresió
-- id: btn_pdf
-  translation: PDF
-- id: btn_cite
-  translation: Cita
-- id: btn_slides
-  translation: Diapositives
-- id: btn_video
-  translation: Vídeo
-- id: btn_code
-  translation: Códi
-- id: btn_dataset
-  translation: Dades
-- id: btn_project
-  translation: Projecte
-- id: btn_poster
-  translation: Poster
-- id: btn_source
-  translation: Font
-- id: btn_copy
-  translation: Copiar
-- id: btn_copied
-  translation: Copiat
-- id: btn_download
-  translation: Baixa
-- id: btn_text
-  translation: Text
-- id: interests
-  translation: Interessos
-- id: education
-  translation: Formació
-- id: user_profile_latest
-  translation: Recents
-- id: see_certificate
-  translation: See certificate
-- id: present
-  translation: Present
-- id: more_pages
-  translation: See all
-- id: more_posts
-  translation: Més entrades
-- id: more_talks
-  translation: Més xerrades
-- id: more_publications
-  translation: Més publicacions
-- id: contact_name
-  translation: Nom
-- id: contact_email
-  translation: Email
-- id: contact_message
-  translation: Missatge
-- id: contact_attachment
-  translation: Adjuntar fitxer
-- id: contact_send
-  translation: Enviar
-- id: book_appointment
-  translation: Book an appointment
-- id: abstract
-  translation: Resum
-- id: publication
-  translation: Publicació
-- id: publication_type
-  translation: Tipus
-- id: date
-  translation: Data
-- id: last_updated
-  translation: 📆
-- id: last_edit
-  translation: "✍️ Darrera edició: "
-- id: event
-  translation: Event
-- id: location
-  translation: Ubicació
-- id: pub_paper_conference
-  translation: Conference paper
-- id: pub_article_journal
-  translation: Journal article
-- id: pub_article
-  translation: Preprint
-- id: pub_report
-  translation: Report
-- id: pub_book
-  translation: Book
-- id: pub_chapter
-  translation: Book section
-- id: pub_thesis
-  translation: Thesis
-- id: pub_patent
-  translation: Patent
-- id: open_project_site
-  translation: Obre el lloc del web del projecte
-- id: posts
-  translation: ✍️ Blog
-- id: publications
-  translation: Publicació
-- id: talks
-  translation: Conferència
-- id: projects
-  translation: Projectes
-- id: apuntes-segundo-tercero-eso
-  translation: 📚 Apunts 2n ESO &ndash; 3r ESO
-- id: apuntes-cuarto-eso
-  translation: 📚 Apunts 4t ESO
-- id: apuntes-primero-bach
-  translation: 📚 Apunts 1º Batx
-- id: apuntes-segundo-bach-fisica
-  translation: 📚 Apunts 2n Batx Física
-- id: apuntes-segundo-bach-quimica
-  translation: 📚 Apunts 2n Batx Química
-- id: apuntes-formulacion
-  translation: 📚 Apunts Formulació Nomenclatura Química
-- id: actividades-segundo-tercero-eso
-  translation: 🗒️ Activitats 2n ESO &ndash; 3r ESO
-- id: actividades-cuarto-eso
-  translation: 🗒️ Activitats 4t ESO
-- id: actividades-primero-bach
-  translation: 🗒️ Activitats 1º Batx
-- id: actividades-segundo-bach-fisica
-  translation: 🗒️ Activitats 2n Batx Física
-- id: actividades-segundo-bach-quimica
-  translation: 🗒️ Activitats 2n Batx Química
-- id: actividades-formulacion
-  translation: 🗒️ Activitats Formulació Nomenclatura Química
-- id: juegos-segundo-tercero-eso
-  translation: 🧩 Jocs 2n ESO &ndash; 3r ESO
-- id: juegos-cuarto-eso
-  translation: 🧩 Jocs 4t ESO
-- id: juegos-primero-bach
-  translation: 🧩 Jocs 1º Batx
-- id: juegos-segundo-bach-fisica
-  translation: 🧩 Jocs 2n Batx Física
-- id: juegos-segundo-bach-quimica
-  translation: 🧩 Jocs 2n Batx Química
-- id: juegos-formulacion
-  translation: 🧩 Jocs Formulació Nomenclatura Química
-- id: practicas-segundo-tercero-eso
-  translation: 🧪 Pràctiques 2n ESO &ndash; 3r ESO
-- id: practicas-cuarto-eso
-  translation: 🧪 Pràctiques 4t ESO
-- id: practicas-primero-bach
-  translation: 🧪 Pràctiques 1º Batx
-- id: practicas-segundo-bach-fisica
-  translation: 🧪 Pràctiques 2n Batx Física
-- id: practicas-segundo-bach-quimica
-  translation: 🧪 Pràctiques 2n Batx Química
-- id: practicas-formulacion
-  translation: 🧪 Pràctiques Formulació Nomenclatura Química
-- id: slides
-  translation: 🧑‍🏫 Diapositives
-- id: authors
-  translation: 👥 Autors
-- id: tutoriales
-  translation: 🤝 Tutorials
-- id: recursos-online
-  translation: 🔗 Recursos online
-- id: search
-  translation: Buscar
-- id: search_placeholder
-  translation: Buscar...
-- id: search_results
-  translation: resultats trobats
-- id: search_no_results
-  translation: No es van trobar resultats
-- id: search_common_queries
-  translation: Recerques comuns
-- id: page_not_found
-  translation: No s'ha trobat la pàgina
-- id: 404_recommendations
-  translation: Buscaves alguna d'aquestes?
-- id: published_with
-  translation: Published with {hugoblox} — the free, {repo_link}open source{/repo_link} website builder that empowers creators.
-# Paypal
-- id: paypal
-  translation: Invítanos a un cafè
-
-# Notes tutor
-
-- id: notes_tutor_title
-  translation: "Tutor IA"
-- id: notes_tutor_close
-  translation: "Tancar el tutor"
-- id: notes_tutor_intro
-  translation: "Hi ha alguna cosa que no entens? Pregunta sobre aquests apunts o selecciona un fragment del text."
-- id: notes_tutor_reading
-  translation: "Estàs consultant"
-- id: notes_tutor_selected
-  translation: "Fragment seleccionat"
-- id: notes_tutor_clear_selection
-  translation: "Tornar a l’apartat"
-- id: notes_tutor_conversation
-  translation: "Conversa amb el tutor"
-- id: notes_tutor_question
-  translation: "La teva pregunta"
-- id: notes_tutor_placeholder
-  translation: "Com s’explica…?"
-- id: notes_tutor_send
-  translation: "Preguntar"
-- id: notes_tutor_privacy
-  translation: "En preguntar s’enviaran a Cloudflare la consulta, el context dels apunts i els darrers missatges. Evita incloure-hi dades personals. La IA es pot equivocar."
-- id: notes_tutor_reset
-  translation: "Esborrar la conversa"
-- id: notes_tutor_pending
-  translation: "El tutor estarà disponible aviat."
-- id: notes_tutor_thinking
-  translation: "Preparant l’explicació…"
-- id: notes_tutor_error
-  translation: "No s’ha pogut obtenir l’explicació. Torna-ho a provar més tard."
-- id: notes_tutor_unavailable
-  translation: "El tutor no està disponible en aquest moment. Torna-ho a provar més tard."
-- id: notes_tutor_rate_limit
-  translation: "Has fet diverses consultes seguides. Espera un minut abans de tornar a preguntar."
-- id: notes_tutor_timeout
-  translation: "L’explicació està trigant massa. Torna-ho a provar."
-- id: notes_tutor_truncated
-  translation: "La resposta ha arribat al límit d’extensió. Pots demanar al tutor que continuï."
-- id: notes_tutor_interrupted
-  translation: "La resposta s’ha interromput. Es conserva el text rebut; pots demanar al tutor que continuï."
-- id: notes_tutor_you
-  translation: "Tu"
-- id: notes_tutor_assistant
-  translation: "Tutor"
-- id: notes_tutor_pin
-  translation: "Fixar l’apartat"
-- id: notes_tutor_unpin
-  translation: "Seguir la lectura"
-- id: notes_tutor_suggest_simple
-  translation: "Explica-ho més fàcil"
-- id: notes_tutor_suggest_example
-  translation: "Posa’m un exemple"
-- id: notes_tutor_privacy_title
-  translation: "Privacitat i límits"
-- id: notes_tutor_loading
-  translation: "Carregant el tutor…"
-- id: notes_tutor_load_error
-  translation: "No s’ha pogut obrir el tutor. Prem de nou per tornar-ho a provar."
-- id: molecule_unavailable
-  translation: "No s’ha pogut mostrar la molècula en 3D."
-- id: molecule_print_loading
-  translation: "S’estan preparant les imatges de les molècules. Espera abans d’imprimir."
+toggle_navigation: "Barra de navegació"
+table_of_contents: "Índex"
+on_this_page: "En aquesta pàgina"
+section_permalink: "Enllaç a aquesta secció"
+home: "Inici"
+close: "Tancar"
+footnote: "Nota al peu"
+languages: "Idiomes"
+related: "Relacionat"
+minute_read: "min de lectura"
+previous: "Anterior"
+next: "Següent"
+main_navigation: "Navegació principal"
+phet_simulation: "Simulació PhET"
+figure: "Figura %d:"
+edit_page: "Edita aquesta pàgina"
+theme_selector: "Canvia el tema"
+theme_light: "Clar"
+theme_dark: "Fosc"
+theme_auto: "Automàtic"
+btn_preprint: "Preimpresió"
+btn_pdf: "PDF"
+btn_cite: "Cita"
+btn_slides: "Diapositives"
+btn_video: "Vídeo"
+btn_code: "Codi"
+btn_dataset: "Dades"
+btn_project: "Projecte"
+btn_poster: "Poster"
+btn_source: "Font"
+btn_copy: "Copiar"
+btn_copied: "Copiat"
+btn_download: "Baixa"
+interests: "Interessos"
+education: "Formació"
+user_profile_latest: "Recents"
+present: "Present"
+more_pages: "See all"
+more_posts: "Més entrades"
+contact_name: "Nom"
+contact_email: "Email"
+contact_message: "Missatge"
+contact_attachment: "Adjuntar fitxer"
+contact_send: "Enviar"
+book_appointment: "Book an appointment"
+last_updated: "📆"
+last_edit: "✍️ Darrera edició: "
+open_project_site: "Obre el lloc del web del projecte"
+posts: "✍️ Blog"
+apuntes-segundo-tercero-eso: "📚 Apunts 2n ESO &ndash; 3r ESO"
+apuntes-cuarto-eso: "📚 Apunts 4t ESO"
+apuntes-primero-bach: "📚 Apunts 1º Batx"
+apuntes-segundo-bach-fisica: "📚 Apunts 2n Batx Física"
+apuntes-segundo-bach-quimica: "📚 Apunts 2n Batx Química"
+apuntes-formulacion: "📚 Apunts Formulació Nomenclatura Química"
+actividades-segundo-tercero-eso: "🗒️ Activitats 2n ESO &ndash; 3r ESO"
+actividades-cuarto-eso: "🗒️ Activitats 4t ESO"
+actividades-primero-bach: "🗒️ Activitats 1º Batx"
+actividades-segundo-bach-fisica: "🗒️ Activitats 2n Batx Física"
+actividades-segundo-bach-quimica: "🗒️ Activitats 2n Batx Química"
+actividades-formulacion: "🗒️ Activitats Formulació Nomenclatura Química"
+juegos-segundo-tercero-eso: "🧩 Jocs 2n ESO &ndash; 3r ESO"
+juegos-cuarto-eso: "🧩 Jocs 4t ESO"
+juegos-primero-bach: "🧩 Jocs 1º Batx"
+juegos-segundo-bach-fisica: "🧩 Jocs 2n Batx Física"
+juegos-segundo-bach-quimica: "🧩 Jocs 2n Batx Química"
+juegos-formulacion: "🧩 Jocs Formulació Nomenclatura Química"
+practicas-segundo-tercero-eso: "🧪 Pràctiques 2n ESO &ndash; 3r ESO"
+practicas-cuarto-eso: "🧪 Pràctiques 4t ESO"
+practicas-primero-bach: "🧪 Pràctiques 1º Batx"
+practicas-segundo-bach-fisica: "🧪 Pràctiques 2n Batx Física"
+practicas-segundo-bach-quimica: "🧪 Pràctiques 2n Batx Química"
+practicas-formulacion: "🧪 Pràctiques Formulació Nomenclatura Química"
+slides: "🧑‍🏫 Diapositives"
+authors: "👥 Autors"
+tutoriales: "🤝 Tutorials"
+recursos-online: "🔗 Recursos online"
+search: "Buscar"
+search_placeholder: "Buscar..."
+search_results: "resultats trobats"
+search_no_results: "No es van trobar resultats"
+search_common_queries: "Recerques comuns"
+page_not_found: "No s'ha trobat la pàgina"
+404_recommendations: "Buscaves alguna d'aquestes?"
+paypal: "Convida’ns a un cafè"
+notes_tutor_title: "Tutor IA"
+notes_tutor_close: "Tancar el tutor"
+notes_tutor_intro: "Hi ha alguna cosa que no entens? Pregunta sobre aquests apunts o selecciona un fragment del text."
+notes_tutor_reading: "Estàs consultant"
+notes_tutor_selected: "Fragment seleccionat"
+notes_tutor_clear_selection: "Tornar a l’apartat"
+notes_tutor_conversation: "Conversa amb el tutor"
+notes_tutor_question: "La teva pregunta"
+notes_tutor_placeholder: "Com s’explica…?"
+notes_tutor_send: "Preguntar"
+notes_tutor_privacy: "En preguntar s’enviaran a Cloudflare la consulta, el context dels apunts i els darrers missatges. Evita incloure-hi dades personals. La IA es pot equivocar."
+notes_tutor_reset: "Esborrar la conversa"
+notes_tutor_pending: "El tutor estarà disponible aviat."
+notes_tutor_thinking: "Preparant l’explicació…"
+notes_tutor_error: "No s’ha pogut obtenir l’explicació. Torna-ho a provar més tard."
+notes_tutor_unavailable: "El tutor no està disponible en aquest moment. Torna-ho a provar més tard."
+notes_tutor_rate_limit: "Has fet diverses consultes seguides. Espera un minut abans de tornar a preguntar."
+notes_tutor_timeout: "L’explicació està trigant massa. Torna-ho a provar."
+notes_tutor_truncated: "La resposta ha arribat al límit d’extensió. Pots demanar al tutor que continuï."
+notes_tutor_interrupted: "La resposta s’ha interromput. Es conserva el text rebut; pots demanar al tutor que continuï."
+notes_tutor_you: "Tu"
+notes_tutor_assistant: "Tutor"
+notes_tutor_pin: "Fixar l’apartat"
+notes_tutor_unpin: "Seguir la lectura"
+notes_tutor_suggest_simple: "Explica-ho més fàcil"
+notes_tutor_suggest_example: "Posa’m un exemple"
+notes_tutor_privacy_title: "Privacitat i límits"
+notes_tutor_loading: "Carregant el tutor…"
+notes_tutor_load_error: "No s’ha pogut obrir el tutor. Prem de nou per tornar-ho a provar."
+molecule_unavailable: "No s’ha pogut mostrar la molècula en 3D."
+molecule_print_loading: "S’estan preparant les imatges de les molècules. Espera abans d’imprimir."

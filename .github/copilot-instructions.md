@@ -1,57 +1,28 @@
-# Copilot instructions for this repo
+# Copilot instructions for FisiQuímicamente
 
-## Big picture
-- Static site built with standard Hugo and Dart Sass, using local templates based on Hugo Blox. Multi‑lingual: Spanish (es), English (en), Catalan (ca).
-- Key config in `config/_default/*.yaml`.
-- Custom theming/overrides live in `assets/` (SCSS/JS) and `layouts/` (partials, components). Content per language in `content/{es,en,ca}`.
-- Output is generated to `public/` with language subfolders (`public/es`, `public/en`, `public/ca`).
+## Site and content
 
-## Developer workflows
-- Local preview (preferred):
-  - `view.sh` (desktop): exports last git hash and runs `hugo server --renderStaticToDisk --disableFastRender --printI18nWarnings --buildFuture`.
-  - `view_mobile.sh` (LAN/mobile): binds to local IP and sets `--baseURL`.
-  - Both source `get_last_commit_hash.sh` to set `HUGOxPARAMSxGITxLAST_COMMIT*` env vars for templates.
-- Build (CI parity): `hugo --gc --minify`. CI reads the Hugo and Dart Sass versions from `build-versions.env`.
+FisiQuímicamente is a static site built with Hugo and Dart Sass. The Hugo Blox-derived templates, shortcodes and front-end code live in this repository. `config/_default/languages.yaml` maps Spanish, English and Catalan to their own domains and to `content/es`, `content/en` and `content/ca`. Hugo publishes them to `public/es`, `public/en` and `public/ca`.
 
-## Deployment
-- GitHub Actions: `.github/workflows/publish-CFP.yml` runs on `push` to `main`.
-  - Matrix deploys three Cloudflare Pages projects:
-    - `public/es` -> project `fisiquimicamente`
-    - `public/en` -> project `physichemically`
-    - `public/ca` -> project `fisiquimicament`
-  - Uses secrets per lang: `GOOGLE_VERIFICATION_CODE_*`, `PDF_EMBED_API_KEY_*`.
-  - Command: `pages deploy <directory> --project-name=<name> --commit-dirty=true` via `cloudflare/wrangler-action@v3`.
+- Add blog posts under `content/<lang>/blog/<slug>/index.md` with a front matter date. The dated public path `/blog/:year/:month/:day/:slug` comes from Hugo's permalink settings.
+- Follow the existing structure under `content/<lang>/recursos-fisica-quimica/` for resources, courses and topics. Notes use `apuntes.md` in the topic folder. Keep the corresponding `diapositivas.md` (Spanish) or `diapositives.md` (Catalan) and shared attachments there when the topic has slides. The topic's unpublished `_index.md` sets `topic_bundle: true`, and `layouts/_partials/functions/page_resources.html` resolves resources from that bundle.
+- Author profiles live under `content/<lang>/equipo/autores/`. The mounts in `config/_default/module.yaml` give Hugo the author taxonomy and preserve the public profile URLs.
+- Preserve public URLs, translation keys and published fragment IDs when moving content. Use `relref` for internal Markdown links that resolve to Hugo pages. `layouts/index.redirects` generates Cloudflare Pages redirects from aliases and `data/legacy_sections.yaml`. The legacy rules match individual list, pagination and feed paths, so attachments under the old prefixes can still be served.
+- Hugo generates the standard RSS feeds. Old archive feed URLs redirect to the main `/index.xml` of the same language.
 
-## Project conventions & patterns
-- Theme & design: the Nord palette lives in `assets/scss/_nord.scss`. Theme settings enter through `assets/scss/main.scss`, and component styles carry their light and dark variants.
-- Header/Nav: Overridden at `layouts/_partials/components/headers/navbar.html` (custom emoji icons, theme switcher, i18n dropdown, Lottie `.tgs` logo via `tgs-player`).
-- i18n:
-  - `config/_default/languages.yaml` sets per‑lang `baseURL`, titles, permalinks, and params.
-  - Menus per language in `config/_default/menus.{es,en,ca}.yaml`.
-  - Show/hide language and translations via `params.yaml` (`header.navbar.show_language/show_translations`).
-- Site params: `config/_default/params.yaml` controls appearance (Nord theme, fonts), search provider (Wowchemy), repo links, footer, etc.
-- Slides: `assets/js/wowchemy-slides.js` wires Reveal.js plugins; optional Mermaid diagrams enabled via front matter (`slides.diagram: true`), options under `slides.reveal_options` and `slides.diagram_options`.
-- Content: Place Markdown under `content/<lang>/...`. Posts use dated permalink pattern (`/blog/:year/:month/:day/:slug`).
+## Navigation and assets
 
-## How to make common changes
-- Add a new blog post (Spanish): create `content/es/blog/YYYY/MM/DD/slug/index.md` with front matter. Hugo builds it into `public/es/blog/...`.
-- Customize navbar: edit `layouts/_partials/components/headers/navbar.html`. Keep i18n and theme toggles intact.
-- Adjust a component's styles in its Sass partial under `assets/scss/`. Use the existing Nord palette and light and dark variants.
-- Add page‑level slides: set `slides:` params in the page front matter; `wowchemy-slides.js` picks them up.
+- Edit the language menus in `config/_default/menus.{es,en,ca}.yaml` and interface strings in `i18n/{es,en,ca}.yaml`. Use `pageRef` for internal menu entries and `url` for external ones. Shared navbar markup is in `layouts/_partials/components/headers/navbar.html`. The navbar uses SVG logos and a theme button that cycles through light, dark and automatic modes.
+- Breadcrumbs come from `.Ancestors.Reverse` in `layouts/_partials/components/breadcrumb.html`. A section can set `breadcrumb_title` for a shorter label. The shared-course sections and the few explicit parent overrides illustrate exceptions. Keep the inline trail and the sticky header trail in sync.
+- Keep processed resources and icon sources in `assets/`. The icon mounts in `config/_default/module.yaml` preserve public paths used by content and CSS. Use `static/` for downloads and standalone files served directly. `layouts/_partials/site_js.html` builds the main JavaScript with `js.Build`. `layouts/_partials/site_styles.html` selects the Sass bundles. Follow the layer order in `assets/scss/main.scss` and the Nord palette in `assets/scss/_nord.scss`. Preserve the light and dark states when editing a component.
+- Search uses Fuse and Mark with the index from `layouts/index.json`. Listing filters use native JavaScript in `assets/js/wowchemy.js`. Preserve shared links that use the `categoria` query parameter in Recursos online.
+- Use `data/assets.toml` for third-party browser dependencies. When updating a pinned CDN file, update its matching SRI value and check the script policy in `layouts/_partials/functions/csp_script_policy.html`. Cloudflare's generated `_headers` come from `layouts/index.headers`.
+- Reveal.js decks use `type: slides` and take their options from `slides.reveal_options`. The layout is in `layouts/slides/` and the JavaScript entry point is `assets/js/wowchemy-slides.js`. Standalone Spanish decks live in `content/es/presentaciones/`. Hugo renders Markdown equations as KaTeX MathML with `transform.ToMath` via `layouts/_markup/render-passthrough.html` and `layouts/_partials/functions/render_math.html`.
 
-## Integration points
-- Templates, shortcodes, translations and theme assets are maintained directly in this repository.
-- Cloudflare Pages via GitHub Actions (no separate netlify build used for deploy).
+## Build, tests and deployment
 
-## Agent guidelines
-- Preserve multilingual behavior and menus; update all three `menus.*.yaml` if changing navigation.
-- When editing partials, keep compatibility with Blox helpers (`partial "blox-core/functions/..."`) and existing params (`site.Params.header.*`).
-- Prefer `assets/` for CSS/JS so Hugo pipelines fingerprint/minify in production.
-- Validate locally with `view.sh` using the same Hugo and Dart Sass versions as CI.
-- Verify that all three language sites build in `public/{es,en,ca}`.
-
-## Key files
-- `config/_default/hugo.yaml`, `languages.yaml`, `params.yaml`, `menus.*.yaml`
-- `assets/scss/main.scss`, `assets/scss/_theme.scss`, `assets/js/wowchemy-slides.js`
-- `layouts/_partials/components/headers/navbar.html`
-- `.github/workflows/publish-CFP.yml`, `view.sh`, `view_mobile.sh`, `get_last_commit_hash.sh`
+- Use the versions of Hugo and Dart Sass in `build-versions.env`. GitHub Actions installs them with `.github/scripts/install-hugo.sh`. Run `bash view.sh` for desktop preview or `bash view_mobile.sh` for LAN preview on macOS.
+- Compile with `source get_last_commit_hash.sh && hugo --gc --minify`. Check the generated output for all affected languages. For site-wide changes, check all three. Keep generated `public/` and `resources/` files and local `.wrangler/` state out of commits.
+- `.github/workflows/hugo-audit.yml` runs the required **Hugo audit** check on PRs into `main`. It compiles all three editions in a temporary directory, keeps HTML comments, exposes missing translation placeholders and fails when the scan finds a Hugo audit marker.
+- `.github/workflows/publish-dev.yml` deploys the Spanish edition to `dev.fisiquimicamente.com` on pushes to `dev`, with indexing and the notes tutor disabled. `.github/workflows/publish-CFP.yml` deploys all three editions on pushes to `main` through Cloudflare Pages. The projects are `fisiquimicamente` (es), `physichemically` (en) and `fisiquimicament` (ca).
+- The notes tutor front end uses `assets/js/notes-tutor-loader.mjs`, `assets/js/notes-tutor.mjs` and `layouts/_partials/notes_tutor.html`. The Worker in `workers/notes-tutor/` deploys separately from Pages. Read the current site settings in `config/_default/params.yaml` and the model and allowed origins in `workers/notes-tutor/wrangler.jsonc`. Run `node --test tests/*.test.mjs workers/notes-tutor/test/*.test.mjs` for tutor changes.

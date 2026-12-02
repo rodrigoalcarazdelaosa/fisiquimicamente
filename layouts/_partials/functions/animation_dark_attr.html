@@ -7,19 +7,8 @@
     {{- $variant = . -}}
   {{- end -}}
 {{- end -}}
-{{- $url := "" -}}
-{{- with $variant -}}
-  {{- $url = .RelPermalink -}}
-{{- else -}}
-  {{- /* Existing dark variants also live in static beside the published animation. */ -}}
-  {{- $candidate := printf "%s-dark%s" (strings.TrimSuffix $extension $animation.RelPermalink) $extension -}}
-  {{- $path := strings.TrimPrefix (urls.Parse site.BaseURL).Path (urls.Parse $candidate).Path -}}
-  {{- if fileExists (path.Join "static" $path) -}}
-    {{- $url = $candidate -}}
-  {{- end -}}
-{{- end -}}
 {{- $attribute := "" -}}
-{{- with $url -}}
-  {{- $attribute = printf "data-src-dark=\"%s\"" (. | htmlEscape) -}}
+{{- with $variant -}}
+  {{- $attribute = printf "data-src-dark=\"%s\"" (.RelPermalink | htmlEscape) -}}
 {{- end -}}
 {{- return ($attribute | safeHTMLAttr) -}}

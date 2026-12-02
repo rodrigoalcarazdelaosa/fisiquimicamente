@@ -50,7 +50,7 @@
   <link rel="manifest" href="{{ .RelPermalink }}" />
 {{ end }}
 
-{{/* Progressive Web App (PWA) Icon */}}
+{{/* PNG favicon fallback and Apple touch icon */}}
 {{ if or (eq .Site.Language.Lang "es") (eq .Site.Language.Lang "ca") }}
   <link rel="icon" type="image/png" href="{{ (partial "blox-core/functions/get_icon" 32).RelPermalink }}" />
   <link rel="apple-touch-icon" type="image/png" href="{{ (partial "blox-core/functions/get_icon" 180).RelPermalink }}" />
@@ -61,6 +61,7 @@
     <link rel="icon" type="image/png" href="{{ $icon.RelPermalink }}" />
     <link rel="apple-touch-icon" type="image/png" href="{{ $icon_at.RelPermalink }}" />
 {{ end }}
+{{ partial "components/favicon.html" . }}
 {{ $theme_color := ($scr.Get "primary") | default site.Params.appearance.primary_color | default hugo.Data.themes.nord.light.background }}
 <meta name="theme-color" content="{{ $theme_color }}" />
 

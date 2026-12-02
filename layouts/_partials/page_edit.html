@@ -1,18 +1,13 @@
-{{/* Add link to let visitors edit the page on GitHub. */}}
-{{/* Perform short-circuit check that page is backed by a file. */}}
-{{ if and .File .Params.editable | and site.Params.features.repository.url }}
-{{/* Get language subfolder for multilingual sites. */}}
-{{/* Limitations: the subfolder param, `<LANG>.contentDir`, is unexposed in the Hugo `site` API so we attempt to workaround this issue. */}}
-{{ $content_dir := "content" }}
-{{ if site.Params.features.repository.content_dir }}
-  {{ $content_dir = site.Params.features.repository.content_dir }}
-{{else}}
-  {{/* Attempt to get content dir from the LanguagePrefix URI, but defaultContentLanguageInSubdir can break this assumption. */}}
-  {{ $content_dir = cond site.IsMultiLingual (cond (ne .Site.LanguagePrefix "") (printf "%s%s" $content_dir .Site.LanguagePrefix) $content_dir) $content_dir }}
-{{end}}
-<p class="edit-page">
-  <a href="https://github.dev/rodrigoalcarazdelaosa/fisiquimicamente/blob/main/{{$content_dir}}/{{.File.Path}}" class="btn btn-primary btn-lg mb-md-1">
-    ✏️&nbsp;{{ i18n "edit_page" | default "Edit this page" }}
-  </a>
-</p>
-{{ end }}
+{{- $repository := site.Params.features.repository.url -}}
+{{- if and .Params.editable .File $repository -}}
+  {{- $root := printf "%s/" (replace hugo.WorkingDir "\\" "/") -}}
+  {{- $filename := replace .File.Filename "\\" "/" -}}
+  {{- if strings.HasPrefix $filename $root -}}
+    {{- $source := strings.TrimPrefix $root $filename -}}
+    {{- $label := i18n "edit_page" -}}
+    <a class="btn btn-outline-primary page-edit d-print-none" href="{{ urls.JoinPath $repository "edit" "main" $source }}"
+       aria-label="{{ $label }}" title="{{ $label }}" data-toggle="tooltip" data-placement="bottom">
+      <span aria-hidden="true">✏️</span>
+    </a>
+  {{- end -}}
+{{- end -}}

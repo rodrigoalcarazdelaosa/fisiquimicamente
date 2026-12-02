@@ -1,0 +1,7 @@
+{{- $name := cond (eq . "en") "logo-original-en" "logo-original" -}}
+{{- $logo := dict -}}
+{{- with resources.Get (printf "media/%s.svg" $name) -}}
+  {{- $inverted := resources.Get (printf "media/%s-dark.svg" $name) -}}
+  {{- $logo = dict "on_light" .RelPermalink "on_dark" $inverted.RelPermalink -}}
+{{- end -}}
+{{- return $logo -}}

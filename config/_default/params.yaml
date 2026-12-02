@@ -16,38 +16,28 @@ appearance:
 marketing:
   seo:
     site_type: Project
-    local_business_type: ""
-    org_name: "FisiQuímicamente"
     description: "Recursos de Física y Química, tutoriales y ciencia de actualidad."
     twitter: "fqmente"
   verification:
     google: ""
-    baidu: ""
 
 # Site header
 
 header:
   navbar:
     enable: true
-    align: l
-    show_logo: true
-    show_language: false
-    show_day_night: true
-    show_search: true
-    show_translations: true
     highlight_active_link: false
 
 # Site footer
 
 footer:
-  block: custom
   show_translations: true
   text: "&copy; 2020&ndash;{year} Rodrigo Alcaraz de la Osa"
+
 # Localization
 
 locale:
   date_format: "2006-01-02"
-  time_format: "15:04"
 
 # Site features
 
@@ -55,32 +45,12 @@ seasonal:
   bats: false
 
 features:
-  syntax_highlighter:
-    theme_light: nord
-    theme_dark: nord
   repository:
     url: "https://github.com/rodrigoalcarazdelaosa/fisiquimicamente"
-    content_dir: content/es
-    branch: main
-  avatar:
-    gravatar: false
-    shape: circle
   comment:
     provider: "discord"
   search:
     provider: wowchemy
-# Extensions
-
-extensions:
-  cms:
-    branch: main
-    local_backend: false
-
-sharing_image: sharing.png
-sharing_image_en: sharing-en.png
-sharing_image_ca: sharing-ca.png
-
-abstract_length: 135
 
 pdf_embed_api_key:
 

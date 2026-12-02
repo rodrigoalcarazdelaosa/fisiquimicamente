@@ -192,7 +192,7 @@ a.btn.disabled, fieldset:disabled a.btn {
 .btn-outline-primary:is(:hover, :focus, .focus),
 .btn.btn-outline-primary:is(:hover, :focus, .focus),
 .dark .btn.btn-outline-primary:is(:hover, :focus, .focus),
-.btn-outline-primary:not(:disabled, .disabled):is(:active, .active),
+.btn-outline-primary:not(:disabled, .disabled):is(:active, .active, [aria-expanded="true"]),
 .show > .btn-outline-primary.dropdown-toggle {
   color: nord.$nord0;
   background-color: $button-fill;
