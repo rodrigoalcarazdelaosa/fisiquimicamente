@@ -23,9 +23,6 @@ en:
     marketing:
       seo:
         description: "Physics and Chemistry Resources, Tutorials and Current Science."
-    features:
-      repository:
-        content_dir: content/en
 
 # Catalán
 ca:
@@ -39,6 +36,3 @@ ca:
     marketing:
       seo:
         description: "Recursos de Física i Química, tutorials i ciència d'actualitat."
-    features:
-      repository:
-        content_dir: content/ca

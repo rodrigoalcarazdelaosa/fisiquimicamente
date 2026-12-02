@@ -47,7 +47,6 @@ seasonal:
 features:
   repository:
     url: "https://github.com/rodrigoalcarazdelaosa/fisiquimicamente"
-    content_dir: content/es
   comment:
     provider: "discord"
   search:

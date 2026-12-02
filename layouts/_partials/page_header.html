@@ -60,7 +60,7 @@
     {{ partial "components/breadcrumb.html" (dict "page" $page) }}
   {{ end }}
 
-  <h1>{{ $title }}</h1>
+  {{ partial "components/page_title.html" (dict "page" $page "title" $title) }}
 
   {{ with $page.Params.subtitle }}
   <p class="page-subtitle">{{ . | markdownify | emojify }}</p>
@@ -100,7 +100,7 @@
     {{ partial "components/breadcrumb.html" (dict "page" $page) }}
   {{ end }}
 
-  <h1>{{ $title }}</h1>
+  {{ partial "components/page_title.html" (dict "page" $page "title" $title) }}
 
   {{ with $page.Params.subtitle }}
   <p class="page-subtitle">{{ . | markdownify | emojify }}</p>
