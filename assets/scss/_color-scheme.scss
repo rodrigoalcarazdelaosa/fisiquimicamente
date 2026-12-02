@@ -19,6 +19,7 @@
   --menu-shadow: #{rgba(nord.$nord6, 0.11)};
   --code-background: #{nord.$nord3};
   --code-text: #{nord.$nord6};
+  --tooltip-background: #{nord.$nord2};
 }
 
 :root {
@@ -40,6 +41,7 @@
   --menu-shadow: #{rgba(nord.$nord0, 0.11)};
   --code-background: #{nord.$nord4};
   --code-text: #{nord.$nord0};
+  --tooltip-background: #{nord.$nord4};
 }
 
 :root[data-theme="light"] {
