@@ -84,9 +84,11 @@
       {{ $show_day_night := ne site.Params.header.navbar.show_day_night false }}
       {{ $has_day_night_themes := (and site.Params.appearance.theme_day site.Params.appearance.theme_night) }}
       {{ if and $has_day_night_themes $show_day_night }}
+      {{ $theme_label := i18n "theme_selector" }}
       <li class="nav-item">
         <button type="button" id="theme-cycle" class="nav-link theme-cycle" hidden
-                data-label="{{ i18n "theme_selector" }}"
+                data-toggle="tooltip" data-placement="bottom" data-original-title="{{ $theme_label }}"
+                data-label="{{ $theme_label }}"
                 data-modes="{{ slice (i18n "theme_light") (i18n "theme_dark") (i18n "theme_auto") | jsonify }}">
           <span aria-hidden="true"></span>
         </button>

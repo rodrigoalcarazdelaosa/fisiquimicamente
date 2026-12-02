@@ -26,7 +26,7 @@ export function restoreTheme() {
   applyColorScheme();
 }
 
-export function initThemeControl() {
+export function initThemeControl(setTooltipLabel) {
   const button = document.querySelector('#theme-cycle');
   const icon = button?.querySelector('[aria-hidden="true"]');
   const status = document.querySelector('#theme-status');
@@ -45,7 +45,7 @@ export function initThemeControl() {
   function updateButton() {
     icon.textContent = icons[mode];
     const label = `${button.dataset.label} · ${labels[mode]}`;
-    button.title = label;
+    setTooltipLabel(button, label);
     button.setAttribute('aria-label', label);
   }
 
