@@ -102,7 +102,7 @@ social:
 - icon: ☕️
   icon_pack: emoji
   link: /donatius
-  label: Invítanos a un cafè
+  label: Convida’ns a un cafè
   display:
     header: false
     footer: true

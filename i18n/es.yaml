@@ -1,327 +1,116 @@
-# Navigation
-
-- id: toggle_navigation
-  translation: Barra de navegación
-- id: table_of_contents
-  translation: Índice
-- id: on_this_page
-  translation: En esta página
-- id: section_permalink
-  translation: Enlace a esta sección
-- id: back_to_top
-  translation: Regreso al inicio
-- id: home
-  translation: Inicio
-- id: close
-  translation: Cerrar
-- id: footnote
-  translation: Nota al pie
-- id: languages
-  translation: Idiomas
-
-# General
-
-- id: related
-  translation: Relacionado
-- id: minute_read
-  translation: min de lectura
-- id: previous
-  translation: Anterior
-- id: next
-  translation: Siguiente
-- id: main_navigation
-  translation: Navegación principal
-- id: phet_simulation
-  translation: Simulación PhET
-- id: figure
-  translation: "Figura %d:"
-- id: edit_page
-  translation: Edita esta página
-
-# Themes
-
-- id: theme_selector
-  translation: Cambiar tema
-- id: theme_light
-  translation: Claro
-- id: theme_dark
-  translation: Oscuro
-- id: theme_auto
-  translation: Automático
-
-# Buttons
-
-- id: btn_preprint
-  translation: Prepublicación
-- id: btn_pdf
-  translation: PDF
-- id: btn_cite
-  translation: Citar
-- id: btn_slides
-  translation: Diapositivas
-- id: btn_video
-  translation: Vídeo
-- id: btn_code
-  translation: Código fuente
-- id: btn_dataset
-  translation: Datos
-- id: btn_project
-  translation: Proyecto
-- id: btn_poster
-  translation: Póster
-- id: btn_source
-  translation: Documento fuente
-- id: btn_copy
-  translation: Copiar
-- id: btn_copied
-  translation: Copiado
-- id: btn_download
-  translation: Descargar
-- id: btn_text
-  translation: Texto
-
-# About widget
-
-- id: interests
-  translation: Intereses
-- id: education
-  translation: Formación
-- id: user_profile_latest
-  translation: Recientes
-
-# Accomplishments widget
-
-- id: see_certificate
-  translation: Ver certificado
-
-# Experience widget
-
-- id: present
-  translation: Actualmente
-
-# Pages widget
-
-- id: more_pages
-  translation: Ver todo
-- id: more_posts
-  translation: Más entradas
-- id: more_talks
-  translation: Más eventos
-- id: more_publications
-  translation: Más publicaciones
-
-# Contact widget
-
-- id: contact_name
-  translation: Nombre
-- id: contact_email
-  translation: Email
-- id: contact_message
-  translation: Mensaje
-- id: contact_attachment
-  translation: Adjuntar fichero
-- id: contact_send
-  translation: Enviar
-- id: book_appointment
-  translation: Solicitar una cita
-
-# Publication/Event details
-
-- id: abstract
-  translation: Resumen
-- id: publication
-  translation: Publicación
-- id: publication_type
-  translation: Tipo
-- id: date
-  translation: Fecha
-- id: last_updated
-  translation: 📆
-- id: last_edit
-  translation: "✍️ Última edición: "
-- id: event
-  translation: Evento
-- id: location
-  translation: Localización
-- id: pub_paper_conference
-  translation: Artículo de conferencia
-- id: pub_article_journal
-  translation: Artículo de revista
-- id: pub_article
-  translation: Prepublicación
-- id: pub_report
-  translation: Informe
-- id: pub_book
-  translation: Libro
-- id: pub_chapter
-  translation: Capítulo de libro
-- id: pub_thesis
-  translation: Tesis
-- id: pub_patent
-  translation: Patente
-
-# Project details
-
-- id: open_project_site
-  translation: Ir al enlace
-
-# Default titles for archive pages
-
-- id: posts
-  translation: ✍️ Blog
-- id: publications
-  translation: Publicaciones
-- id: talks
-  translation: Eventos
-- id: projects
-  translation: Proyectos
-- id: apuntes-segundo-tercero-eso
-  translation: 📚 Apuntes 2.º ESO &ndash; 3.º ESO
-- id: apuntes-cuarto-eso
-  translation: 📚 Apuntes 4.º ESO
-- id: apuntes-primero-bach
-  translation: 📚 Apuntes 1.º Bach
-- id: apuntes-segundo-bach-fisica
-  translation: 📚 Apuntes 2.º Bach Física
-- id: apuntes-segundo-bach-quimica
-  translation: 📚 Apuntes 2.º Bach Química
-- id: apuntes-formulacion
-  translation: 📚 Apuntes Formulación Nomenclatura Química
-- id: actividades-segundo-tercero-eso
-  translation: 🗒️ Actividades 2.º ESO &ndash; 3.º ESO
-- id: actividades-cuarto-eso
-  translation: 🗒️ Actividades 4.º ESO
-- id: actividades-primero-bach
-  translation: 🗒️ Actividades 1.º Bach
-- id: actividades-segundo-bach-fisica
-  translation: 🗒️ Actividades 2.º Bach Física
-- id: actividades-segundo-bach-quimica
-  translation: 🗒️ Actividades 2.º Bach Química
-- id: actividades-formulacion
-  translation: 🗒️ Actividades Formulación Nomenclatura Química
-- id: juegos-segundo-tercero-eso
-  translation: 🧩 Juegos 2.º ESO &ndash; 3.º ESO
-- id: juegos-cuarto-eso
-  translation: 🧩 Juegos 4.º ESO
-- id: juegos-primero-bach
-  translation: 🧩 Juegos 1.º Bach
-- id: juegos-segundo-bach-fisica
-  translation: 🧩 Juegos 2.º Bach Física
-- id: juegos-segundo-bach-quimica
-  translation: 🧩 Juegos 2.º Bach Química
-- id: juegos-formulacion
-  translation: 🧩 Juegos Formulación Nomenclatura Química
-- id: practicas-segundo-tercero-eso
-  translation: 🧪 Prácticas 2.º ESO &ndash; 3.º ESO
-- id: practicas-cuarto-eso
-  translation: 🧪 Prácticas 4.º ESO
-- id: practicas-primero-bach
-  translation: 🧪 Prácticas 1.º Bach
-- id: practicas-segundo-bach-fisica
-  translation: 🧪 Prácticas 2.º Bach Física
-- id: practicas-segundo-bach-quimica
-  translation: 🧪 Prácticas 2.º Bach Química
-- id: practicas-formulacion
-  translation: 🧪 Prácticas Formulación Nomenclatura Química
-- id: slides
-  translation: 🧑‍🏫 Diapositivas
-- id: authors
-  translation: 👥 Autores
-- id: tutoriales
-  translation: 🤝 Tutoriales
-- id: recursos-online
-  translation: 💻 Recursos online
-
-# Search
-
-- id: search
-  translation: Buscar
-- id: search_placeholder
-  translation: Buscar...
-- id: search_results
-  translation: resultados encontrados
-- id: search_no_results
-  translation: No se encontraron resultados
-- id: search_common_queries
-  translation: Búsquedas comunes
-
-# Error 404
-
-- id: page_not_found
-  translation: Página no encontrada
-- id: 404_recommendations
-  translation: ¿Buscabas una de estas?
-
-# Published with
-
-- id: published_with
-  translation: Publicado con {hugoblox} — el constructor de sitios web gratuito y {repo_link}de código abierto{/repo_link} para {hugo}.
-
-# Paypal
-- id: paypal
-  translation: Invítanos a un café
-
-# Notes tutor
-
-- id: notes_tutor_title
-  translation: "Tutor IA"
-- id: notes_tutor_close
-  translation: "Cerrar tutor"
-- id: notes_tutor_intro
-  translation: "¿Hay algo que no entiendes? Pregunta sobre estos apuntes o selecciona un fragmento del texto."
-- id: notes_tutor_reading
-  translation: "Estás consultando"
-- id: notes_tutor_selected
-  translation: "Fragmento seleccionado"
-- id: notes_tutor_clear_selection
-  translation: "Volver al apartado"
-- id: notes_tutor_conversation
-  translation: "Conversación con el tutor"
-- id: notes_tutor_question
-  translation: "Tu pregunta"
-- id: notes_tutor_placeholder
-  translation: "¿Cómo se explica…?"
-- id: notes_tutor_send
-  translation: "Preguntar"
-- id: notes_tutor_privacy
-  translation: "Al preguntar se enviarán a Cloudflare tu consulta, el contexto de los apuntes y los últimos mensajes. Evita incluir datos personales. La IA puede equivocarse."
-- id: notes_tutor_reset
-  translation: "Borrar conversación"
-- id: notes_tutor_pending
-  translation: "El tutor estará disponible pronto."
-- id: notes_tutor_thinking
-  translation: "Preparando la explicación…"
-- id: notes_tutor_error
-  translation: "No se ha podido obtener la explicación. Inténtalo de nuevo más tarde."
-- id: notes_tutor_unavailable
-  translation: "El tutor no está disponible en este momento. Vuelve a intentarlo más tarde."
-- id: notes_tutor_rate_limit
-  translation: "Has realizado varias consultas seguidas. Espera un minuto antes de volver a preguntar."
-- id: notes_tutor_timeout
-  translation: "La explicación está tardando demasiado. Inténtalo de nuevo."
-- id: notes_tutor_truncated
-  translation: "La respuesta ha alcanzado el límite de extensión. Puedes pedir al tutor que continúe."
-- id: notes_tutor_interrupted
-  translation: "La respuesta se ha interrumpido. Se conserva el texto recibido; puedes pedir al tutor que continúe."
-- id: notes_tutor_you
-  translation: "Tú"
-- id: notes_tutor_assistant
-  translation: "Tutor"
-- id: notes_tutor_pin
-  translation: "Fijar apartado"
-- id: notes_tutor_unpin
-  translation: "Seguir lectura"
-- id: notes_tutor_suggest_simple
-  translation: "Explícalo más fácil"
-- id: notes_tutor_suggest_example
-  translation: "Ponme un ejemplo"
-- id: notes_tutor_privacy_title
-  translation: "Privacidad y límites"
-- id: notes_tutor_loading
-  translation: "Cargando tutor…"
-- id: notes_tutor_load_error
-  translation: "No se ha podido abrir el tutor. Pulsa de nuevo para reintentarlo."
-- id: molecule_unavailable
-  translation: "No se ha podido mostrar la molécula en 3D."
-- id: molecule_print_loading
-  translation: "Preparando las imágenes de las moléculas. Espera antes de imprimir."
+toggle_navigation: "Barra de navegación"
+table_of_contents: "Índice"
+on_this_page: "En esta página"
+section_permalink: "Enlace a esta sección"
+home: "Inicio"
+close: "Cerrar"
+footnote: "Nota al pie"
+languages: "Idiomas"
+related: "Relacionado"
+minute_read: "min de lectura"
+previous: "Anterior"
+next: "Siguiente"
+main_navigation: "Navegación principal"
+phet_simulation: "Simulación PhET"
+figure: "Figura %d:"
+edit_page: "Edita esta página"
+theme_selector: "Cambiar tema"
+theme_light: "Claro"
+theme_dark: "Oscuro"
+theme_auto: "Automático"
+btn_preprint: "Prepublicación"
+btn_pdf: "PDF"
+btn_cite: "Citar"
+btn_slides: "Diapositivas"
+btn_video: "Vídeo"
+btn_code: "Código fuente"
+btn_dataset: "Datos"
+btn_project: "Proyecto"
+btn_poster: "Póster"
+btn_source: "Documento fuente"
+btn_copy: "Copiar"
+btn_copied: "Copiado"
+btn_download: "Descargar"
+interests: "Intereses"
+education: "Formación"
+user_profile_latest: "Recientes"
+present: "Actualmente"
+more_pages: "Ver todo"
+more_posts: "Más entradas"
+contact_name: "Nombre"
+contact_email: "Email"
+contact_message: "Mensaje"
+contact_attachment: "Adjuntar fichero"
+contact_send: "Enviar"
+book_appointment: "Solicitar una cita"
+last_updated: "📆"
+last_edit: "✍️ Última edición: "
+open_project_site: "Ir al enlace"
+posts: "✍️ Blog"
+apuntes-segundo-tercero-eso: "📚 Apuntes 2.º ESO &ndash; 3.º ESO"
+apuntes-cuarto-eso: "📚 Apuntes 4.º ESO"
+apuntes-primero-bach: "📚 Apuntes 1.º Bach"
+apuntes-segundo-bach-fisica: "📚 Apuntes 2.º Bach Física"
+apuntes-segundo-bach-quimica: "📚 Apuntes 2.º Bach Química"
+apuntes-formulacion: "📚 Apuntes Formulación Nomenclatura Química"
+actividades-segundo-tercero-eso: "🗒️ Actividades 2.º ESO &ndash; 3.º ESO"
+actividades-cuarto-eso: "🗒️ Actividades 4.º ESO"
+actividades-primero-bach: "🗒️ Actividades 1.º Bach"
+actividades-segundo-bach-fisica: "🗒️ Actividades 2.º Bach Física"
+actividades-segundo-bach-quimica: "🗒️ Actividades 2.º Bach Química"
+actividades-formulacion: "🗒️ Actividades Formulación Nomenclatura Química"
+juegos-segundo-tercero-eso: "🧩 Juegos 2.º ESO &ndash; 3.º ESO"
+juegos-cuarto-eso: "🧩 Juegos 4.º ESO"
+juegos-primero-bach: "🧩 Juegos 1.º Bach"
+juegos-segundo-bach-fisica: "🧩 Juegos 2.º Bach Física"
+juegos-segundo-bach-quimica: "🧩 Juegos 2.º Bach Química"
+juegos-formulacion: "🧩 Juegos Formulación Nomenclatura Química"
+practicas-segundo-tercero-eso: "🧪 Prácticas 2.º ESO &ndash; 3.º ESO"
+practicas-cuarto-eso: "🧪 Prácticas 4.º ESO"
+practicas-primero-bach: "🧪 Prácticas 1.º Bach"
+practicas-segundo-bach-fisica: "🧪 Prácticas 2.º Bach Física"
+practicas-segundo-bach-quimica: "🧪 Prácticas 2.º Bach Química"
+practicas-formulacion: "🧪 Prácticas Formulación Nomenclatura Química"
+slides: "🧑‍🏫 Diapositivas"
+authors: "👥 Autores"
+tutoriales: "🤝 Tutoriales"
+recursos-online: "💻 Recursos online"
+search: "Buscar"
+search_placeholder: "Buscar..."
+search_results: "resultados encontrados"
+search_no_results: "No se encontraron resultados"
+search_common_queries: "Búsquedas comunes"
+page_not_found: "Página no encontrada"
+404_recommendations: "¿Buscabas una de estas?"
+paypal: "Invítanos a un café"
+notes_tutor_title: "Tutor IA"
+notes_tutor_close: "Cerrar tutor"
+notes_tutor_intro: "¿Hay algo que no entiendes? Pregunta sobre estos apuntes o selecciona un fragmento del texto."
+notes_tutor_reading: "Estás consultando"
+notes_tutor_selected: "Fragmento seleccionado"
+notes_tutor_clear_selection: "Volver al apartado"
+notes_tutor_conversation: "Conversación con el tutor"
+notes_tutor_question: "Tu pregunta"
+notes_tutor_placeholder: "¿Cómo se explica…?"
+notes_tutor_send: "Preguntar"
+notes_tutor_privacy: "Al preguntar se enviarán a Cloudflare tu consulta, el contexto de los apuntes y los últimos mensajes. Evita incluir datos personales. La IA puede equivocarse."
+notes_tutor_reset: "Borrar conversación"
+notes_tutor_pending: "El tutor estará disponible pronto."
+notes_tutor_thinking: "Preparando la explicación…"
+notes_tutor_error: "No se ha podido obtener la explicación. Inténtalo de nuevo más tarde."
+notes_tutor_unavailable: "El tutor no está disponible en este momento. Vuelve a intentarlo más tarde."
+notes_tutor_rate_limit: "Has realizado varias consultas seguidas. Espera un minuto antes de volver a preguntar."
+notes_tutor_timeout: "La explicación está tardando demasiado. Inténtalo de nuevo."
+notes_tutor_truncated: "La respuesta ha alcanzado el límite de extensión. Puedes pedir al tutor que continúe."
+notes_tutor_interrupted: "La respuesta se ha interrumpido. Se conserva el texto recibido; puedes pedir al tutor que continúe."
+notes_tutor_you: "Tú"
+notes_tutor_assistant: "Tutor"
+notes_tutor_pin: "Fijar apartado"
+notes_tutor_unpin: "Seguir lectura"
+notes_tutor_suggest_simple: "Explícalo más fácil"
+notes_tutor_suggest_example: "Ponme un ejemplo"
+notes_tutor_privacy_title: "Privacidad y límites"
+notes_tutor_loading: "Cargando tutor…"
+notes_tutor_load_error: "No se ha podido abrir el tutor. Pulsa de nuevo para reintentarlo."
+molecule_unavailable: "No se ha podido mostrar la molécula en 3D."
+molecule_print_loading: "Preparando las imágenes de las moléculas. Espera antes de imprimir."
