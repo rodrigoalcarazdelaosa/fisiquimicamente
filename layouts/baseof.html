@@ -2,7 +2,7 @@
 {{ "<!-- This site was created with Hugo Blox. https://hugoblox.com -->" | safeHTML }}
 {{ printf "<!-- Last Published: %s -->" (now | time.Format ":date_long") | safeHTML }}
 {{- $language_code := site.Language.Locale | default "en-us" -}}
-<html lang="{{$language_code}}" {{ if in hugo.Data.i18n.rtl.rtl $language_code }}dir="rtl"{{end}}{{ if not (and site.Params.appearance.theme_day site.Params.appearance.theme_night) }} data-theme="{{ if site.Params.appearance.theme_day }}light{{ else }}dark{{ end }}"{{ end }}>
+<html lang="{{$language_code}}" {{ if eq site.Language.Direction "rtl" }}dir="rtl"{{end}}{{ if not (and site.Params.appearance.theme_day site.Params.appearance.theme_night) }} data-theme="{{ if site.Params.appearance.theme_day }}light{{ else }}dark{{ end }}"{{ end }}>
 
 {{ partial "site_head" . }}
 
