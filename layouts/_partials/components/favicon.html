@@ -1,0 +1,4 @@
+{{- with partial "functions/square_logo.html" .Lang }}
+<link rel="icon" type="image/svg+xml" sizes="any" href="{{ .on_light }}">
+<link rel="icon" type="image/svg+xml" sizes="any" href="{{ .on_dark }}" media="(prefers-color-scheme: dark)">
+{{- end }}
