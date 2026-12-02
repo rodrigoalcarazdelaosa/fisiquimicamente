@@ -287,7 +287,7 @@ article .article-metadata {
   z-index: 1040;
 }
 
-.article-mobile-toc summary {
+.article-mobile-toc > summary {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -296,23 +296,31 @@ article .article-metadata {
   height: 3rem;
   padding: 0;
   margin: 0 0 0 auto;
-  color: nord.$nord6;
-  background: nord.$nord0;
-  border: 0;
+  color: var(--page-text);
+  background-color: var(--page-background);
+  border: 1px solid currentColor;
   border-radius: 50%;
-  box-shadow: 0 0.5rem 1.5rem rgba(nord.$nord0, 0.25);
   appearance: none;
   cursor: pointer;
   list-style: none;
   user-select: none;
 }
 
-.dark .article-mobile-toc summary {
+.article-mobile-toc[open] > summary {
   color: nord.$nord0;
-  background: nord.$nord6;
+  background-color: nord.$nord8;
+  border-color: nord.$nord8;
 }
 
-.article-mobile-toc summary::-webkit-details-marker {
+@media (any-hover: hover) {
+  .article-mobile-toc > summary:hover {
+    color: nord.$nord0;
+    background-color: nord.$nord8;
+    border-color: nord.$nord8;
+  }
+}
+
+.article-mobile-toc > summary::-webkit-details-marker {
   display: none;
 }
 
