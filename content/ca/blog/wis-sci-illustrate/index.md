@@ -2,7 +2,6 @@
 title: Women in Science
 subtitle: Històries de dones científiques que han canviat el món, que van perseverar pel bé del coneixement
 summary: Històries de dones científiques que han canviat el món, que van perseverar pel bé del coneixement.
-breadcrumbs: ["blog"]
 date: "2023-07-31T00:00:00Z"
 authors:
 - rodrigo-alcaraz-de-la-osa

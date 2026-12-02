@@ -3,7 +3,6 @@ title: Tinta invisible con cúrcuma
 url: "/recursos-fisica-quimica/practicas-laboratorio/4eso/tinta-invisible-con-curcuma/"
 subtitle: ¿Alguna vez has querido escribir un mensaje secreto que solo tú puedas leer? Con la cúrcuma, puedes hacerlo
 summary: "¿Alguna vez has querido escribir un mensaje secreto que solo tú puedas leer? Con la cúrcuma, puedes hacerlo."
-breadcrumbs: ["recursos-fisica-quimica","practicas-4eso"]
 authors:
 - miguel-quiroga
 tags:

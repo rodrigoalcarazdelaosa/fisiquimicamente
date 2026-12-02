@@ -3,7 +3,6 @@ title: Galicia 2019
 url: "/recursos-fisica-quimica/formacion-profesorado/oposiciones/fisica/galicia-2019-OB-E6/"
 subtitle: Ejercicio 6 de la Opción B
 summary: "Ejercicio 6 de la Opción B."
-breadcrumbs: ["recursos-fisica-quimica","formacion-profesorado","oposiciones","fisica"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - jesica-sanchez-mazon

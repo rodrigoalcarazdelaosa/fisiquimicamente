@@ -2,7 +2,6 @@
 title: "Grafeno"
 subtitle: Mitos y realidades
 summary: "Mitos y realidades."
-breadcrumbs: ["blog"]
 date: "2024-05-30T00:00:00Z"
 authors:
 - manuel-alonso-orts

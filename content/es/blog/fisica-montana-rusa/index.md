@@ -2,7 +2,6 @@
 title: "La física de los loops de las montañas rusas 🎢"
 subtitle: Un vistazo a los principios físicos y los cálculos que utilizan los ingenieros para diseñar los loops de las montañas rusas
 summary: "Un vistazo a los principios físicos y los cálculos que utilizan los ingenieros para diseñar los loops de las montañas rusas."
-breadcrumbs: ["blog"]
 date: "2023-06-08T00:00:00Z"
 authors:
 - rodrigo-alcaraz-de-la-osa

@@ -3,7 +3,6 @@ title: Jumanji
 url: "/recursos-fisica-quimica/juegos/4eso/jumanji/"
 subtitle: Inspirado en la película, para repasar los contenidos de 4.º ESO de una manera *salvaje*
 summary: "Inspirado en la película, para repasar los contenidos de 4.º ESO de una manera *salvaje*."
-breadcrumbs: ["recursos-fisica-quimica","juegos-4eso"]
 authors:
 - pablo-ortega-rodriguez
 tags:

@@ -3,7 +3,6 @@ title: Moviments
 url: "/recursos-fisica-quimica/apunts/4eso/moviments/"
 subtitle: MRU, MRUA i MCU
 summary: "MRU, MRUA i MCU."
-breadcrumbs: ["recursos-fisica-quimica","apunts","4teso"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - oscar-colomar

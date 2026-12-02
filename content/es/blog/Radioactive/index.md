@@ -2,7 +2,6 @@
 title: ☢️ Radioactive ☢️
 subtitle: Análisis de la última película sobre Madame Curie
 summary: "Análisis de la última película sobre Madame Curie."
-breadcrumbs: ["blog"]
 date: "2021-08-24T00:00:00Z"
 authors:
 - jesica-sanchez-mazon

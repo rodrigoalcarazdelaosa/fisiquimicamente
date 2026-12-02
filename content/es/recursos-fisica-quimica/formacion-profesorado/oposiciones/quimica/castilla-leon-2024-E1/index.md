@@ -3,7 +3,6 @@ title: Castilla y León 2024
 url: "/recursos-fisica-quimica/formacion-profesorado/oposiciones/quimica/castilla-leon-2024-E1/"
 subtitle: Ejercicio E1
 summary: "<code style='color: #2E3440;background:#88C0D0'>NOVEDAD</code><br>Ejercicio E1."
-breadcrumbs: ["recursos-fisica-quimica","formacion-profesorado","oposiciones","quimica"]
 tags:
 - oposiciones
 - castilla-león

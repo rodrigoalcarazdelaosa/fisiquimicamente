@@ -1,9 +1,9 @@
 ---
 title: Formulació i nomenclatura de Química Orgànica
+breadcrumb_title: Orgànica
 url: "/recursos-fisica-quimica/apunts/formulacio-nomenclatura-quimica/organica/"
 subtitle: Recomanacions i noms preferits de la IUPAC de 2013
 summary: "Recomanacions i noms preferits de la IUPAC de 2013."
-breadcrumbs: ["recursos-fisica-quimica","apunts","formulacio-nomenclatura-quimica"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - oscar-colomar

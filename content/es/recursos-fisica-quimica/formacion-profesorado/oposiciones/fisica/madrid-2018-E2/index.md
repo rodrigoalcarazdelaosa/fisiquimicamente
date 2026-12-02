@@ -3,7 +3,6 @@ title: Madrid 2018
 url: "/recursos-fisica-quimica/formacion-profesorado/oposiciones/fisica/madrid-2018-E2/"
 subtitle: Ejercicio 2
 summary: Ejercicio 2.
-breadcrumbs: ["recursos-fisica-quimica","formacion-profesorado","oposiciones","fisica"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - jesica-sanchez-mazon

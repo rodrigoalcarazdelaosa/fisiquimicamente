@@ -3,7 +3,6 @@ title: Setembre 2006
 url: "/recursos-fisica-quimica/pau-pbau/catalunya/quimica/setembre-2006/"
 subtitle: Examen complet
 summary: "Examen complet de PAU Química."  # Add a page description.
-breadcrumbs: ["recursos-fisica-quimica","pau-quimica"]
 tags:
 - PAU
 - 2006

@@ -2,7 +2,6 @@
 title: Antimateria
 subtitle: Una historia de desintegraciones, cargas y misterio
 summary: "Una historia de desintegraciones, cargas y misterio."
-breadcrumbs: ["blog"]
 date: "2022-06-04T00:00:00"
 authors:
 - pilar-palanca

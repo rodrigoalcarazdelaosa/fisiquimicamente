@@ -3,7 +3,6 @@ title: Organic Chemistry
 url: "/physics-chemistry-notes/17-18-year-olds/chemistry/organic-chemistry/"
 subtitle: 
 summary: "<code style='color: #2E3440;background:#88C0D0'>COMING SOON</code>"
-breadcrumbs: ["notes","17-18-year-olds","chemistry"]
 tags:
 - notes
 - 17-18-year-olds

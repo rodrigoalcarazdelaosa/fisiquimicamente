@@ -3,7 +3,6 @@ title: Newton, El Principito y el asteroide B-612
 url: "/recursos-fisica-quimica/actividades/2bach/fisica/newton-el-principito-y-el-asteroide-B-612/"
 subtitle: Secuencia de investigación sobre el asteroide B-612 de El Principito
 summary: "<code style='color: #2E3440;background:#88C0D0'>NOVEDAD</code><br>Secuencia de investigación sobre el asteroide B-612 de El Principito."
-breadcrumbs: ["recursos-fisica-quimica","actividades-2bach-fisica"]
 authors:
 - miguel-quiroga
 tags:

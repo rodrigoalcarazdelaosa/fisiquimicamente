@@ -3,7 +3,6 @@ title: Dos elementos ligeros y el futuro del automóvil
 url: "/recursos-fisica-quimica/actividades/2bach/quimica/dos-elementos-ligeros-y-el-futuro-del-automovil/"
 subtitle: Análisis del fundamento científico del empleo de baterías en la propulsión de automóviles
 summary: "Análisis del fundamento científico del empleo de baterías en la propulsión de automóviles."
-breadcrumbs: ["recursos-fisica-quimica","actividades-2bach-quimica"]
 tags:
 - actividades
 - 2º Bach

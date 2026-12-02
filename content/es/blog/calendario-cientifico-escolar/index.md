@@ -2,7 +2,6 @@
 title: Calendario Científico Escolar
 subtitle: 365 efemérides de aniversarios científicos y tecnológicos
 summary: 365 efemérides de aniversarios científicos y tecnológicos.
-breadcrumbs: ["blog"]
 date: "2026-01-20T00:00:00Z"
 authors:
 - rodrigo-alcaraz-de-la-osa

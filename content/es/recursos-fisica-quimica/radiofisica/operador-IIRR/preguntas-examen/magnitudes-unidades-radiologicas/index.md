@@ -3,7 +3,6 @@ title: Magnitudes y unidades radiológicas
 url: "/recursos-fisica-quimica/radiofisica/operador-IIRR/preguntas-examen/magnitudes-unidades-radiologicas/"
 subtitle: Magnitudes radiométricas y dosimétricas y su relación
 summary: "Magnitudes radiométricas y dosimétricas y su relación."
-breadcrumbs: ["recursos-fisica-quimica","radiofisica","operador-IIRR-preguntas-examen"]
 authors:
 - jesica-sanchez-mazon
 tags:

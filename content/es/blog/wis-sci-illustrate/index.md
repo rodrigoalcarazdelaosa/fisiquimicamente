@@ -2,7 +2,6 @@
 title: Women in Science
 subtitle: Historias de mujeres científicas que han cambiado el mundo, que perseveraron por el bien del conocimiento
 summary: Historias de mujeres científicas que han cambiado el mundo, que perseveraron por el bien del conocimiento.
-breadcrumbs: ["blog"]
 date: "2023-07-31T00:00:00Z"
 authors:
 - rodrigo-alcaraz-de-la-osa

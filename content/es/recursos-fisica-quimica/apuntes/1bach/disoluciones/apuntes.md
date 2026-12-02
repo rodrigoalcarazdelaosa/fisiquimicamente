@@ -4,7 +4,6 @@ title: Disoluciones
 url: "/recursos-fisica-quimica/apuntes/1bach/disoluciones/"
 subtitle: Concentración, solubilidad, preparación y propiedades coligativas
 summary: "Concentración, solubilidad, preparación y propiedades coligativas."
-breadcrumbs: ["recursos-fisica-quimica","apuntes","1bach"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - alba-lopez-valenzuela

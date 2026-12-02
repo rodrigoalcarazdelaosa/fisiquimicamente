@@ -2,7 +2,6 @@
 title: ¿De qué color son los gases?
 subtitle: De la estructura electrónica del átomo a la luz de las lámparas de descarga
 summary: "De la estructura electrónica del átomo a la luz de las lámparas de descarga."
-breadcrumbs: ["blog"]
 date: "2022-10-19T00:00:00Z"
 authors:
 - manuel-alonso-orts

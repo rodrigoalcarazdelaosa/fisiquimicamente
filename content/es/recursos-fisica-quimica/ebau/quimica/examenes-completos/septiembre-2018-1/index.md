@@ -3,7 +3,6 @@ title: Septiembre 2018
 url: "/recursos-fisica-quimica/ebau/quimica/examenes-completos/septiembre-2018-1/"
 subtitle: Opción 1
 summary: Opción 1.
-breadcrumbs: ["recursos-fisica-quimica","ebau-quimica-examenes-completos"]
 authors:
 - enrique-ortega-gonzalez
 tags:

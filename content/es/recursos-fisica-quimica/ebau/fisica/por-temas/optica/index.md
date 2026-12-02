@@ -3,7 +3,6 @@ title: Óptica
 url: "/recursos-fisica-quimica/ebau/fisica/por-temas/optica/"
 subtitle: Ejercicios de EBAU resueltos
 summary: Ejercicios de EBAU resueltos.
-breadcrumbs: ["recursos-fisica-quimica","ebau-fisica-por-temas"]
 authors:
 - enrique-ortega-gonzalez
 tags:

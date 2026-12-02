@@ -3,7 +3,6 @@ title: Juny 2017
 url: "/recursos-fisica-quimica/pau-pbau/illes-balears/fisica/juny-2017/"
 subtitle: Examen complet
 summary: "Examen complet de PBAU Física."  # Add a page description.
-breadcrumbs: ["recursos-fisica-quimica","pbau-fisica"]
 tags:
 - PBAU
 - 2017

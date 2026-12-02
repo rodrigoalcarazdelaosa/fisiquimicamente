@@ -3,7 +3,6 @@ title: Estructura atòmica
 url: "/recursos-fisica-quimica/apunts/2eso-3eso/estructura-atomica/"
 subtitle: Teoria atòmica de Dalton, models atòmics, ions i isòtops
 summary: "<code style='color: #2E3440;background:#88C0D0'>PROPERAMENT</code> <br> Teoria atòmica de Dalton, models atòmics, ions i isòtops."
-breadcrumbs: ["recursos-fisica-quimica","apunts","2neso-3reso"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - eduard-cremades

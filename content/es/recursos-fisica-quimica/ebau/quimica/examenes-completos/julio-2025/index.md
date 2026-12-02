@@ -3,7 +3,6 @@ title: Julio 2025
 url: "/recursos-fisica-quimica/ebau/quimica/examenes-completos/julio-2025/"
 subtitle: Examen completo
 summary: "Examen completo de EBAU Química."  # Add a page description.
-breadcrumbs: ["recursos-fisica-quimica","ebau-quimica-examenes-completos"]
 authors:
 - enrique-ortega-gonzalez
 tags:

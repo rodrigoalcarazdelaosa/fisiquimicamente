@@ -13,7 +13,6 @@ banner:
   image: "blog-header.webp"
   caption: "Image adapated from [**inspirexpressmiami**](https://pixabay.com/es/users/inspirexpressmiami-263260/) on [Pixabay](https://pixabay.com/es/)"
 
-breadcrumbs: [""]
 
 cascade:
   type: post

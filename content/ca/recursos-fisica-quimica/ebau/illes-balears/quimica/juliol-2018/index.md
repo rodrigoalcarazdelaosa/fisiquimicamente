@@ -3,7 +3,6 @@ title: Juliol 2018
 url: "/recursos-fisica-quimica/pau-pbau/illes-balears/quimica/juliol-2018/"
 subtitle: Examen complet
 summary: "Examen complet de PBAU Química."  # Add a page description.
-breadcrumbs: ["recursos-fisica-quimica","pbau-quimica"]
 tags:
 - PBAU
 - 2018

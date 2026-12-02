@@ -3,7 +3,6 @@ title: Chemical Thermodynamics
 url: "/physics-chemistry-notes/17-18-year-olds/chemistry/chemical-thermodynamics/"
 subtitle: Energy transformations and spontaneity of chemical reactions
 summary: "<code style='color: #2E3440;background:#88C0D0'>COMING SOON</code> <br> Energy transformations and spontaneity of chemical reactions."
-breadcrumbs: ["notes","17-18-year-olds","chemistry"]
 tags:
 - notes
 - 17-18-year-olds

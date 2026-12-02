@@ -3,7 +3,6 @@ title: Septiembre 2009
 url: "/recursos-fisica-quimica/ebau/quimica/examenes-completos/septiembre-2009/"
 subtitle: Examen completo
 summary: "Examen completo de EBAU Química."  # Add a page description.
-breadcrumbs: ["recursos-fisica-quimica","ebau-quimica-examenes-completos"]
 authors:
 - enrique-ortega-gonzalez
 tags:

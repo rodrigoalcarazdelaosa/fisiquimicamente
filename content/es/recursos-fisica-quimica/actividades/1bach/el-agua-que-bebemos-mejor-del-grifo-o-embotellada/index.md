@@ -3,7 +3,6 @@ title: "El agua que bebemos: ¿mejor del grifo o embotellada?"
 url: "/recursos-fisica-quimica/actividades/1bach/el-agua-que-bebemos-mejor-del-grifo-o-embotellada/"
 subtitle: ¿Cuáles son las ventajas de beber agua mineral (embotellada) frente al agua del grifo?
 summary: "¿Cuáles son las ventajas de beber agua mineral (embotellada) frente al agua del grifo?"
-breadcrumbs: ["recursos-fisica-quimica","actividades-1bach"]
 tags:
 - actividades
 - 1º Bach

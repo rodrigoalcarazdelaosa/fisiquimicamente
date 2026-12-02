@@ -3,7 +3,6 @@ title: ¿Quién es quién?
 url: "/recursos-fisica-quimica/juegos/2eso-3eso/quien-es-quien/"
 subtitle: De compuestos químicos orgánicos e inorgánicos
 summary: "¿Quién es quién? De compuestos químicos orgánicos e inorgánicos."
-breadcrumbs: ["recursos-fisica-quimica","juegos-2eso-3eso"]
 authors:
 - pablo-ortega-rodriguez
 tags:

@@ -2,7 +2,6 @@
 title: 12 principios de la enseñanza guiada por la evidencia
 subtitle: No hay una receta infalible en clase, pero existen ingredientes clave que contribuyen a promover el aprendizaje significativo
 summary: No hay una receta infalible en clase, pero existen ingredientes clave que contribuyen a promover el aprendizaje significativo.
-breadcrumbs: ["blog"]
 date: "2023-06-30T00:00:00Z"
 authors:
 - rodrigo-alcaraz-de-la-osa

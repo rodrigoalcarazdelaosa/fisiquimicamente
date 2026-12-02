@@ -1,7 +1,7 @@
 ---
 title: El abecedario de la Química
+breadcrumb_parent: /recursos-fisica-quimica/actividades/3eso
 summary: "Estudia la Tabla Periódica y sus elementos de una manera atractiva, conectando la química con su historia y nuestro entorno."
-breadcrumbs: ["recursos-fisica-quimica","actividades-3eso"]
 tags:
 - actividades
 - 3º ESO

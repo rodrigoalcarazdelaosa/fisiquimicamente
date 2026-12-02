@@ -3,7 +3,6 @@ title: Termodinámica química
 url: "/recursos-fisica-quimica/ebau/quimica/por-temas/termodinamica-quimica/"
 subtitle: Ejercicios de EBAU resueltos
 summary: Ejercicios de EBAU resueltos.
-breadcrumbs: ["recursos-fisica-quimica","ebau-quimica-por-temas"]
 authors:
 - enrique-ortega-gonzalez
 tags:

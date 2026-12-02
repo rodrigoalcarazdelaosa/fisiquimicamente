@@ -3,7 +3,6 @@ title: Cantabria 2016
 url: "/recursos-fisica-quimica/formacion-profesorado/oposiciones/fisica/cantabria-2016-E2/"
 subtitle: Ejercicio 2
 summary: "Ejercicio 2."
-breadcrumbs: ["recursos-fisica-quimica","formacion-profesorado","oposiciones","fisica"]
 authors:
 - enrique-ortega-gonzalez
 - rodrigo-alcaraz-de-la-osa

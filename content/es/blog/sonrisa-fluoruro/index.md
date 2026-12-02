@@ -2,7 +2,6 @@
 title: "Sonrisa de fluoruro"
 subtitle: "La invención y desarrollo de los electrodos selectivos de iones"
 summary: "La necesidad de medir la concentración de fluoruro de los suministros municipales de agua fomentó la invención y desarrollo de los electrodos selectivos de iones."
-breadcrumbs: ["blog"]
 date: "2021-08-22T00:00:00Z"
 authors:
 - ricardo-estrada-ramirez

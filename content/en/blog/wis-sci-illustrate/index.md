@@ -2,7 +2,6 @@
 title: Women in Science
 subtitle: Stories about Women in Science who have changed the world, who persevered for the sake of knowledge
 summary: Stories about Women in Science who have changed the world, who persevered for the sake of knowledge.
-breadcrumbs: ["blog"]
 date: "2023-07-31T00:00:00Z"
 authors:
 - rodrigo-alcaraz-de-la-osa

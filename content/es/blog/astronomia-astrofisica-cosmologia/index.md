@@ -2,7 +2,6 @@
 title: Astronomía, astrofísica y cosmología
 subtitle: 10 cuestiones básicas de astronomía, astrofísica y cosmología que todo el mundo debería conocer
 summary: 10 cuestiones básicas de astronomía, astrofísica y cosmología que todo el mundo debería conocer.
-breadcrumbs: ["blog"]
 date: "2025-06-02T00:00:00Z"
 authors:
 - rodrigo-alcaraz-de-la-osa

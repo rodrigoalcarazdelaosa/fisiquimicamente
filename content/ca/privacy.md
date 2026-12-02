@@ -6,7 +6,7 @@ share: false  # Show social sharing links?
 profile: false  # Show author profile?
 commentable: false  # Allow visitors to comment? Supported by the Page, Post, and Docs content types.
 editable: false  # Allow visitors to edit the page? Supported by the Page, Post, and Docs content types.
-breadcrumbs: [""]
+
 ---
 
 [<img draggable="false" class="icon" alt="fisiquimicament" src="/icon/logo-fisiquimicament.svg">](/) està publicada amb [**Hugo Blox**](https://hugoblox.com?aff=K4VGj)[^1] per [<img draggable="false" class="icon" alt="hugo" src="/icon/hugo.svg">](https://gohugo.io). En ser una [lloc web estàtic](https://es.wikipedia.org/wiki/Página_web_estática), no recull ni comparteix amb tercers cap dada personal. No obstant això, utilitza serveis externs per afegir diverses funcionalitats, les quals es detallen a la següent llista:[^2]:

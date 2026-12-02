@@ -3,7 +3,6 @@ title: Campo eléctrico
 url: "/recursos-fisica-quimica/apuntes/2bach/fisica/campo-electrico/"
 subtitle: Naturaleza eléctrica de la materia, electrostática, ley de Coulomb, campo eléctrico y movimiento de cargas
 summary: "Naturaleza eléctrica de la materia, electrostática, ley de Coulomb, campo eléctrico y movimiento de cargas."
-breadcrumbs: ["recursos-fisica-quimica","apuntes","2bach","fisica"]
 authors:
 - marta-rada-arias
 - rodrigo-alcaraz-de-la-osa

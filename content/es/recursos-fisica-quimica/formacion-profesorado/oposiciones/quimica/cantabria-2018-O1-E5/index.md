@@ -3,7 +3,6 @@ title: Cantabria 2018
 url: "/recursos-fisica-quimica/formacion-profesorado/oposiciones/quimica/cantabria-2018-O1-E5/"
 subtitle: Ejercicio 5 de la Opción 1
 summary: "Ejercicio 5 de la Opción 1."
-breadcrumbs: ["recursos-fisica-quimica","formacion-profesorado","oposiciones","quimica"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - jesica-sanchez-mazon

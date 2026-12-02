@@ -3,7 +3,6 @@ title: Ondas
 url: "/recursos-fisica-quimica/apuntes/2bach/fisica/ondas/"
 subtitle: Ondas armónicas, sonido y fenómenos ondulatorios
 summary: "Ondas armónicas, sonido y fenómenos ondulatorios."
-breadcrumbs: ["recursos-fisica-quimica","apuntes","2bach","fisica"]
 authors:
 - marta-rada-arias
 - rodrigo-alcaraz-de-la-osa

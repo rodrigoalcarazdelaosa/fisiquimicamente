@@ -1,0 +1,6 @@
+{{- with .Params.breadcrumb_icon -}}
+  {{- with resources.Get . -}}
+    <img draggable="false" class="icon" alt="" src="{{ .RelPermalink }}">{{ " " }}
+  {{- end -}}
+{{- end -}}
+{{- .Params.breadcrumb_title | default (.LinkTitle | plainify | default .Title) | emojify -}}

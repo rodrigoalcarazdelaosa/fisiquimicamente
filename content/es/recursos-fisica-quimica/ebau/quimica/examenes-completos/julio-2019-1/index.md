@@ -3,7 +3,6 @@ title: Julio 2019
 url: "/recursos-fisica-quimica/ebau/quimica/examenes-completos/julio-2019-1/"
 subtitle: Opción 1
 summary: Opción 1.
-breadcrumbs: ["recursos-fisica-quimica","ebau-quimica-examenes-completos"]
 authors:
 - enrique-ortega-gonzalez
 tags:

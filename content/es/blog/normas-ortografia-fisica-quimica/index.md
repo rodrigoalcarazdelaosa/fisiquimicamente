@@ -2,7 +2,6 @@
 title: Normas de ortografía en Física y Química
 subtitle: Normas de ortografía básicas en Física y Química
 summary: Normas de ortografía básicas en Física y Química.
-breadcrumbs: ["blog"]
 date: "2022-11-12T00:00:00Z"
 authors:
 - rodrigo-alcaraz-de-la-osa

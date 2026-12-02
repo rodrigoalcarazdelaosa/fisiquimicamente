@@ -3,7 +3,6 @@ title: Radioterapia
 url: "/recursos-fisica-quimica/radiofisica/operador-IIRR/preguntas-examen/radioterapia/"
 subtitle: Las radiaciones ionizantes y características de los equipos usados en el campo de la radioterapia
 summary: "<code style='color: #2E3440;background:#88C0D0'>NOVEDAD</code><br>Las radiaciones ionizantes y características de los equipos usados en el campo de la radioterapia."
-breadcrumbs: ["recursos-fisica-quimica","radiofisica","operador-IIRR-preguntas-examen"]
 authors:
 - jesica-sanchez-mazon
 tags:

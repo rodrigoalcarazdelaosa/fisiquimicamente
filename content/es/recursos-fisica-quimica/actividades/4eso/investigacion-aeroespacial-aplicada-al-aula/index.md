@@ -3,7 +3,6 @@ title: Investigación aeroespacial aplicada al aula
 url: "/recursos-fisica-quimica/actividades/4eso/investigacion-aeroespacial-aplicada-al-aula/"
 subtitle: Situaciones de aprendizaje para iniciar al alumnado en la investigación aeroespacial aplicada al aula, por medio de STEAM
 summary: "Situaciones de aprendizaje para iniciar al alumnado en la investigación aeroespacial aplicada al aula, por medio de STEAM."
-breadcrumbs: ["recursos-fisica-quimica","actividades-4eso"]
 tags:
 - actividades
 - 4º ESO

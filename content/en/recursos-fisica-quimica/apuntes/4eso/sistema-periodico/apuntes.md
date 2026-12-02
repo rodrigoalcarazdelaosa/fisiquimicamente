@@ -3,7 +3,6 @@ title: Periodic Table
 url: "/physics-chemistry-notes/15-16-year-olds/periodic-table/"
 subtitle: Periodic Table and Electron Configuration
 summary: "<code style='color: #2E3440;background:#88C0D0'>COMING SOON</code> <br> Periodic Table and Electron Configuration."
-breadcrumbs: ["notes","15-16-year-olds"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - alicia-sampedro

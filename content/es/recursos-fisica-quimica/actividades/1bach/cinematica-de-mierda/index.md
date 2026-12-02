@@ -3,7 +3,6 @@ title: Cinemática de mierda
 url: "/recursos-fisica-quimica/actividades/1bach/cinematica-de-mierda/"
 subtitle: 💩 ¿Te puede arruinar un pájaro la cita romántica? ¿Y qué pasa cuando un pingüino decide apuntar con precisión balística?
 summary: "💩 ¿Te puede arruinar un pájaro la cita romántica? ¿Y qué pasa cuando un pingüino decide apuntar con precisión balística?"
-breadcrumbs: ["recursos-fisica-quimica","actividades-1bach"]
 authors:
 - miguel-quiroga
 tags:

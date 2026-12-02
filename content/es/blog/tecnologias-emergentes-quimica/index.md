@@ -2,7 +2,6 @@
 title: Las diez tecnologías emergentes más importantes en Química
 subtitle: Según la IUPAC
 summary: "Las diez tecnologías emergentes más importantes en Química según la IUPAC."
-breadcrumbs: ["blog"]
 date: "2026-07-16T00:00:00Z"
 authors:
 - rodrigo-alcaraz-de-la-osa

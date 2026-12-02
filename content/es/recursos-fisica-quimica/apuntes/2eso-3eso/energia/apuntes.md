@@ -3,7 +3,6 @@ title: Energía
 url: "/recursos-fisica-quimica/apuntes/2eso-3eso/energia/"
 subtitle: Concepto de energía. Transformaciones energéticas. Calor y temperatura. Fuentes de energía
 summary: "Concepto de energía. Transformaciones energéticas. Calor y temperatura. Fuentes de energía."
-breadcrumbs: ["recursos-fisica-quimica","apuntes","2eso-3eso"]
 tags:
 - apuntes
 - 2º ESO

@@ -3,7 +3,6 @@ title: Setembre 2013
 url: "/recursos-fisica-quimica/pau-pbau/catalunya/fisica/setembre-2013/"
 subtitle: Examen complet
 summary: "Examen complet de PAU Física."  # Add a page description.
-breadcrumbs: ["recursos-fisica-quimica","pau-fisica"]
 tags:
 - PAU
 - 2013

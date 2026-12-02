@@ -3,7 +3,6 @@ title: La eficiencia energética es también economía y ecología
 url: "/recursos-fisica-quimica/actividades/4eso/la-eficiencia-energetica-es-tambien-economia-y-ecologia/"
 subtitle: Aprende, mediante descubrimiento, la importancia de adquirir bienes e inmuebles eficientes energéticamente
 summary: "Aprende, mediante descubrimiento, la importancia de adquirir bienes e inmuebles eficientes energéticamente."
-breadcrumbs: ["recursos-fisica-quimica","actividades-4eso"]
 tags:
 - actividades
 - 4º ESO

@@ -3,7 +3,6 @@ title: Aplicaciones de la física nuclear
 url: "/recursos-fisica-quimica/actividades/2bach/fisica/aplicaciones-fisica-nuclear/"
 subtitle: Situación de aprendizaje con casos prácticos
 summary: "Situación de aprendizaje con casos prácticos."
-breadcrumbs: ["recursos-fisica-quimica","actividades-2bach-fisica"]
 tags:
 - actividades
 - 2º Bach

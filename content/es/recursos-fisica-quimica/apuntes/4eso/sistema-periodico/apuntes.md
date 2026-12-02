@@ -3,7 +3,6 @@ title: Sistema periódico
 url: "/recursos-fisica-quimica/apuntes/4eso/sistema-periodico/"
 subtitle: Sistema periódico y configuración electrónica
 summary: "Sistema periódico y configuración electrónica."
-breadcrumbs: ["recursos-fisica-quimica","apuntes","4eso"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - alba-lopez-valenzuela

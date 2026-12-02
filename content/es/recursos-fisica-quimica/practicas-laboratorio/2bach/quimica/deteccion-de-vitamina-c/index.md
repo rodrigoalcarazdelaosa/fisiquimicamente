@@ -3,7 +3,6 @@ title: Detección de vitamina C
 url: "/recursos-fisica-quimica/practicas-laboratorio/2bach/quimica/deteccion-de-vitamina-c/"
 subtitle: Elabora un papel reactivo capaz de detectar la presencia de vitamina C
 summary: "Elabora un papel reactivo capaz de detectar la presencia de vitamina C."
-breadcrumbs: ["recursos-fisica-quimica","practicas-2bach-quimica"]
 authors:
 - miguel-quiroga
 tags:

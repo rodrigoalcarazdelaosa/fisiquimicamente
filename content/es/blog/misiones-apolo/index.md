@@ -2,7 +2,6 @@
 title: Misiones Apolo
 subtitle: Colección de insignias de las misiones tripuladas del Programa Apolo
 summary: Colección de insignias de las misiones tripuladas del Programa Apolo.
-breadcrumbs: ["blog"]
 date: "2023-09-13T00:00:00Z"
 authors:
 - rodrigo-alcaraz-de-la-osa

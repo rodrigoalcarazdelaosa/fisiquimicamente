@@ -3,7 +3,6 @@ title: Setembre 2020
 url: "/recursos-fisica-quimica/pau-pbau/illes-balears/fisica/setembre-2020/"
 subtitle: Examen complet
 summary: "Examen complet de PBAU Física."  # Add a page description.
-breadcrumbs: ["recursos-fisica-quimica","pbau-fisica"]
 tags:
 - PBAU
 - 2020

@@ -2,7 +2,6 @@
 title: ¿Por qué la Luna no tiene atmósfera?
 subtitle: Velocidad de escape y atmósferas planetarias
 summary: "Velocidad de escape y atmósferas planetarias."
-breadcrumbs: ["blog"]
 date: "2022-11-21T00:00:00+01:00"
 authors:
 - manuel-alonso-orts

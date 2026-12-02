@@ -3,7 +3,6 @@ title: ¿Por qué no debo beber alcohol?
 url: "/recursos-fisica-quimica/actividades/2eso-3eso/por-que-no-debo-beber-alcohol/"
 subtitle: Análisis crítico de una medida legal como la de establecer una edad mínima para consumir una droga (alcohol etílico)
 summary: "Análisis crítico de una medida legal como la de establecer una edad mínima para consumir una droga (alcohol etílico)."
-breadcrumbs: ["recursos-fisica-quimica","actividades-2eso-3eso"]
 tags:
 - actividades
 - 2º ESO

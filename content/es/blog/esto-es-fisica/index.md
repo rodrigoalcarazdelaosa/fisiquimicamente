@@ -2,7 +2,6 @@
 title: Esto es Física
 subtitle: Proyecto de divulgación de la Física realizado desde todos los departamentos didácticos del IES Valle del Saja
 summary: Proyecto de divulgación de la Física realizado desde todos los departamentos didácticos del IES Valle del Saja.
-breadcrumbs: ["blog"]
 date: "2024-06-13T00:00:00Z"
 authors:
 - rodrigo-alcaraz-de-la-osa

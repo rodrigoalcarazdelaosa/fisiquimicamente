@@ -2,7 +2,6 @@
 title: Telescopio Espacial James Webb 🔭
 subtitle: Todo sobre el principal observatorio de la próxima década
 summary: Todo sobre el principal observatorio de la próxima década.
-breadcrumbs: ["blog"]
 date: "2022-01-02T00:00:00Z"
 authors:
 - rodrigo-alcaraz-de-la-osa

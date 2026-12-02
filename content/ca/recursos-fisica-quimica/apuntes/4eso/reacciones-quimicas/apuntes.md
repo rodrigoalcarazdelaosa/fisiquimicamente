@@ -3,7 +3,6 @@ title: Reaccions químiques
 url: "/recursos-fisica-quimica/apunts/4eso/reaccions-quimiques/"
 subtitle: Ajust d'equacions químiques i càlculs estequiomètrics
 summary: "Ajust d'equacions químiques, càlculs massa-massa i càlculs massa-volum."
-breadcrumbs: ["recursos-fisica-quimica","apunts","4teso"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - oscar-colomar

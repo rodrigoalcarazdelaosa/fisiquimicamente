@@ -3,7 +3,6 @@ title: Julio 2020
 url: "/recursos-fisica-quimica/ebau/fisica/examenes-completos/julio-2020/"
 subtitle: Examen completo
 summary: "Examen completo de EBAU Física."  # Add a page description.
-breadcrumbs: ["recursos-fisica-quimica","ebau-fisica-examenes-completos"]
 authors:
 - enrique-ortega-gonzalez
 tags:

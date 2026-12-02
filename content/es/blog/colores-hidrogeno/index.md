@@ -2,7 +2,6 @@
 title: Los colores del hidrógeno
 subtitle: ¿Qué significado tiene cada uno?
 summary: ¿Qué significado tiene cada uno?
-breadcrumbs: ["blog"]
 date: "2023-03-18T00:00:00Z"
 authors:
 - rodrigo-alcaraz-de-la-osa

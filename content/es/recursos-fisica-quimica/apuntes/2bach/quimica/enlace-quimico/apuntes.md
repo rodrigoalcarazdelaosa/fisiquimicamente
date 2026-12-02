@@ -7,7 +7,6 @@ show_related: true
 editable: true
 subtitle: Enlace iónico, covalente y metálico. Geometría molecular. Fuerzas intermoleculares
 summary: "Enlace iónico, covalente y metálico. Geometría molecular. Fuerzas intermoleculares."
-breadcrumbs: ["recursos-fisica-quimica","apuntes","2bach","quimica"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - angela-alcaraz-de-la-osa

@@ -3,7 +3,6 @@ title: El misterioso envenenamiento del señor Lafarge
 url: "/recursos-fisica-quimica/actividades/3eso/misterioso-envenenamiento-senor-lafarge/"
 subtitle: Investiga este controvertido capítulo de la historia de la química
 summary: "Investiga este controvertido capítulo de la historia de la química."
-breadcrumbs: ["recursos-fisica-quimica","actividades-3eso"]
 tags:
 - actividades
 - 3º ESO

@@ -3,7 +3,6 @@ title: ¿Es magia? No, son reacciones químicas
 url: "/recursos-fisica-quimica/actividades/2eso-3eso/magia-reacciones-quimicas/"
 subtitle: Crea un videoblog para aprender y difundir la ciencia
 summary: "Crea un videoblog para aprender y difundir la ciencia."
-breadcrumbs: ["recursos-fisica-quimica","actividades-2eso-3eso"]
 tags:
 - actividades
 - 2º ESO

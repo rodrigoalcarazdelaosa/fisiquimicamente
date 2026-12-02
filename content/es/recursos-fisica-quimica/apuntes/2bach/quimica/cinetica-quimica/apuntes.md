@@ -3,7 +3,6 @@ title: Cinética química
 url: "/recursos-fisica-quimica/apuntes/2bach/quimica/cinetica-quimica/"
 subtitle: Velocidad y mecanismos de reacción
 summary: "Velocidad de reacción. Ecuaciones cinéticas. Orden de reacción. Mecanismos de reacción."
-breadcrumbs: ["recursos-fisica-quimica","apuntes","2bach","quimica"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - angela-alcaraz-de-la-osa

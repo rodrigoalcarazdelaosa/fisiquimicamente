@@ -3,7 +3,6 @@ title: ¡Atrápalo!
 url: "/recursos-fisica-quimica/juegos/2eso-3eso/atrapalo/"
 subtitle: Material de laboratorio
 summary: "Juego educativo con el que enseñar el material de laboratorio a nuestro alumnado."
-breadcrumbs: ["recursos-fisica-quimica","juegos-2eso-3eso"]
 authors:
 - miguel-quiroga
 tags:

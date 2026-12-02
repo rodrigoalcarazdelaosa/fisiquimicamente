@@ -3,7 +3,6 @@ title: Cuando la química burló al nazismo
 url: "/recursos-fisica-quimica/actividades/1bach/cuando-la-quimica-burlo-al-nazismo/"
 subtitle: Química, nazis y medallas Nobel disueltas en ácido... ¿Se puede pedir más?
 summary: "Química, nazis y medallas Nobel disueltas en ácido... ¿Se puede pedir más?"
-breadcrumbs: ["recursos-fisica-quimica","actividades-1bach"]
 authors:
 - miguel-quiroga
 tags:

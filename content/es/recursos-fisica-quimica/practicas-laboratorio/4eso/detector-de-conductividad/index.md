@@ -3,7 +3,6 @@ title: Detector de conductividad
 url: "/recursos-fisica-quimica/practicas-laboratorio/4eso/detector-de-conductividad/"
 subtitle: Construimos un instrumento que nos permite detectar si una sustancia conduce o no la corriente eléctrica
 summary: "Construimos un instrumento que nos permite detectar si una sustancia conduce o no la corriente eléctrica."
-breadcrumbs: ["recursos-fisica-quimica","practicas-4eso"]
 authors:
 - miguel-quiroga
 tags:

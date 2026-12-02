@@ -34,6 +34,6 @@
 {{ $foundDivider := false }}
 {{ range $index, $block := where $blocks ".Params.active" "!=" false }}
   {{ $isDivider := and (not $foundDivider) (in (slice "blank" "markdown") (lower ($block.Params.widget | default "markdown"))) (not (in (slice "💡Consejos" "💡Consells") $block.Params.subtitle)) }}
-  {{ partial "functions/parse_block_v1" (dict "page" $ "block" $block "isDivider" $isDivider) }}
+  {{ partial "functions/parse_block_v1" (dict "page" $ "block" $block "isDivider" $isDivider "showBreadcrumb" (eq $index 0)) }}
   {{ if $isDivider }}{{ $foundDivider = true }}{{ end }}
 {{ end }}

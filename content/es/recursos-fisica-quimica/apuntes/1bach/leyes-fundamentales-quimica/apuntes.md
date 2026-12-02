@@ -4,7 +4,6 @@ title: Leyes fundamentales de la Química
 url: "/recursos-fisica-quimica/apuntes/1bach/leyes-fundamentales-quimica/"
 subtitle: Leyes ponderales y leyes de los gases ideales
 summary: "Leyes ponderales y leyes de los gases ideales."
-breadcrumbs: ["recursos-fisica-quimica","apuntes","1bach"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - miguel-quiroga

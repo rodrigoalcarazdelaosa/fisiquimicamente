@@ -3,7 +3,6 @@ title: Ceuta y Melilla 2018
 url: "/recursos-fisica-quimica/formacion-profesorado/oposiciones/quimica/ceuta-melilla-2018-E2/"
 subtitle: Ejercicio 2
 summary: "Ejercicio 2."
-breadcrumbs: ["recursos-fisica-quimica","formacion-profesorado","oposiciones","quimica"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - jesica-sanchez-mazon

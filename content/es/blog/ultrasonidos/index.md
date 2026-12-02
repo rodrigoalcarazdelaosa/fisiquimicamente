@@ -2,7 +2,6 @@
 title: Ultrasonidos
 subtitle: Cómo animales y humanos aprovechamos ondas de frecuencias más allá de nuestro rango auditivo
 summary: "Cómo animales y humanos aprovechamos ondas de frecuencias más allá de nuestro rango auditivo."
-breadcrumbs: ["blog"]
 date: "2022-08-11T00:00:00Z"
 authors:
 - manuel-alonso-orts

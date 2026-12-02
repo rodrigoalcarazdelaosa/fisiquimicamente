@@ -3,7 +3,6 @@ title: La libertad se oxidó
 url: "/recursos-fisica-quimica/actividades/2bach/quimica/la-libertad-se-oxido/"
 subtitle: 🗽 Una actividad que combina narrativa histórica, contexto social y reacciones rédox de forma memorable
 summary: "🗽 Una actividad que combina narrativa histórica, contexto social y reacciones rédox de forma memorable."
-breadcrumbs: ["recursos-fisica-quimica","actividades-2bach-quimica"]
 authors:
 - miguel-quiroga
 tags:

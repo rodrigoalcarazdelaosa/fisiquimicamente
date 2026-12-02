@@ -2,7 +2,6 @@
 title: Tabla Periódica Colaborativa
 subtitle: Una tabla periódica viva y colaborativa
 summary: Una tabla periódica viva y colaborativa.
-breadcrumbs: ["blog"]
 date: "2025-10-29T00:00:00Z"
 authors:
 - rodrigo-alcaraz-de-la-osa

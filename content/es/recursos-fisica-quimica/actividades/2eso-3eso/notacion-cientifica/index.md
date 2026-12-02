@@ -3,7 +3,6 @@ title: Notación científica
 url: "/recursos-fisica-quimica/actividades/2eso-3eso/notacion-cientifica/"
 subtitle: Ficha de actividades con dos ejercicios, uno con coevaluación, y otro gamificado en formato puzzle
 summary: "Ficha de actividades con dos ejercicios, uno con coevaluación, y otro gamificado en formato puzzle."
-breadcrumbs: ["recursos-fisica-quimica","actividades-2eso-3eso"]
 tags:
 - actividades
 - 2º ESO

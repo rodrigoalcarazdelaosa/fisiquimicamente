@@ -3,7 +3,6 @@ title: Trabajo experimental con potenciales y campos eléctricos
 url: "/recursos-fisica-quimica/actividades/2bach/fisica/trabajo-experimental-con-potenciales-y-campos-electricos/"
 subtitle: Aprende, mediante descubrimiento, las consecuencias de las distribuciones de cargas eléctricas en una región del espacio
 summary: "Aprende, mediante descubrimiento, las consecuencias de las distribuciones de cargas eléctricas en una región del espacio."
-breadcrumbs: ["recursos-fisica-quimica","actividades-2bach-fisica"]
 tags:
 - actividades
 - 2º Bach

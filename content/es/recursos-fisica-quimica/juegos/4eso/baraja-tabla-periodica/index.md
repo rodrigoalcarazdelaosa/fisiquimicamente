@@ -3,7 +3,6 @@ title: Baraja de la tabla periódica
 url: "/recursos-fisica-quimica/juegos/4eso/baraja-tabla-periodica/"
 subtitle: Aprende química mientras juegas
 summary: "Una baraja química para conmemorar el Año Internacional de la Tabla Periódica."
-breadcrumbs: ["recursos-fisica-quimica","juegos-4eso"]
 tags:
 - ABJ
 - 4º ESO

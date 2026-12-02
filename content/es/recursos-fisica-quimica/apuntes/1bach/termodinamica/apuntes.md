@@ -4,7 +4,6 @@ title: Termodinámica
 url: "/recursos-fisica-quimica/apuntes/1bach/termodinamica/"
 subtitle: Sistemas, variables y procesos termodinámicos. Intercambios de energía entre sistemas
 summary: "Sistemas, variables y procesos termodinámicos. Intercambios de energía entre sistemas."
-breadcrumbs: ["recursos-fisica-quimica","apuntes","1bach"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - angela-alcaraz-de-la-osa

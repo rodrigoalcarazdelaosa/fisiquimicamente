@@ -3,7 +3,6 @@ title: Sistema periòdic
 url: "/recursos-fisica-quimica/apunts/4eso/sistema-periodic/"
 subtitle: Sistema periòdic i configuració electrònica
 summary: "Sistema periòdic i configuració electrònica."
-breadcrumbs: ["recursos-fisica-quimica","apunts","4teso"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - eduard-cremades

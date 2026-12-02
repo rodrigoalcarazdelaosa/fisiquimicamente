@@ -3,7 +3,6 @@ title: Trivial ESO
 url: "/recursos-fisica-quimica/juegos/4eso/trivial-eso/"
 subtitle: Con un total de 51 tarjetas y 255 preguntas
 summary: "Con un total de 51 tarjetas y 255 preguntas."
-breadcrumbs: ["recursos-fisica-quimica","juegos-4eso"]
 authors:
 - pablo-ortega-rodriguez
 tags:

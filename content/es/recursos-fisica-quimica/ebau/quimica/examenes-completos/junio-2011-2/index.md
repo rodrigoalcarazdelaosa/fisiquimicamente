@@ -3,7 +3,6 @@ title: Junio 2011
 url: "/recursos-fisica-quimica/ebau/quimica/examenes-completos/junio-2011-2/"
 subtitle: Opción 2
 summary: Opción 2.
-breadcrumbs: ["recursos-fisica-quimica","ebau-quimica-examenes-completos"]
 authors:
 - enrique-ortega-gonzalez
 tags:

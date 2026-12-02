@@ -2,7 +2,6 @@
 title: "El color de las joyas: impurezas en cristales"
 subtitle: La ciencia detrás del bello color de las piedras preciosas más cotizadas
 summary: "La ciencia detrás del bello color de las piedras preciosas más cotizadas."
-breadcrumbs: ["blog"]
 date: "2024-02-28T00:00:00Z"
 authors:
 - manuel-alonso-orts

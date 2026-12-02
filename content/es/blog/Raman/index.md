@@ -2,7 +2,6 @@
 title: La espectroscopía Raman
 subtitle: Su descubrimiento y algunas aplicaciones que han llegado hasta Marte
 summary: "Su descubrimiento y algunas aplicaciones que han llegado hasta Marte."
-breadcrumbs: ["blog"]
 date: "2023-08-09T00:00:00Z"
 authors:
 - manuel-alonso-orts

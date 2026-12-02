@@ -2,7 +2,6 @@
 title: Perfil de salida LOMLOE
 subtitle: Conexiones entre las competencias específicas de Física y Química y los descriptores del perfil de salida LOMLOE
 summary: Conexiones entre las competencias específicas de Física y Química y los descriptores del perfil de salida LOMLOE.
-breadcrumbs: ["blog"]
 date: "2022-09-03T00:00:00Z"
 authors:
 - rodrigo-alcaraz-de-la-osa

@@ -3,7 +3,6 @@ title: País Vasco 2016
 url: "/recursos-fisica-quimica/formacion-profesorado/oposiciones/quimica/pais-vasco-2016-K1/"
 subtitle: Ejercicio K1
 summary: "Ejercicio K1."
-breadcrumbs: ["recursos-fisica-quimica","formacion-profesorado","oposiciones","quimica"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - jesica-sanchez-mazon

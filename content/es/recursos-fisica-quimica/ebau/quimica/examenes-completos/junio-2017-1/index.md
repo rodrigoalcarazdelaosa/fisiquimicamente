@@ -3,7 +3,6 @@ title: Junio 2017
 url: "/recursos-fisica-quimica/ebau/quimica/examenes-completos/junio-2017-1/"
 subtitle: Opción 1
 summary: Opción 1.
-breadcrumbs: ["recursos-fisica-quimica","ebau-quimica-examenes-completos"]
 authors:
 - enrique-ortega-gonzalez
 tags:

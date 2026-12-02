@@ -3,7 +3,6 @@ title: La peste del estaño
 url: "/recursos-fisica-quimica/actividades/2bach/quimica/la-peste-del-estano/"
 subtitle: ¿Puede el frío romper un metal? ¿Y dejar al ejército de Napoleón con las chaquetas abiertas en plena campaña rusa?
 summary: "¿Puede el frío romper un metal? ¿Y dejar al ejército de Napoleón con las chaquetas abiertas en plena campaña rusa?"
-breadcrumbs: ["recursos-fisica-quimica","actividades-2bach-quimica"]
 authors:
 - miguel-quiroga
 tags:

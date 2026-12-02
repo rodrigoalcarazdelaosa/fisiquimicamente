@@ -2,7 +2,6 @@
 title: Objetivos de Desarrollo Sostenible
 subtitle: 17 objetivos para transformar nuestro mundo
 summary: "17 objetivos para transformar nuestro mundo."
-breadcrumbs: ["blog"]
 date: "2022-06-16T00:00:00+02:00"
 authors:
 - rodrigo-alcaraz-de-la-osa

@@ -3,7 +3,6 @@ title: País Vasco 2021
 url: "/recursos-fisica-quimica/formacion-profesorado/oposiciones/quimica/pais-vasco-2021-K1/"
 subtitle: Ejercicio K1
 summary: "Ejercicio K1."
-breadcrumbs: ["recursos-fisica-quimica","formacion-profesorado","oposiciones","quimica"]
 tags:
 - oposiciones
 - país-vasco

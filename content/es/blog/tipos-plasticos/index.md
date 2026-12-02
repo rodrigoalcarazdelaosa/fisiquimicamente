@@ -2,7 +2,6 @@
 title: Tipos de plásticos
 subtitle: Principales propiedades y usos de los plásticos básicos
 summary: "Principales propiedades y usos de los plásticos básicos."
-breadcrumbs: ["blog"]
 date: "2022-12-01T00:00:00+01:00"
 authors:
 - rodrigo-alcaraz-de-la-osa

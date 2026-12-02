@@ -3,7 +3,6 @@ title: Detección y medida de la radiación
 url: "/recursos-fisica-quimica/radiofisica/operador-IIRR/preguntas-examen/deteccion-medida-radiacion/"
 subtitle: Generalidades de la detección, tipos de detectores y su uso
 summary: "Generalidades de la detección, tipos de detectores y su uso."
-breadcrumbs: ["recursos-fisica-quimica","radiofisica","operador-IIRR-preguntas-examen"]
 authors:
 - jesica-sanchez-mazon
 tags:

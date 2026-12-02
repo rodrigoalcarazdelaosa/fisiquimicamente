@@ -6,7 +6,7 @@ share: false  # Show social sharing links?
 profile: false  # Show author profile?
 commentable: false  # Allow visitors to comment? Supported by the Page, Post, and Docs content types.
 editable: false  # Allow visitors to edit the page? Supported by the Page, Post, and Docs content types.
-breadcrumbs: [""]
+
 ---
 
 Los [📚 <span style="font-variant:small-caps;">**apuntes**</span>]({{< ref "/recursos-fisica-quimica/apuntes" >}}), [📖 <span style="font-variant:small-caps;">**biografías científicas**</span>]({{< ref "/recursos-fisica-quimica/historia-ciencia" >}}), [📝 <span style="font-variant:small-caps;">**recursos para oposiciones**</span>]({{< ref "/recursos-fisica-quimica/formacion-profesorado/oposiciones" >}}), [🤝 <span style="font-variant:small-caps;">**tutoriales**</span>]({{< ref "/tutoriales" >}}) y entradas del [✍️ <span style="font-variant:small-caps;">**blog**</span>]({{< ref "/blog" >}}) están bajo una [Licencia de Creative Commons Atribución-CompartirIgual 4.0 Internacional](https://creativecommons.org/licenses/by-sa/4.0/deed.es).

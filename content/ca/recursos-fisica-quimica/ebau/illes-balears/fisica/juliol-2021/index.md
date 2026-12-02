@@ -3,7 +3,6 @@ title: Juliol 2021
 url: "/recursos-fisica-quimica/pau-pbau/illes-balears/fisica/juliol-2021/"
 subtitle: Examen complet
 summary: "Examen complet de PBAU Física."  # Add a page description.
-breadcrumbs: ["recursos-fisica-quimica","pbau-fisica"]
 tags:
 - PBAU
 - 2021

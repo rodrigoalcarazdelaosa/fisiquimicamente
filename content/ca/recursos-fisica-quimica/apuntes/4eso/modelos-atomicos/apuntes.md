@@ -3,7 +3,6 @@ title: Models atòmics
 url: "/recursos-fisica-quimica/apunts/4eso/models-atomics/"
 subtitle: Models de Thomson, Rutherford i Bohr
 summary: "Models de Thomson, Rutherford i Bohr."
-breadcrumbs: ["recursos-fisica-quimica","apunts","4teso"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - eduard-cremades

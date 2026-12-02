@@ -2,7 +2,6 @@
 title: Hello World
 subtitle: Questions and Answers about this website
 summary: Questions and Answers about this website.
-breadcrumbs: ["blog"]
 date: "2020-04-28T00:00:00Z"
 authors:
 - rodrigo-alcaraz-de-la-osa

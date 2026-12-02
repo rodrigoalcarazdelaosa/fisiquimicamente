@@ -2,7 +2,6 @@
 title: ¿Cómo se forma el arcoíris?
 subtitle: Y por qué nunca lo podrás alcanzar
 summary: "Cómo se forma el arcoíris y por qué nunca lo podrás alcanzar."
-breadcrumbs: ["blog"]
 date: "2022-02-13T00:00:00Z"
 authors:
 - pilar-palanca

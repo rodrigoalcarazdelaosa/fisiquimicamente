@@ -3,7 +3,6 @@ title: Óptica
 url: "/recursos-fisica-quimica/apuntes/2bach/fisica/optica/"
 subtitle: Naturaleza y propagación de la luz, óptica geométrica, el ojo y los defectos de la visión e instrumentos ópticos
 summary: "<code style='color: #2E3440;background:#88C0D0'>NOVEDAD</code><br>Naturaleza y propagación de la luz, óptica geométrica, el ojo y los defectos de la visión e instrumentos ópticos."
-breadcrumbs: ["recursos-fisica-quimica","apuntes","2bach","fisica"]
 authors:
 - marta-rada-arias
 - rodrigo-alcaraz-de-la-osa

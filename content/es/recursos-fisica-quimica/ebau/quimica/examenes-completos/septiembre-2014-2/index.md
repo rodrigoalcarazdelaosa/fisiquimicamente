@@ -3,7 +3,6 @@ title: Septiembre 2014
 url: "/recursos-fisica-quimica/ebau/quimica/examenes-completos/septiembre-2014-2/"
 subtitle: Opción 2
 summary: Opción 2.
-breadcrumbs: ["recursos-fisica-quimica","ebau-quimica-examenes-completos"]
 authors:
 - enrique-ortega-gonzalez
 tags:

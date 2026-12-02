@@ -3,7 +3,6 @@ title: El jardín de los colores invisibles
 url: "/recursos-fisica-quimica/actividades/2bach/quimica/el-jardin-de-los-colores-invisibles/"
 subtitle: 🌸 Una actividad que une emoción, memoria y equilibrio ácido-base
 summary: "🌸 Una actividad que une emoción, memoria y equilibrio ácido-base."
-breadcrumbs: ["recursos-fisica-quimica","actividades-2bach-quimica"]
 authors:
 - miguel-quiroga
 tags:

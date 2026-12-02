@@ -2,7 +2,6 @@
 title: ¿Qué es el espín?
 subtitle: Una explicación a base de física experimental, mecánica cuántica y teoría de grupos
 summary: "Una explicación del espín a base de física experimental, mecánica cuántica y teoría de grupos."
-breadcrumbs: ["blog"]
 date: "2022-05-02T00:00:00+02:00"
 authors:
 - pilar-palanca

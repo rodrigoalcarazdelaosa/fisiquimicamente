@@ -3,7 +3,6 @@ title: Disoluciones
 url: "/recursos-fisica-quimica/practicas-laboratorio/1bach/disoluciones/"
 subtitle: Disoluciones sólido-líquido, diluciones y mezclas de disoluciones
 summary: "Disoluciones sólido-líquido, diluciones y mezclas de disoluciones."
-breadcrumbs: ["recursos-fisica-quimica","practicas-1bach"]
 authors:
 - alba-lopez-valenzuela
 tags:

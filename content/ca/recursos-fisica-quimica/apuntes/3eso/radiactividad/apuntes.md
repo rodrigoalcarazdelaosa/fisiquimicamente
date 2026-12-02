@@ -3,7 +3,6 @@ title: Radioactivitat
 url: "/recursos-fisica-quimica/apunts/3eso/radioactivitat/"
 subtitle: Breu història, tipus de desintegracions i reaccions nuclears
 summary: "<code style='color: #2E3440;background:#88C0D0'>PROPERAMENT</code><br>Breu història, tipus de desintegracions i reaccions nuclears."
-breadcrumbs: ["recursos-fisica-quimica","apunts","3reso"]
 authors:
 - jesica-sanchez-mazon
 - rodrigo-alcaraz-de-la-osa

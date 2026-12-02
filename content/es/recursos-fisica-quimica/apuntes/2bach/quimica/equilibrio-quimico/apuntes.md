@@ -3,7 +3,6 @@ title: Equilibrio químico
 url: "/recursos-fisica-quimica/apuntes/2bach/quimica/equilibrio-quimico/"
 subtitle: Ley de acción de masas, constante de equilibrio, principio de Le Chatelier y equilibrios heterogéneos
 summary: "Ley de acción de masas. Constante de equilibrio. Principio de Le Chatelier. Equilibrios heterogéneos."
-breadcrumbs: ["recursos-fisica-quimica","apuntes","2bach","quimica"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - angela-alcaraz-de-la-osa

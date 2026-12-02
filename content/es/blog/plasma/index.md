@@ -2,7 +2,6 @@
 title: Plasma
 subtitle: El cuarto estado de la materia
 summary: "El cuarto estado de la materia."
-breadcrumbs: ["blog"]
 date: "2022-05-06T00:00:00Z"
 authors:
 - manuel-alonso-orts

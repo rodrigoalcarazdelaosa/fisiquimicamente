@@ -3,7 +3,6 @@ title: MHS
 url: "/recursos-fisica-quimica/apunts/2batx/fisica/mhs/"
 subtitle: Moviment harmònic simple
 summary: "<code style='color: #2E3440;background:#88C0D0'>PROPERAMENT</code> <br> Moviment harmònic simple."
-breadcrumbs: ["recursos-fisica-quimica","apunts","2batx","fisica"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - oscar-colomar

@@ -3,7 +3,6 @@ title: Sistema periódico
 url: "/recursos-fisica-quimica/apuntes/2bach/quimica/sistema-periodico/"
 subtitle: Tabla periódica, configuración electrónica y propiedades periódicas
 summary: "Tabla periódica y configuración electrónica. Propiedades periódicas."
-breadcrumbs: ["recursos-fisica-quimica","apuntes","2bach","quimica"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - angela-alcaraz-de-la-osa

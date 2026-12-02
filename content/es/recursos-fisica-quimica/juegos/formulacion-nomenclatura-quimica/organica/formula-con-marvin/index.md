@@ -3,7 +3,6 @@ title: Formula con Marvin
 url: "/recursos-fisica-quimica/juegos/formulacion-nomenclatura-quimica/organica/formula-con-marvin/"
 subtitle: Aprende a nombrar y formular los compuestos orgánicos básicos
 summary: "Aprende a nombrar y formular los compuestos orgánicos básicos."
-breadcrumbs: ["recursos-fisica-quimica","juegos-formulacion-nomenclatura-quimica-organica"]
 authors:
 - pablo-ortega-rodriguez
 tags:

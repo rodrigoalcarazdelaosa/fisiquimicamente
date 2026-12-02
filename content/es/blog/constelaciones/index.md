@@ -2,7 +2,6 @@
 title: 🌌 Las 88 constelaciones de la Unión Astronómica Internacional
 subtitle: Astronomía, astrofísica, historia, mitología y cultura pop
 summary: Astronomía, astrofísica, historia, mitología y cultura pop.
-breadcrumbs: ["blog"]
 date: "2023-10-26T00:00:00Z"
 authors:
 - rodrigo-alcaraz-de-la-osa

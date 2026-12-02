@@ -2,7 +2,6 @@
 title: "Los materiales y las cuatro preguntas esenciales de la Química"
 subtitle: "¿Qué es? ¿Cómo lo hago? ¿Cómo lo cambio? ¿Cómo lo explico o predigo?"
 summary: "Una característica común en muchas historias de ciencia ficción es la aparición de materiales de origen extraterrestre, con propiedades inusuales, extraordinarias, a veces benéficas y otras veces perjudiciales para los protagonistas y antagonistas de la historia."
-breadcrumbs: ["blog"]
 date: "2021-09-12T00:00:00Z"
 authors:
 - ricardo-estrada-ramirez

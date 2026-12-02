@@ -3,7 +3,6 @@ title: MAS
 url: "/recursos-fisica-quimica/apuntes/2bach/fisica/mas/"
 subtitle: Movimiento armónico simple
 summary: "Cinemática, dinámica y energía del movimiento armónico simple."
-breadcrumbs: ["recursos-fisica-quimica","apuntes","2bach","fisica"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - alba-lopez-valenzuela

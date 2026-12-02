@@ -3,7 +3,6 @@ title: Distancia de seguridad
 url: "/recursos-fisica-quimica/actividades/4eso/distancia-seguridad/"
 subtitle: ¡Seguridad al volante!
 summary: "¡Seguridad al volante!"
-breadcrumbs: ["recursos-fisica-quimica","actividades-4eso"]
 tags:
 - actividades
 - 4º ESO

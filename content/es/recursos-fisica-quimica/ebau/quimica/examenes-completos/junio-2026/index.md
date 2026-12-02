@@ -3,7 +3,6 @@ title: Junio 2026
 url: "/recursos-fisica-quimica/ebau/quimica/examenes-completos/junio-2026/"
 subtitle: Examen completo
 summary: "Examen completo de EBAU Química."  # Add a page description.
-breadcrumbs: ["recursos-fisica-quimica","ebau-quimica-examenes-completos"]
 authors:
 - enrique-ortega-gonzalez
 tags:

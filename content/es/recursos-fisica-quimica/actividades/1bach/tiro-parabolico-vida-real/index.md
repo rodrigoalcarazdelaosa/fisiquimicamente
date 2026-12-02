@@ -3,7 +3,6 @@ title: Tiro parabólico en la vida real
 url: "/recursos-fisica-quimica/actividades/1bach/tiro-parabolico-vida-real/"
 subtitle: Situación de aprendizaje con Geogebra y creación de un vídeo
 summary: "Situación de aprendizaje con Geogebra y creación de un vídeo."
-breadcrumbs: ["recursos-fisica-quimica","actividades-1bach"]
 tags:
 - actividades
 - 1º Bach

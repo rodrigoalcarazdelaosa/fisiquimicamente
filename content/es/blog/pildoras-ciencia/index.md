@@ -2,7 +2,6 @@
 title: 💊💊 Píldoras de ciencia
 subtitle: 10 cosas que puedes hacer, estudiar o reflexionar en el aula
 summary: 10 cosas que puedes hacer, estudiar o reflexionar en el aula.
-breadcrumbs: ["blog"]
 date: "2020-07-08T00:00:00Z"
 authors:
 - rodrigo-alcaraz-de-la-osa

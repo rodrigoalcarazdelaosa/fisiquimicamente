@@ -3,7 +3,6 @@ title: Trivial Química
 url: "/recursos-fisica-quimica/juegos/2eso/trivial-quimica/"
 subtitle: Versión digital para repasar los contenidos de Química
 summary: "Versión digital para repasar los contenidos de Química."
-breadcrumbs: ["recursos-fisica-quimica","juegos-2eso"]
 authors:
 - pablo-ortega-rodriguez
 tags:

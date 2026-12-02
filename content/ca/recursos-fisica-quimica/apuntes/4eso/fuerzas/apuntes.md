@@ -3,7 +3,6 @@ title: Forces
 url: "/recursos-fisica-quimica/apunts/4eso/forces/"
 subtitle: Lleis de Newton i forces d'especial interès
 summary: "<code style='color: #2E3440;background:#88C0D0'>NOVETAT</code><br>Lleis de Newton i forces d'especial interès."
-breadcrumbs: ["recursos-fisica-quimica","apunts","4teso"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - eduard-cremades

@@ -2,7 +2,6 @@
 title: Hundir la flota periódica
 url: "/recursos-fisica-quimica/juegos/2eso-3eso/hundir-la-flota-periodica/"
 summary: "Aprende a ubicar los elementos de la Tabla Periódica a través del legendario juego [***Hundir La Flota***](https://es.wikipedia.org/wiki/Batalla_naval_(juego)). Original de [**Radical Barbatilo**](https://twitter.com/JGilMunoz), adaptación de **Ivanquifis**."
-breadcrumbs: ["recursos-fisica-quimica","juegos-2eso-3eso"]
 tags:
 - ABJ
 - 2º ESO

@@ -3,7 +3,6 @@ title: Química orgànica
 url: "/recursos-fisica-quimica/apunts/2batx/quimica/quimica-organica/"
 subtitle: Isomeria, reactivitat i polímers
 summary: "Isomeria, reactivitat i polímers."
-breadcrumbs: ["recursos-fisica-quimica", "apunts", "2batx", "quimica"]
 authors:
   - alba-lopez-valenzuela
   - rodrigo-alcaraz-de-la-osa

@@ -2,7 +2,6 @@
 title: Fusión nuclear
 subtitle: El camino hacia la utopía nuclear
 summary: "El camino hacia la utopía nuclear."
-breadcrumbs: ["blog"]
 date: "2022-01-29T00:00:00Z"
 authors:
 - pilar-palanca

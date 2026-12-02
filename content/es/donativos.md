@@ -5,7 +5,7 @@ share: false # Show social sharing links?
 profile: false # Show author profile?
 commentable: false # Allow visitors to comment? Supported by the Page, Post, and Docs content types.
 editable: false # Allow visitors to edit the page? Supported by the Page, Post, and Docs content types.
-breadcrumbs: [""]
+
 ---
 
 **FisiQuímicamente** funciona **sin anuncios**. Si deseas reconocer nuestro esfuerzo, animándonos a seguir preparando materiales de calidad, puedes **invitarnos a un _café_** haciendo click aquí[^1]:

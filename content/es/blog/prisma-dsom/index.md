@@ -2,7 +2,6 @@
 title: Dispersión de colores en un prisma
 subtitle: De Newton a la icónica portada de Pink Floyd
 summary: "De Newton a la icónica portada de Pink Floyd."
-breadcrumbs: ["blog"]
 date: "2023-04-26T00:00:00+02:00"
 authors:
 - manuel-alonso-orts

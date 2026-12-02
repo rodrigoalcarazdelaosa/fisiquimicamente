@@ -3,7 +3,6 @@ title: Galicia 2018
 url: "/recursos-fisica-quimica/formacion-profesorado/oposiciones/fisica/galicia-2018-OB-E3/"
 subtitle: Ejercicio 3 de la Opción B
 summary: "Ejercicio 3 de la Opción B."
-breadcrumbs: ["recursos-fisica-quimica","formacion-profesorado","oposiciones","fisica"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - jesica-sanchez-mazon

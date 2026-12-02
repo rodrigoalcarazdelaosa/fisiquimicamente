@@ -3,7 +3,6 @@ title: Juny 2008
 url: "/recursos-fisica-quimica/pau-pbau/catalunya/quimica/juny-2008/"
 subtitle: Examen complet
 summary: "Examen complet de PAU Química."  # Add a page description.
-breadcrumbs: ["recursos-fisica-quimica","pau-quimica"]
 tags:
 - PAU
 - 2008

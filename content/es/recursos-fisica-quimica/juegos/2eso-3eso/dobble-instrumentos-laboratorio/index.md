@@ -3,7 +3,6 @@ title: Dobble
 url: "/recursos-fisica-quimica/juegos/2eso-3eso/dobble-instrumentos-laboratorio/"
 subtitle: Instrumentos de laboratorio
 summary: "Dobble adaptado para el estudio del instrumental básico de laboratorio."
-breadcrumbs: ["recursos-fisica-quimica","juegos-2eso-3eso"]
 authors:
 - pablo-ortega-rodriguez
 tags:

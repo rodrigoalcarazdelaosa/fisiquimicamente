@@ -3,7 +3,6 @@ title: "Investigando"
 url: "/recursos-fisica-quimica/actividades/2eso/investigando/"
 subtitle: Situaciones de aprendizaje basado en retos
 summary: "Situaciones de aprendizaje basado en retos."
-breadcrumbs: ["recursos-fisica-quimica","actividades-2eso"]
 tags:
 - actividades
 - 2º ESO

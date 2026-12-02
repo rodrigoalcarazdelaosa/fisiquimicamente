@@ -3,7 +3,6 @@ title: Ácido-base
 url: "/recursos-fisica-quimica/practicas-laboratorio/2bach/quimica/acido-base/"
 subtitle: Concepto de pH y valoraciones ácido-base
 summary: "Concepto de pH y valoraciones ácido-base."
-breadcrumbs: ["recursos-fisica-quimica","practicas-2bach-quimica"]
 authors:
 - alba-lopez-valenzuela
 tags:

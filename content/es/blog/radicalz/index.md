@@ -2,7 +2,6 @@
 title: RadicalZ
 subtitle: ¡Descubre el poder de las enzimas con materiales educativos de RadicalZ!
 summary: ¡Descubre el poder de las enzimas con materiales educativos de RadicalZ!
-breadcrumbs: ["blog"]
 date: "2024-10-28T00:00:00Z"
 authors:
 - rodrigo-alcaraz-de-la-osa

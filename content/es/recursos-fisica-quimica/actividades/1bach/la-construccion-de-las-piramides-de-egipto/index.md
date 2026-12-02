@@ -3,7 +3,6 @@ title: "La construcción de las pirámides de Egipto"
 url: "/recursos-fisica-quimica/actividades/1bach/la-construccion-de-las-piramides-de-egipto/"
 subtitle: ¿Cómo se construyeron las pirámides de Egipto?
 summary: "¿Cómo se construyeron las pirámides de Egipto?"
-breadcrumbs: ["recursos-fisica-quimica","actividades-1bach"]
 tags:
 - actividades
 - 1º Bach

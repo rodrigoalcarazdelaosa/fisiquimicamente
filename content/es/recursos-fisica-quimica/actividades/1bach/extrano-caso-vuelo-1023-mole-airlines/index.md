@@ -3,7 +3,6 @@ title: El extraño caso del vuelo 1023 de Mole Airlines
 url: "/recursos-fisica-quimica/actividades/1bach/extrano-caso-vuelo-1023-mole-airlines/"
 subtitle: Conviértete en médico forense y averigua qué pasó en el vuelo 1023
 summary: "Conviértete en médico forense y averigua qué pasó en el vuelo 1023."
-breadcrumbs: ["recursos-fisica-quimica","actividades-1bach"]
 authors:
 - miguel-quiroga
 tags:

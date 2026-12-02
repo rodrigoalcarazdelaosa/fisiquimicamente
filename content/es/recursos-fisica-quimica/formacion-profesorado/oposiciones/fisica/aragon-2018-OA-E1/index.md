@@ -3,7 +3,6 @@ title: Aragón 2018
 url: "/recursos-fisica-quimica/formacion-profesorado/oposiciones/fisica/aragon-2018-OA-E1/"
 subtitle: Ejercicio 1 de la Opción A
 summary: Ejercicio 1 de la Opción A.
-breadcrumbs: ["recursos-fisica-quimica","formacion-profesorado","oposiciones","fisica"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - jesica-sanchez-mazon

@@ -3,7 +3,6 @@ title: Galicia 2016
 url: "/recursos-fisica-quimica/formacion-profesorado/oposiciones/fisica/galicia-2016-E1/"
 subtitle: Ejercicio 1
 summary: "Ejercicio 1."
-breadcrumbs: ["recursos-fisica-quimica","formacion-profesorado","oposiciones","fisica"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - jesica-sanchez-mazon

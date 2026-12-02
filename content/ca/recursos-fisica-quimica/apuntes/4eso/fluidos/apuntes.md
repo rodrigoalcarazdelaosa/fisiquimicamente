@@ -3,7 +3,6 @@ title: Fluids
 url: "/recursos-fisica-quimica/apunts/4eso/fluids/"
 subtitle: Concepte de pressió, principis de la hidrostàtica i física de l'atmosfera
 summary: "<code style='color: #2E3440;background:#88C0D0'>NOVETAT</code><br>Concepte de pressió, principis de la hidrostàtica i física de l'atmosfera."
-breadcrumbs: ["recursos-fisica-quimica","apunts","4teso"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - eduard-cremades

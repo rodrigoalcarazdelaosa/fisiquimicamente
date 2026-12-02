@@ -2,7 +2,6 @@
 title: Ni caos ni desorden. ¿Qué es la entropía?
 subtitle: Una breve explicación sobre una de las magnitudes que más caos ha generado
 summary: "Una breve explicación sobre una de las magnitudes que más caos ha generado."
-breadcrumbs: ["blog"]
 date: "2022-01-23T00:00:00Z"
 authors:
 - pilar-palanca

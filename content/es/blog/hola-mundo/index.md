@@ -2,7 +2,6 @@
 title: Hola Mundo
 subtitle: Preguntas y respuestas sobre este sitio web
 summary: Preguntas y respuestas sobre este sitio web.
-breadcrumbs: ["blog"]
 date: "2020-04-28T00:00:00Z"
 authors:
 - rodrigo-alcaraz-de-la-osa

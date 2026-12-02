@@ -2,7 +2,6 @@
 title: ¿Qué determina el color de un ser vivo?
 subtitle: Orígenes fisicoquímicos y utilidad biológica
 summary: "Orígenes fisicoquímicos y utilidad biológica del color de los animales."
-breadcrumbs: ["blog"]
 date: "2022-04-07T00:00:00Z"
 authors:
 - manuel-alonso-orts

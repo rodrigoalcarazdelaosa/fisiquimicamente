@@ -3,7 +3,6 @@ title: País Vasco 2018
 url: "/recursos-fisica-quimica/formacion-profesorado/oposiciones/fisica/pais-vasco-2018-F2/"
 subtitle: Ejercicio F2
 summary: "Ejercicio F2."
-breadcrumbs: ["recursos-fisica-quimica","formacion-profesorado","oposiciones","fisica"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - jesica-sanchez-mazon

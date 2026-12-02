@@ -3,7 +3,6 @@ title: Cinètica química
 url: "/recursos-fisica-quimica/apunts/2batx/quimica/cinetica-quimica/"
 subtitle: Velocitat i mecanismes de reacció
 summary: "Velocitat de reacció. Equacions cinètiques. Ordre de reacció. Mecanismes de reacció."
-breadcrumbs: ["recursos-fisica-quimica","apunts","2batx","quimica"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - oscar-colomar

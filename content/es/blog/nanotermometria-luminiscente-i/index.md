@@ -2,7 +2,6 @@
 title: Nanotermometría luminiscente I
 subtitle: De los termómetros de mercurio a los basados en *quantum dots*
 summary: "De los termómetros de mercurio a los basados en *quantum dots*."
-breadcrumbs: ["blog"]
 date: "2022-02-05T00:00:00Z"
 authors:
 - manuel-alonso-orts

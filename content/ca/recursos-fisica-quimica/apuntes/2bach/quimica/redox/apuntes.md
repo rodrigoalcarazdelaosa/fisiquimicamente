@@ -3,7 +3,6 @@ title: Redox
 url: "/recursos-fisica-quimica/apunts/2batx/quimica/redox/"
 subtitle: Equilibri i ajust redox, piles galvàniques i electròlisi
 summary: "Equilibri redox. Ajust redox. Piles galvàniques. Electròlisi."
-breadcrumbs: ["recursos-fisica-quimica","apunts","2batx","quimica"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - eduard-cremades

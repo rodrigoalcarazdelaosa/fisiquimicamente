@@ -2,7 +2,6 @@
 title: El origen del color del oro
 subtitle: Nos adentramos en el mundo de la mecánica cuántica y la relatividad para desentrañar la respuesta
 summary: "Nos adentramos en el mundo de la mecánica cuántica y la relatividad para desentrañar la respuesta."
-breadcrumbs: ["blog"]
 date: "2023-07-25T00:00:00Z"
 authors:
 - manuel-alonso-orts

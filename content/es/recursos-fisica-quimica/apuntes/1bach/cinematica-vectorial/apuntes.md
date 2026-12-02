@@ -4,7 +4,6 @@ title: Cinemática vectorial
 url: "/recursos-fisica-quimica/apuntes/1bach/cinematica-vectorial/"
 subtitle: Magnitudes cinemáticas y movimientos rectilíneos
 summary: "<code style='color: #2E3440;background:#88C0D0'>PRÓXIMAMENTE</code><br>Magnitudes cinemáticas y movimientos rectilíneos."
-breadcrumbs: ["recursos-fisica-quimica","apuntes","1bach"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - alba-lopez-valenzuela

@@ -7,7 +7,6 @@ show_related: true
 editable: true
 subtitle: Enllaç iònic, covalent i metàl·lic. Geometria molecular. Forces intermoleculars
 summary: "Enllaç iònic, covalent i metàl·lic. Geometria molecular. Forces intermoleculars."
-breadcrumbs: ["recursos-fisica-quimica","apunts","2batx","quimica"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - oscar-colomar

@@ -3,7 +3,6 @@ title: Simple Harmonic Motion
 url: "/physics-chemistry-notes/17-18-year-olds/physics/shm/"
 subtitle: Description and Equations
 summary: "<code style='color: #2E3440;background:#88C0D0'>COMING SOON</code> <br> Description and Equations."
-breadcrumbs: ["notes","17-18-year-olds","physics"]
 tags:
 - notes
 - 17-18-year-olds

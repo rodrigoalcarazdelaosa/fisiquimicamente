@@ -3,7 +3,6 @@ title: Interacción de la radiación con la materia
 url: "/recursos-fisica-quimica/radiofisica/operador-IIRR/preguntas-examen/interaccion-radiacion-materia/"
 subtitle: Introducción a las radiaciones ionizantes, naturaleza y tipos de radiación e interacción de la radiación con la materia
 summary: "Introducción a las radiaciones ionizantes. Naturaleza y tipos de radiación. Interacción de la radiación con la materia."
-breadcrumbs: ["recursos-fisica-quimica","radiofisica","operador-IIRR-preguntas-examen"]
 authors:
 - jesica-sanchez-mazon
 tags:

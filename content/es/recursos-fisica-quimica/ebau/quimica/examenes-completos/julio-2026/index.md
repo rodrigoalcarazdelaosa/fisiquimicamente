@@ -3,7 +3,6 @@ title: Julio 2026
 url: "/recursos-fisica-quimica/ebau/quimica/examenes-completos/julio-2026/"
 subtitle: Examen completo
 summary: "<code style='color: #2E3440;background:#88C0D0'>NOVEDAD</code><br>Examen completo de EBAU Química."  # Add a page description.
-breadcrumbs: ["recursos-fisica-quimica","ebau-quimica-examenes-completos"]
 authors:
 - enrique-ortega-gonzalez
 tags:

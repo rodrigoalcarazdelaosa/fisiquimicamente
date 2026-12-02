@@ -3,7 +3,6 @@ title: Asturias 2018
 url: "/recursos-fisica-quimica/formacion-profesorado/oposiciones/fisica/asturias-2018-E4/"
 subtitle: Ejercicio 4
 summary: "Ejercicio 4."
-breadcrumbs: ["recursos-fisica-quimica","formacion-profesorado","oposiciones","fisica"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - jesica-sanchez-mazon

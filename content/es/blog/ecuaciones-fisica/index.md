@@ -2,7 +2,6 @@
 title: "Frenesí de la Física: la batalla de las ecuaciones"
 subtitle: 16 ecuaciones que definen la Física
 summary: "16 ecuaciones que definen la Física."
-breadcrumbs: ["blog"]
 date: "2022-04-09T00:00:00Z"
 authors:
 - rodrigo-alcaraz-de-la-osa

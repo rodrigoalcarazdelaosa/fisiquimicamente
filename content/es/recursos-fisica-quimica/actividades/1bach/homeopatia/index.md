@@ -3,7 +3,6 @@ title: Homeopatía
 url: "/recursos-fisica-quimica/actividades/1bach/homeopatia/"
 subtitle: Concentración de disoluciones, sentido crítico y pseudociencias
 summary: "Concentración de disoluciones, sentido crítico y pseudociencias."
-breadcrumbs: ["recursos-fisica-quimica","actividades-1bach"]
 tags:
 - actividades
 - 1º Bach

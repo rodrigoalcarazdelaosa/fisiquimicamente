@@ -4,7 +4,6 @@ title: Reacciones químicas
 url: "/recursos-fisica-quimica/apuntes/1bach/reacciones-quimicas/"
 subtitle: Clasificación y estequiometría de las reacciones químicas
 summary: "Clasificación y estequiometría de las reacciones químicas."
-breadcrumbs: ["recursos-fisica-quimica","apuntes","1bach"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - alba-lopez-valenzuela

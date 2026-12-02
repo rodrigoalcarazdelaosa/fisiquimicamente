@@ -3,7 +3,6 @@ title: Mujeres en ciencia
 url: "/recursos-fisica-quimica/juegos/2eso-3eso/mujeres-en-ciencia/"
 subtitle: ¡Descubre 52 notables, a menudo desconocidas, Mujeres de la Ciencia!
 summary: "¡Descubre 52 notables, a menudo desconocidas, Mujeres de la Ciencia!"
-breadcrumbs: ["recursos-fisica-quimica","juegos-2eso-3eso"]
 tags:
 - ABJ
 - 2º ESO

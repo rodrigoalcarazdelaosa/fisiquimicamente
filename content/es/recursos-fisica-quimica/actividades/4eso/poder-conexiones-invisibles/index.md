@@ -1,7 +1,7 @@
 ---
 title: El poder de las conexiones invisibles
+breadcrumb_parent: /recursos-fisica-quimica/actividades/3eso
 summary: "Situación de aprendizaje para el estudio del enlace químico."
-breadcrumbs: ["recursos-fisica-quimica","actividades-3eso"]
 tags:
 - actividades
 - 3º ESO

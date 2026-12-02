@@ -3,7 +3,6 @@ title: Cantabria 2018
 url: "/recursos-fisica-quimica/formacion-profesorado/oposiciones/quimica/cantabria-2018-O2-E4/"
 subtitle: Ejercicio 4 de la Opción 2
 summary: "Ejercicio 4 de la Opción 2."
-breadcrumbs: ["recursos-fisica-quimica","formacion-profesorado","oposiciones","quimica"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - jesica-sanchez-mazon

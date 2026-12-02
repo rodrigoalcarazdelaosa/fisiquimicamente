@@ -2,7 +2,6 @@
 title: Nanotermometría luminiscente II
 subtitle: ¿En qué se puede parecer una clase de termómetros enanos y detectores de ondas gravitatorias como LIGO?
 summary: "¿En qué se puede parecer una clase de termómetros enanos y detectores de ondas gravitatorias como LIGO?"
-breadcrumbs: ["blog"]
 date: "2022-03-08T00:00:00Z"
 authors:
 - manuel-alonso-orts

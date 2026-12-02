@@ -2,7 +2,6 @@
 title: Conservación del momento angular
 subtitle: Cómo afecta el derretimiento del hielo a la duración del día en la Tierra
 summary: "Cómo afecta el derretimiento del hielo a la duración del día en la Tierra."
-breadcrumbs: ["blog"]
 date: "2022-06-22T00:00:00+02:00"
 authors:
 - manuel-alonso-orts

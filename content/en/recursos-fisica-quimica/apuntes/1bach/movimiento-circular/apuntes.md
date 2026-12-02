@@ -4,7 +4,6 @@ title: Circular Motion
 url: "/physics-chemistry-notes/16-17-year-olds/circular-motion/"
 subtitle: Kinetics and Dynamics of the Circular Motion
 summary: "<code style='color: #2E3440;background:#88C0D0'>COMING SOON</code> <br> Kinetics and Dynamics of the Circular Motion."
-breadcrumbs: ["notes","16-17-year-olds"]
 tags:
 - notes
 - 16-17-year-olds

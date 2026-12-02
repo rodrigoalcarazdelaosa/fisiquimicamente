@@ -3,7 +3,6 @@ title: 🐍🪜 Serpientes y escaleras
 url: "/recursos-fisica-quimica/juegos/2eso/serpientes-y-escaleras/"
 subtitle: Juego muy divertido para hacer un repaso del tema de energía
 summary: "Juego muy divertido para hacer un repaso del tema de energía."
-breadcrumbs: ["recursos-fisica-quimica","juegos-2eso"]
 authors:
 - miguel-quiroga
 tags:

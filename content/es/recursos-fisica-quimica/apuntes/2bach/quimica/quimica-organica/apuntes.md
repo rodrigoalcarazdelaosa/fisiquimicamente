@@ -3,7 +3,6 @@ title: Química orgánica
 url: "/recursos-fisica-quimica/apuntes/2bach/quimica/quimica-organica/"
 subtitle: Isomería, reactividad y polímeros
 summary: "Isomería, reactividad y polímeros."
-breadcrumbs: ["recursos-fisica-quimica", "apuntes", "2bach", "quimica"]
 authors:
   - alba-lopez-valenzuela
   - rodrigo-alcaraz-de-la-osa

@@ -3,7 +3,6 @@ title: Los elementos químicos y la carrera aeroespacial
 url: "/recursos-fisica-quimica/actividades/4eso/los-elementos-quimicos-y-la-carrera-aeroespacial/"
 subtitle: Pedes in terra, ad sidera visus
 summary: "Pedes in terra, ad sidera visus."
-breadcrumbs: ["recursos-fisica-quimica","actividades-4eso"]
 tags:
 - actividades
 - 4º ESO

@@ -3,7 +3,6 @@ title: Dosimetría de la radiación
 url: "/recursos-fisica-quimica/radiofisica/operador-IIRR/preguntas-examen/dosimetria-radiacion/"
 subtitle: Medida de la dosis absorbida por un material como consecuencia de su exposición a las radiaciones ionizantes
 summary: "Definición. Monitores y dosímetros de radiación. Dosimetría interna. Interpretación de las lecturas dosimétricas."
-breadcrumbs: ["recursos-fisica-quimica","radiofisica","operador-IIRR-preguntas-examen"]
 authors:
 - jesica-sanchez-mazon
 tags:

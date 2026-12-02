@@ -3,7 +3,6 @@ title: Juny 2019
 url: "/recursos-fisica-quimica/pau-pbau/catalunya/quimica/juny-2019/"
 subtitle: Examen complet
 summary: "Examen complet de PAU Química."  # Add a page description.
-breadcrumbs: ["recursos-fisica-quimica","pau-quimica"]
 tags:
 - PAU
 - 2019

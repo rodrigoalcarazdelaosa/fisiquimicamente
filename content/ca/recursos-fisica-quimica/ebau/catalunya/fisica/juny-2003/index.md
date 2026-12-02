@@ -3,7 +3,6 @@ title: Juny 2003
 url: "/recursos-fisica-quimica/pau-pbau/catalunya/fisica/juny-2003/"
 subtitle: Examen complet
 summary: "Examen complet de PAU Física."  # Add a page description.
-breadcrumbs: ["recursos-fisica-quimica","pau-fisica"]
 tags:
 - PAU
 - 2003

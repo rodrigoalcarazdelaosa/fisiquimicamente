@@ -3,7 +3,6 @@ title: Navarra 2018
 url: "/recursos-fisica-quimica/formacion-profesorado/oposiciones/fisica/navarra-2018-castellano-E5/"
 subtitle: Castellano · Ejercicio 5
 summary: "Castellano · Ejercicio 5."
-breadcrumbs: ["recursos-fisica-quimica","formacion-profesorado","oposiciones","fisica"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - jesica-sanchez-mazon

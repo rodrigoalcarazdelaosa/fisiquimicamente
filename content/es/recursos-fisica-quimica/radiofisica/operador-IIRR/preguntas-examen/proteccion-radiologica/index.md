@@ -3,7 +3,6 @@ title: Protección radiológica
 url: "/recursos-fisica-quimica/radiofisica/operador-IIRR/preguntas-examen/proteccion-radiologica/"
 subtitle: Criterios generales en protección radiológica
 summary: "Criterios generales en protección radiológica, protección radiológica operacional y gestión y transporte de residuos radiactivos."
-breadcrumbs: ["recursos-fisica-quimica","radiofisica","operador-IIRR-preguntas-examen"]
 authors:
 - jesica-sanchez-mazon
 tags:

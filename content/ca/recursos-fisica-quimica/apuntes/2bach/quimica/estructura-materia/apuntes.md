@@ -3,7 +3,6 @@ title: Estructura de la matèria
 url: "/recursos-fisica-quimica/apunts/2batx/quimica/estructura-materia/"
 subtitle: Mecànica quàntica, orbitals atòmics, estructura electrònica i partícules subatòmiques
 summary: "Mecànica quàntica, orbitals atòmics, estructura electrònica i partícules subatòmiques."
-breadcrumbs: ["recursos-fisica-quimica","apunts","2batx","quimica"]
 authors:
 - rodrigo-alcaraz-de-la-osa
 - oscar-colomar
