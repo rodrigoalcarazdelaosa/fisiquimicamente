@@ -1,5 +1,12 @@
+{{- $source := index .Params 0 -}}
+{{- $svg := "" -}}
+{{- with resources.Get (strings.TrimPrefix "static/" $source) -}}
+    {{- $svg = .Content -}}
+{{- else -}}
+    {{- $svg = readFile $source -}}
+{{- end -}}
 <figure>
-    {{ readFile (print (index .Params 0)) | safeHTML }}
+    {{ $svg | safeHTML }}
     <figcaption>
         {{ index .Params 1 | markdownify | emojify }}
     </figcaption>
