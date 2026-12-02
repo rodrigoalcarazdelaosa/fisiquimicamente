@@ -1,6 +1,6 @@
 {{- /* Generate the search index. */ -}}
 {{- $index := slice -}}
-{{- $pages := site.RegularPages -}}
+{{- $pages := site.RegularPages | union (where (where site.Pages "Kind" "section") "Type" "widget_page") -}}
 {{- /* Add the index page of multi-page content separately since it's not in RegularPages above. */ -}}
 {{- $pages := $pages | union (where (where site.Pages "Kind" "section") "Type" "book") -}}
 {{- /* Add author pages to index so their bios can be searched. Hide empty `/authors/` node. */ -}}
@@ -57,7 +57,13 @@
     {{- /* Add page to index. */ -}}
     {{/* Exclude virtual pages which aren't backed by a file */}}
      {{ if .File }}
-       {{- $index = $index | append (dict "objectID" .File.UniqueID "date" .Date.UTC.Unix "publishdate" .PublishDate "lastmod" .Lastmod.UTC.Unix "expirydate" .ExpiryDate.UTC.Unix "lang" .Lang "permalink" $permalink "relpermalink" $rel_permalink "title" $title "summary" (plainify $desc | htmlUnescape) "content" (partial "functions/plain_content.html" . | truncate 5000) "authors" $authors "kind" .Kind "type" .Type "section" .Section "tags" .Params.Tags "categories" .Params.Categories) -}}
+       {{- $section := .Section -}}
+       {{- if and .IsSection (eq .Type "widget_page") -}}
+         {{- $section = "" -}}
+       {{- else if and .IsPage (in (slice "recursos-fisica-quimica" "presentaciones" "enlaces-interes" "blog") .Section) -}}
+         {{- $section = .Type -}}
+       {{- end -}}
+       {{- $index = $index | append (dict "objectID" .File.UniqueID "date" .Date.UTC.Unix "publishdate" .PublishDate "lastmod" .Lastmod.UTC.Unix "expirydate" .ExpiryDate.UTC.Unix "lang" .Lang "permalink" $permalink "relpermalink" $rel_permalink "title" $title "summary" (plainify $desc | htmlUnescape) "content" (partial "functions/plain_content.html" . | truncate 5000) "authors" $authors "kind" .Kind "type" .Type "section" $section "tags" .Params.Tags "categories" .Params.Categories) -}}
      {{ end }}
 
   {{- end -}}

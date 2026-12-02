@@ -1,0 +1,135 @@
+# Former listing and RSS URLs by language.
+# lastPage is set for listings with more than one page.
+es:
+  actividades-cuarto-eso:
+    target: /recursos-fisica-quimica/actividades/4eso/
+  actividades-formulacion:
+    target: /recursos-fisica-quimica/actividades/formulacion-nomenclatura-quimica/
+  actividades-primero-bach:
+    target: /recursos-fisica-quimica/actividades/1bach/
+  actividades-segundo-bach-fisica:
+    target: /recursos-fisica-quimica/actividades/2bach/fisica/
+  actividades-segundo-bach-quimica:
+    target: /recursos-fisica-quimica/actividades/2bach/quimica/
+  actividades-segundo-tercero-eso:
+    target: /recursos-fisica-quimica/actividades/
+    lastPage: 2
+  apuntes-cuarto-eso:
+    target: /recursos-fisica-quimica/apuntes/4eso/
+  apuntes-formulacion:
+    target: /recursos-fisica-quimica/apuntes/formulacion-nomenclatura-quimica/
+  apuntes-primero-bach:
+    target: /recursos-fisica-quimica/apuntes/1bach/
+  apuntes-segundo-bach-fisica:
+    target: /recursos-fisica-quimica/apuntes/2bach/fisica/
+  apuntes-segundo-bach-quimica:
+    target: /recursos-fisica-quimica/apuntes/2bach/quimica/
+  apuntes-segundo-tercero-eso:
+    target: /recursos-fisica-quimica/apuntes/
+    lastPage: 2
+  biografias-cientificas:
+    target: /recursos-fisica-quimica/historia-ciencia/
+    lastPage: 2
+  ebau-fisica-examenes:
+    target: /recursos-fisica-quimica/ebau/fisica/examenes-completos/
+    lastPage: 6
+  ebau-fisica-preguntas:
+    target: /recursos-fisica-quimica/ebau/fisica/por-temas/
+  ebau-quimica-examenes:
+    target: /recursos-fisica-quimica/ebau/quimica/examenes-completos/
+    lastPage: 6
+  ebau-quimica-preguntas:
+    target: /recursos-fisica-quimica/ebau/quimica/por-temas/
+  enlaces-paginas-amigas:
+    target: /enlaces-interes/paginas-amigas/
+  enlaces-recursos-online:
+    target: /enlaces-interes/recursos-online/
+    lastPage: 8
+  juegos-cuarto-eso:
+    target: /recursos-fisica-quimica/juegos/4eso/
+  juegos-formulacion:
+    target: /recursos-fisica-quimica/juegos/formulacion-nomenclatura-quimica/
+  juegos-segundo-tercero-eso:
+    target: /recursos-fisica-quimica/juegos/
+  operador-iirr-preguntas:
+    target: /recursos-fisica-quimica/radiofisica/operador-IIRR/preguntas-examen/
+  oposiciones-fisica-ejercicios:
+    target: /recursos-fisica-quimica/formacion-profesorado/oposiciones/fisica/
+    lastPage: 3
+  oposiciones-quimica-ejercicios:
+    target: /recursos-fisica-quimica/formacion-profesorado/oposiciones/quimica/
+  practicas-cuarto-eso:
+    target: /recursos-fisica-quimica/practicas-laboratorio/4eso/
+  practicas-primero-bach:
+    target: /recursos-fisica-quimica/practicas-laboratorio/1bach/
+  practicas-segundo-bach-fisica:
+    target: /recursos-fisica-quimica/practicas-laboratorio/2bach/fisica/
+  practicas-segundo-bach-quimica:
+    target: /recursos-fisica-quimica/practicas-laboratorio/2bach/quimica/
+  proteccion-radiologica:
+    target: /recursos-fisica-quimica/radiofisica/RFIR/PR/
+  recursos-aprendizaje:
+    target: /recursos-fisica-quimica/formacion-profesorado/master/aprendizaje/
+    lastPage: 2
+  recursos-curriculum:
+    target: /recursos-fisica-quimica/formacion-profesorado/master/curriculum/
+  recursos-dosimetria-fisica-clinica:
+    target: /recursos-fisica-quimica/radiofisica/ciclos-formativos/radioterapia-dosimetria/dosimetria-fisica-clinica/
+  recursos-fundamentos-fisicos-equipos:
+    target: /recursos-fisica-quimica/radiofisica/ciclos-formativos/
+  recursos-ingles-profesional:
+    target: /recursos-fisica-quimica/radiofisica/ciclos-formativos/
+  recursos-proyectos:
+    target: /recursos-fisica-quimica/formacion-profesorado/master/proyectos/
+  recursos-tecnicas-radiofarmacia:
+    target: /recursos-fisica-quimica/radiofisica/ciclos-formativos/imagen-diagnostico-medicina-nuclear/tecnicas-radiofarmacia/
+  slides:
+    target: /recursos-fisica-quimica/
+en:
+  apuntes-cuarto-eso:
+    target: /physics-chemistry-notes/15-16-year-olds/
+  apuntes-formulacion:
+    target: /physics-chemistry-notes/nomenclature-chemistry/
+  apuntes-primero-bach:
+    target: /physics-chemistry-notes/16-17-year-olds/
+  apuntes-segundo-bach-fisica:
+    target: /physics-chemistry-notes/17-18-year-olds/physics/
+  apuntes-segundo-bach-quimica:
+    target: /physics-chemistry-notes/17-18-year-olds/chemistry/
+  apuntes-segundo-tercero-eso:
+    target: /physics-chemistry-notes/
+  enlaces-recursos-online:
+    target: /online-resources/
+    lastPage: 4
+ca:
+  apuntes-cuarto-eso:
+    target: /recursos-fisica-quimica/apunts/4eso/
+  apuntes-formulacion:
+    target: /recursos-fisica-quimica/apunts/formulacio-nomenclatura-quimica/
+  apuntes-primero-bach-fisica:
+    target: /recursos-fisica-quimica/apunts/1batx/fisica/
+  apuntes-primero-bach-quimica:
+    target: /recursos-fisica-quimica/apunts/1batx/quimica/
+  apuntes-segundo-bach-fisica:
+    target: /recursos-fisica-quimica/apunts/2batx/fisica/
+  apuntes-segundo-bach-quimica:
+    target: /recursos-fisica-quimica/apunts/2batx/quimica/
+  apuntes-segundo-tercero-eso:
+    target: /recursos-fisica-quimica/apunts/
+    lastPage: 2
+  enlaces-recursos-online:
+    target: /recursos-online/
+  pau-fisica-examenes:
+    target: /recursos-fisica-quimica/pau-pbau/catalunya/fisica/
+    lastPage: 5
+  pau-quimica-examenes:
+    target: /recursos-fisica-quimica/pau-pbau/catalunya/quimica/
+    lastPage: 5
+  pbau-fisica-examenes:
+    target: /recursos-fisica-quimica/pau-pbau/illes-balears/fisica/
+    lastPage: 3
+  pbau-quimica-examenes:
+    target: /recursos-fisica-quimica/pau-pbau/illes-balears/quimica/
+    lastPage: 2
+  slides:
+    target: /recursos-fisica-quimica/apunts/

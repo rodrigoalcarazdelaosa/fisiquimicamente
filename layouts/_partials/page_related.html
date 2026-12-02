@@ -13,7 +13,7 @@
 	    {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
 	    {{ end }}
       <li>
-        {{ $sec := substr .Section 0 4 }}
+        {{ $sec := substr .Type 0 4 }}
         {{ if eq $sec "apun" }}
         <a href="{{$link}}" {{ $target | safeHTMLAttr }}>📚 {{ .Title }}</a>
         {{ else if eq $sec "acti" }}

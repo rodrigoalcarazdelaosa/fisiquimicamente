@@ -1,12 +1,15 @@
 +++
 # A Skills section created with the Featurette widget.
 widget = "features"  # See https://sourcethemes.com/academic/docs/page-builder/
-headless = true  # This file represents a page section.
 active = true  # Activate this widget? true/false
 weight = 2  # Order that this section will appear.
 
 title = "💼 Recursos de Física i Química"
 subtitle = ""
+
+[build]
+  list = "local"
+  render = "never"
 
 # Showcase personal skills or business features.
 #

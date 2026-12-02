@@ -7,11 +7,11 @@ main:
     identifier: recursos-fiq
     weight: 1
   - name: 📚 Apunts
-    pageRef: /apuntes
+    pageRef: /recursos-fisica-quimica/apuntes
     parent: recursos-fiq
     weight: 1
   - name: 🎓 PAU/PBAU
-    pageRef: /ebau
+    pageRef: /recursos-fisica-quimica/ebau
     parent: recursos-fiq
     weight: 2
   - name: 🤝 Tutorials
@@ -27,11 +27,11 @@ main:
     pageRef: /tutoriales/presentacion-informacion
     weight: 2
   - name: 🔗 Recursos online
-    pageRef: /recursos-online
+    pageRef: /enlaces-interes/recursos-online
     identifier: recursos-online
     weight: 4
   - name: ✍️ Blog
-    pageRef: /post
+    pageRef: /blog
     weight: 5
   - name: 👥 Equip
     pageRef: /equipo

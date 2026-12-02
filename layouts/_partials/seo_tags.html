@@ -95,8 +95,6 @@
   {{ $og_image = (partial "blox-core/functions/get_icon" 512).Permalink }}
   {{ $twitter_card = "summary" }}
 {{ end }}
-{{ $scr.Set "og_image" $og_image }}{{/* Set `og_image` globally for `rss.xml`. */}}
-
 {{ $title := partial "blox-core/functions/get_page_title" . }}
 
 {{/* Twitter metadata. */}}

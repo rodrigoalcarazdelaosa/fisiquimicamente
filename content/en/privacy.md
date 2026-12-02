@@ -5,7 +5,7 @@ share: false  # Show social sharing links?
 profile: false  # Show author profile?
 commentable: false  # Allow visitors to comment? Supported by the Page, Post, and Docs content types.
 editable: false  # Allow visitors to edit the page? Supported by the Page, Post, and Docs content types.
-breadcrumbs: [""]
+
 ---
 
 [<img draggable="false" class="icon" alt="physichemically" src="/icon/logo-physichemically.svg">](/) is published with [**Hugo Blox**](https://hugoblox.com?aff=K4VGj)[^1] for [<img draggable="false" class="icon" alt="hugo" src="/icon/hugo.svg">](https://gohugo.io). Being a [static website](https://en.wikipedia.org/wiki/Static_web_page), it does not collect or share any personal data with third parties. However, it uses external services to add various functionalities, which are detailed in the following list[^2]:

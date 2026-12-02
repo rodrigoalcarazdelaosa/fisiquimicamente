@@ -16,7 +16,7 @@ en:
     authors: "/author/:slug/"
     tags: "/tag/:slug/"
     categories: "/category/:slug/"
-    post: "/blog/:year/:month/:day/:slug"
+    blog: "/blog/:year/:month/:day/:slug"
   params:
     marketing:
       seo:

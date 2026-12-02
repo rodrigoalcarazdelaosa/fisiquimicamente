@@ -1,0 +1,43 @@
+name: Auditoría de Hugo
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Hugo audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - run: bash .github/scripts/install-hugo.sh
+
+      - uses: actions/cache@v6
+        with:
+          path: resources
+          key: fisiquimicamente-hugo-resources-${{ hashFiles('build-versions.env', '.github/scripts/install-hugo.sh', 'config/_default/hugo.yaml') }}
+
+      - name: Compilar y auditar los tres idiomas
+        env:
+          HUGO_MINIFY_TDEWOLFF_HTML_KEEPCOMMENTS: "true"
+          HUGO_ENABLEMISSINGTRANSLATIONPLACEHOLDERS: "true"
+          HUGOxPARAMSxSECURITYxCSPxENFORCE_SCRIPTS: "true"
+        run: |
+          source get_last_commit_hash.sh
+          output="$RUNNER_TEMP/hugo-audit"
+          hugo --gc --minify --destination "$output"
+
+          pattern='<!-- raw HTML omitted -->|ZgotmplZ|\[i18n\]|\(<nil>\)|\(&lt;nil&gt;\)|hahahugo'
+          status=0
+          grep -rinoEI -- "$pattern" "$output" || status=$?
+          case "$status" in
+            1) echo "Auditoría de Hugo limpia" ;;
+            0) exit 1 ;;
+            *) exit "$status" ;;
+          esac

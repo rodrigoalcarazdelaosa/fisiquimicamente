@@ -1,0 +1,53 @@
+# Keep the author taxonomy and Rodrigo's personal section at their public paths.
+mounts:
+  - source: content/es
+    target: content
+    files: ["! equipo/autores/**"]
+    sites:
+      matrix:
+        languages: [es]
+  - source: content/es/equipo/autores
+    target: content/authors
+    files: ["! rodrigo-alcaraz-de-la-osa/perfil/**"]
+    sites:
+      matrix:
+        languages: [es]
+  - source: content/es/equipo/autores/rodrigo-alcaraz-de-la-osa/perfil
+    target: content/equipo/rodrigo-alcaraz-de-la-osa
+    sites:
+      matrix:
+        languages: [es]
+  - source: content/en
+    target: content
+    files: ["! equipo/autores/**"]
+    sites:
+      matrix:
+        languages: [en]
+  - source: content/en/equipo/autores
+    target: content/authors
+    files: ["! rodrigo-alcaraz-de-la-osa/perfil/**"]
+    sites:
+      matrix:
+        languages: [en]
+  - source: content/en/equipo/autores/rodrigo-alcaraz-de-la-osa/perfil
+    target: content/equipo/rodrigo-alcaraz-de-la-osa
+    sites:
+      matrix:
+        languages: [en]
+  - source: content/ca
+    target: content
+    files: ["! equipo/autores/**"]
+    sites:
+      matrix:
+        languages: [ca]
+  - source: content/ca/equipo/autores
+    target: content/authors
+    files: ["! rodrigo-alcaraz-de-la-osa/perfil/**"]
+    sites:
+      matrix:
+        languages: [ca]
+  - source: content/ca/equipo/autores/rodrigo-alcaraz-de-la-osa/perfil
+    target: content/equipo/rodrigo-alcaraz-de-la-osa
+    sites:
+      matrix:
+        languages: [ca]

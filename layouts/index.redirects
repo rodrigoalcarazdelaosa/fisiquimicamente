@@ -1,6 +1,23 @@
-# Netlify redirects
+# Cloudflare Pages redirects
 # Automatically generated
-# Documentation: https://docs.netlify.com/routing/redirects/
+# Documentation: https://developers.cloudflare.com/pages/configuration/redirects/
+{{- /* Match the former listing, its pagination, and its feed without redirecting attachments. */ -}}
+{{- $homeFeed := .OutputFormats.Get "RSS" -}}
+{{- range $slug, $section := index hugo.Data.legacy_sections site.Language.Lang -}}
+  {{- $root := printf "/%s" $slug -}}
+  {{- $paths := slice $root -}}
+  {{- if ne $slug "slides" -}}
+    {{- range seq ($section.lastPage | default 1) -}}
+      {{- $paths = $paths | append (printf "%s/page/%d" $root .) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range $paths -}}
+    {{- printf "\n%s %s 301\n%s/ %s 301\n%s/index.html %s 301" . $section.target . $section.target . $section.target -}}
+  {{- end -}}
+  {{- with $homeFeed -}}
+    {{- printf "\n%s/index.xml %s 301" $root .RelPermalink -}}
+  {{- end -}}
+{{- end -}}
 {{- /* Note: code purposely un-indented to preserve required spacing in output. */ -}}
 {{- range hugo.Sites -}}
 {{- range $page := where .Pages ".Aliases" "!=" nil -}}

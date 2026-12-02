@@ -1,8 +1,4 @@
-{{ $current_page := . }}
 {{ $article := partial "functions/book_content.html" . }}
-
-{{/* Check whether to show breadcrumb navigation. */}}
-{{ $show_breadcrumb := .Params.show_breadcrumb }}
 
 <div class="docs">
   <div class="docs-layout">
@@ -27,9 +23,7 @@
 
     <main class="docs-content" role="main">
 
-      {{ if $show_breadcrumb }}
-        {{ partial "components/breadcrumb" $current_page }}
-      {{ end }}
+      {{ partial "components/breadcrumb.html" (dict "page" . "navClass" "d-none d-md-flex") }}
 
       {{/* Cover image */}}
       {{ $cover_image := partial "blox-core/functions/get_featured_image.html" . }}

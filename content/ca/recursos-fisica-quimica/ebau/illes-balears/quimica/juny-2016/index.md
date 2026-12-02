@@ -1,0 +1,25 @@
+---
+title: Juny 2016
+url: "/recursos-fisica-quimica/pau-pbau/illes-balears/quimica/juny-2016/"
+subtitle: Examen complet
+summary: "Examen complet de PBAU Química."  # Add a page description.
+tags:
+- PBAU
+- 2016
+categories:
+- Química
+
+image:
+  preview_only: true
+
+#build:
+#  render: never
+
+# Optional external URL for project (replaces project detail page).
+# external_link: https://drive.google.com/file/d/0B6t6-aLmKtoLYVlWdFM2Ym5fV28/view
+type: pbau-quimica-examenes
+commentable: true
+show_related: true
+---
+
+{{% embed_pdf url="https://fisiquimicament.com/recursos-fisica-quimica/pau-pbau/illes-balears/quimica/juny-2016/juny-2016-PBAU-Quimica.pdf" filename="juny-2016-PBAU-Quimica.pdf" %}}

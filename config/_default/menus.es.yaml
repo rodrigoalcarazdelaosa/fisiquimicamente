@@ -11,49 +11,49 @@ main:
       overview: 💼 Todos los recursos
       emoji: 💼
   - name: Apuntes
-    pageRef: /apuntes
+    pageRef: /recursos-fisica-quimica/apuntes
     parent: recursos-fyq
     weight: 1
     params:
       emoji: 📚
   - name: Actividades
-    pageRef: /actividades
+    pageRef: /recursos-fisica-quimica/actividades
     parent: recursos-fyq
     weight: 2
     params:
       emoji: 🗒️
   - name: Juegos
-    pageRef: /juegos
+    pageRef: /recursos-fisica-quimica/juegos
     parent: recursos-fyq
     weight: 3
     params:
       emoji: 🧩
   - name: Prácticas de laboratorio
-    pageRef: /practicas-laboratorio
+    pageRef: /recursos-fisica-quimica/practicas-laboratorio
     parent: recursos-fyq
     weight: 4
     params:
       emoji: 🧪
   - name: Historia de la Ciencia
-    pageRef: /historia-ciencia
+    pageRef: /recursos-fisica-quimica/historia-ciencia
     parent: recursos-fyq
     weight: 5
     params:
       emoji: 📖
   - name: EBAU
-    pageRef: /ebau
+    pageRef: /recursos-fisica-quimica/ebau
     parent: recursos-fyq
     weight: 6
     params:
       emoji: 🎓
   - name: Formación del profesorado
-    pageRef: /formacion-profesorado
+    pageRef: /recursos-fisica-quimica/formacion-profesorado
     parent: recursos-fyq
     weight: 7
     params:
       emoji: 🧑‍🏫
   - name: Radiofísica
-    pageRef: /radiofisica
+    pageRef: /recursos-fisica-quimica/radiofisica
     parent: recursos-fyq
     weight: 8
     params:
@@ -75,15 +75,15 @@ main:
     identifier: enlaces-interes
     weight: 3
   - name: 💻 Recursos online
-    pageRef: /recursos-online
+    pageRef: /enlaces-interes/recursos-online
     parent: enlaces-interes
     weight: 1
   - name: 🤗 Páginas amigas
-    pageRef: /paginas-amigas
+    pageRef: /enlaces-interes/paginas-amigas
     parent: enlaces-interes
     weight: 2
   - name: ✍️ Blog
-    pageRef: /post
+    pageRef: /blog
     weight: 4
   - name: 👥 Equipo
     pageRef: /equipo

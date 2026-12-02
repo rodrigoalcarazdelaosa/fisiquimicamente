@@ -25,21 +25,13 @@
   {{ end }}
   {{ partial $block_path . }}
   {{ if and $show_navbar $hide_header }}
-    <template data-header-breadcrumb>{{ partial "components/breadcrumb" . }}</template>
+    {{ with partial "components/breadcrumb.html" (dict "page" .) }}
+      <template data-header-breadcrumb>{{ . }}</template>
+    {{ end }}
   {{ end }}
   </header>
 
   <div class="page-body"{{ if ne .Type "book" }} role="main"{{ end }}>
-    {{/* Breadcrumb */}}
-    {{/* Don't apply to Book layout as that has different breadcrumb placement. */}}
-    {{ if .Params.show_breadcrumb | and (ne .Type "book") }}
-      <!-- Use page bg color rather than any color applied to article-container. -->
-      {{ $class := cond .IsSection "universal-wrapper" "article-container" }}
-      <div class="{{$class}} py-1" style="background: initial">
-        {{ partial "components/breadcrumb" . }}
-      </div>
-    {{ end }}
-
     {{ block "main" . }}{{ end }}
   </div>
 

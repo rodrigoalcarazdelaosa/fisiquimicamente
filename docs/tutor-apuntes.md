@@ -1,7 +1,8 @@
 # Tutor de los apuntes
 
-El tutor se incorpora desde `layouts/single.html` a las páginas individuales de
-las secciones `apuntes-*`. En escritorio el botón abre un panel de entre 360 y
+El tutor se incorpora desde `layouts/single.html` a los artículos de tipo
+`apuntes-*`, dentro de `content/<idioma>/recursos-fisica-quimica/apuntes/`.
+En escritorio el botón abre un panel de entre 360 y
 560 px, según el espacio disponible en el margen izquierdo. En una ventana de
 1920 px ocupa 540 px, dejando 24 px de separación respecto a los apuntes.
 El botón se alinea con el borde derecho del panel, cerca de la zona de lectura.

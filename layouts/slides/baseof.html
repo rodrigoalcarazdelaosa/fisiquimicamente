@@ -20,6 +20,14 @@
 
   <link rel="canonical" href="{{ .Permalink }}">
 
+  {{- range $name, $source := .Params.slide_resources }}
+    {{- with $.Parent.Resources.Get $source }}
+      {{- $published := (resources.Copy (path.Join $.RelPermalink $name) .).RelPermalink }}
+    {{- else }}
+      {{- errorf "%s: missing slide resource %q" $.File.Path $source }}
+    {{- end }}
+  {{- end }}
+
   <title>{{ .Title }} | {{ site.Title }}</title>
 
   {{/* Load Reveal CSS */}}

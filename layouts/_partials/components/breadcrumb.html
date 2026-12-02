@@ -1,25 +1,49 @@
-{{ if not .IsHome }}
-  <nav class="d-none d-md-flex" aria-label="breadcrumb">
-    <ol class="breadcrumb">
-      {{ template "breadcrumb" . }}
-      <li class="breadcrumb-item active" aria-current="page">
-        {{ .LinkTitle | emojify }}
-      </li>
+{{- $page := .page -}}
+{{- if and (not $page.IsHome) (ne $page.Kind "404") (ne $page.Params.show_breadcrumb false) -}}
+  {{- $ancestors := $page.Ancestors.Reverse -}}
+  {{- $parent := $page.Params.breadcrumb_parent -}}
+  {{- /* Author terms are mounted under the taxonomy, but belong to the team in navigation. */ -}}
+  {{- if and (eq $page.Kind "term") (eq $page.Type "authors") -}}
+    {{- $parent = "/equipo" -}}
+  {{- end -}}
+  {{- with $parent -}}
+    {{- with $page.Site.GetPage . -}}
+      {{- $ancestors = .Ancestors.Reverse | append . -}}
+    {{- end -}}
+  {{- end -}}
+  <nav aria-label="breadcrumb"{{ with .navClass }} class="{{ . }}"{{ end }}>
+    <ol class="breadcrumb{{ with .listClass }} {{ . }}{{ end }}">
+      {{- range $ancestors -}}
+        {{- if .IsHome -}}
+          <li class="breadcrumb-item">
+            <a href="{{ .RelPermalink }}">{{ partial "components/breadcrumb-logo" (urlize .Site.Title) }}</a>
+          </li>
+        {{- else if .Params.breadcrumb_sections -}}
+          {{- $sections := slice -}}
+          {{- range .Params.breadcrumb_sections -}}
+            {{- with $page.Site.GetPage . -}}
+              {{- if .RelPermalink -}}
+                {{- $sections = $sections | append . -}}
+              {{- end -}}
+            {{- end -}}
+          {{- end -}}
+          {{- with $sections -}}
+            <li class="breadcrumb-item">
+              {{- range $index, $section := . -}}
+                {{- if $index }} · {{ end -}}
+                <a href="{{ $section.RelPermalink }}">{{ partial "components/breadcrumb-label.html" $section }}</a>
+              {{- end -}}
+            </li>
+          {{- end -}}
+        {{- else if .RelPermalink -}}
+          <li class="breadcrumb-item">
+            <a href="{{ .RelPermalink }}">{{ partial "components/breadcrumb-label.html" . }}</a>
+          </li>
+        {{- else if .Params.breadcrumb_title -}}
+          <li class="breadcrumb-item">{{ partial "components/breadcrumb-label.html" . }}</li>
+        {{- end -}}
+      {{- end -}}
+      <li class="breadcrumb-item active" aria-current="page">{{ partial "components/breadcrumb-label.html" $page }}</li>
     </ol>
   </nav>
-{{ end }}
-
-{{ define "breadcrumb" }}
-  {{ with .Parent }}
-    {{ template "breadcrumb" . }}
-    <li class="breadcrumb-item">
-      <a href="{{ .RelPermalink }}">
-        {{ if .IsHome }}
-          {{ partial "components/breadcrumb-logo" (urlize site.Title) }}
-        {{ else }}
-          {{ .LinkTitle | emojify }}
-        {{ end }}
-      </a>
-    </li>
-  {{ end }}
-{{ end }}
+{{- end -}}
