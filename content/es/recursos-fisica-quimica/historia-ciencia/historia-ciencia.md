@@ -12,6 +12,7 @@ subtitle = "Biografías y principales contribuciones de los grandes científicos
   render = "never"
 
 [content]
+  publish_resources = "*.{pdf,pptx,docx}"
   # Page type to display. E.g. project.
   page_type = "biografias-cientificas"
 

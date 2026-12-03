@@ -5,4 +5,13 @@ summary: "Biografías y principales contribuciones de los grandes científicos y
 type: "widget_page"  # Page type is a Widget Page
 url: "/recursos-fisica-quimica/historia-ciencia/"
 outputs: [HTML]
+# Las biografías enlazan a esta sección y las tarjetas publican sus propias miniaturas.
+cascade:
+  - build:
+      render: link
+      publishResources: false
+    sitemap:
+      disable: true
+    target:
+      path: "/recursos-fisica-quimica/historia-ciencia/biografias/**"
 ---
