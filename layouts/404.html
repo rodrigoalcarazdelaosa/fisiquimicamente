@@ -10,7 +10,8 @@
   {{/* Show search box if built-in search engine is enabled. */}}
   {{ if eq (lower site.Params.features.search.provider) "wowchemy" }}
   <form class="d-flex align-items-center mb-3">
-    <input name="q" type="search" class="form-control" placeholder="{{ i18n "search_placeholder" }}" autocomplete="off">
+    <label class="sr-only" for="not-found-search">{{ i18n "search" }}</label>
+    <input id="not-found-search" name="q" type="search" class="form-control" placeholder="{{ i18n "search_placeholder" }}" autocomplete="off">
   </form>
   {{ end }}
 
@@ -43,6 +44,7 @@
     <tgs-player autoplay loop mode="normal" src="{{ $404_tgs.RelPermalink }}" style="width: 100%; height:auto"></tgs-player>
   </div>
 
-</div>  
+</div>
+</div>
 
 {{- end -}}
