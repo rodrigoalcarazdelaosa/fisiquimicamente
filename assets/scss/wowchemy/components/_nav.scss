@@ -380,6 +380,11 @@ html:has(.page-header #navbar-main) {
   box-shadow: none;
 }
 
+.navbar-toggler:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
 @include breakpoints.down(lg) {
   /* Match breakpoint for i18n dropdown in navbar.html. */
   .i18n-dropdown .nav-link::after {
