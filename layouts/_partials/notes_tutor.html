@@ -1,6 +1,6 @@
 {{ $page := .page }}
 {{ $strings := dict }}
-{{ range slice "title" "close" "intro" "reading" "selected" "clear_selection" "conversation" "question" "placeholder" "send" "privacy" "reset" "pending" "thinking" "error" "unavailable" "rate_limit" "timeout" "truncated" "interrupted" "you" "assistant" "pin" "unpin" "suggest_simple" "suggest_example" "privacy_title" }}
+{{ range slice "title" "close" "intro" "reading" "selected" "clear_selection" "conversation" "question" "placeholder" "send" "reset" "pending" "thinking" "error" "unavailable" "rate_limit" "timeout" "truncated" "interrupted" "you" "assistant" "pin" "unpin" "suggest_simple" "suggest_example" }}
   {{ $strings = merge $strings (dict . (i18n (printf "notes_tutor_%s" .))) }}
 {{ end }}
 {{ $endpoint := site.Params.notes_tutor.endpoint | default "" }}
@@ -44,12 +44,12 @@
       <form class="notes-tutor-form">
         <label for="notes-tutor-question">{{ $strings.question }}</label>
         <textarea id="notes-tutor-question" rows="2" maxlength="1200" placeholder="{{ $strings.placeholder }}" aria-describedby="notes-tutor-privacy" required></textarea>
+        <p class="notes-tutor-privacy" id="notes-tutor-privacy">
+          {{ i18n "notes_tutor_privacy" }}
+          {{ with site.GetPage "/privacy.md" }}<a href="{{ .RelPermalink }}">{{ i18n "privacy_policy_link" }}</a>{{ end }}
+        </p>
         <button class="notes-tutor-send" type="submit" disabled>{{ $strings.send }}</button>
       </form>
-      <details class="notes-tutor-privacy-details">
-        <summary>{{ $strings.privacy_title }}</summary>
-        <p class="notes-tutor-privacy" id="notes-tutor-privacy">{{ $strings.privacy }}</p>
-      </details>
       <button class="notes-tutor-reset" type="button" hidden>{{ $strings.reset }}</button>
     </div>
   </section>
