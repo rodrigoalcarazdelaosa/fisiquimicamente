@@ -32,7 +32,7 @@ try {
 
   const finishStyles = sveltePreprocess({
     typescript: false,
-    scss: { loadPaths: [dependencies], silenceDeprecations: ['import', 'legacy-js-api'] },
+    scss: { includePaths: [dependencies] },
   });
   const sourceFiles = await readdir(join(source, 'src'), { recursive: true });
   const components = new Map();

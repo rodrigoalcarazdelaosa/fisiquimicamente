@@ -56,3 +56,27 @@
      }
  }
  
+--- a/src/App.svelte
++++ b/src/App.svelte
+@@ -136,4 +136,4 @@
+-<style type="text/scss" global>
+-    @import 'highlight.js/styles/github';
+-    @import 'katex/dist/katex';
+-    @import '@fortawesome/fontawesome-svg-core/styles';
++<style lang="scss" global>
++    @use 'highlight.js/styles/github.css';
++    @use 'katex/dist/katex.css';
++    @use '@fortawesome/fontawesome-svg-core/styles.css';
+--- a/src/components/Credits.svelte
++++ b/src/components/Credits.svelte
+@@ -0,0 +1,4 @@
++<script lang="ts">
++    import { version } from '../../package.json';
++</script>
++
+@@ -2,4 +6 @@
+-    <!-- inject the version number using rollup-plugin-version-injector -->
+-    <a href="https://github.com/bonartm/quizdown-js"
+-        >quizdown {'[VI]v{version}[/VI]'}</a
+-    >
++    <a href="https://github.com/bonartm/quizdown-js">quizdown v{version}</a>
