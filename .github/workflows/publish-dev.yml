@@ -34,6 +34,7 @@ jobs:
           HUGOxPARAMSxNOTES_TUTORxENABLED: "false"
           HUGOxPARAMSxSECURITYxNOINDEX: "true"
           HUGOxPARAMSxSECURITYxCSPxENFORCE_SCRIPTS: "true"
+          HUGOxPARAMSxSECURITYxCSPxREPORT_ENDPOINT: ${{ vars.CSP_REPORT_ENDPOINT }}
           HUGOxPARAMSxPDF_EMBED_API_KEY: ${{ secrets.PDF_EMBED_API_KEY_ES }}
         run: |
           source get_last_commit_hash.sh
