@@ -13,7 +13,7 @@ editable: false  # Allow visitors to edit the page? Supported by the Page, Post,
 
 ## Formulario de contacto
 
-Cuando envías el [formulario de contacto](/#contacto), Formspree recibe tu nombre, correo electrónico y mensaje para que podamos tramitar tu consulta y responderte. Formspree almacena los envíos y puede enviar una copia al buzón de contacto. Hemos fijado un plazo de borrado de 30 días desde la recepción para los envíos y las copias del buzón. Formspree explica sus propios criterios de conservación en su [política de privacidad](https://formspree.io/legal/privacy-policy/#retention).
+Cuando envías el [formulario de contacto](/#contacto), Formspree recibe tu nombre, correo electrónico y mensaje para que podamos tramitar tu consulta y responderte. Formspree conserva los envíos según su [política de privacidad](https://formspree.io/legal/privacy-policy/#retention) y puede enviar una copia al buzón de contacto.
 
 ## Tutor de los apuntes
 
