@@ -57,7 +57,13 @@
       {{ if and $use_netlify_form $use_netlify_captcha }}
         <div class="form-group" data-netlify-recaptcha="true"></div>
       {{ end }}
-      <button type="submit" class="btn btn-primary px-3 py-2 w-100">{{ i18n "contact_send" | default "Send" }}</button>
+      {{ if $use_formspree_form }}
+        <p id="contact-privacy" class="small mb-2">
+          {{ i18n "contact_privacy" }}
+          {{ with site.GetPage "/privacy.md" }}<a href="{{ .RelPermalink }}">{{ i18n "privacy_policy_link" }}</a>{{ end }}
+        </p>
+      {{ end }}
+      <button type="submit" class="btn btn-primary px-3 py-2 w-100"{{ if $use_formspree_form }} aria-describedby="contact-privacy"{{ end }}>{{ i18n "contact_send" | default "Send" }}</button>
     </form>
   </div>
 {{ end }}

@@ -14,6 +14,7 @@ subtitle = "📙 4.º ESO"
 [content]
   # Page type to display. E.g. project.
   page_type = "actividades-cuarto-eso"
+  include_pages = ["/recursos-fisica-quimica/actividades/3eso/descubriendo-los-secretos-de-los-atomos"]
 
   # Filter toolbar (optional).
   # Add or remove as many filters (`[[content.filter_button]]` instances) as you like.

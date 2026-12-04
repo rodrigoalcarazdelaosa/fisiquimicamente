@@ -1,0 +1,82 @@
+--- a/src/customizedMarked.ts
++++ b/src/customizedMarked.ts
+@@ -1,8 +1,8 @@
+-import marked from 'marked';
++import { Marked, type RendererObject } from 'marked';
+ import { parse as parseYaml } from 'yaml';
+ 
+ // customize tokenizer to include yaml like header blocks
+-const tokenizer: marked.TokenizerObject = {
++const tokenizer = {
+     // type definition does no allow custom token type
+     // @ts-ignore
+     hr(src) {
+@@ -22,21 +22,26 @@
+ };
+ 
+ // customize renderer
+-const renderer: marked.RendererObject = {
++const renderer: RendererObject = {
++    // Quizdown renders its own interactive answer controls.
++    checkbox() {
++        return '';
++    },
+     // disable paragraph
+-    paragraph(text) {
+-        return text;
++    paragraph({ tokens }) {
++        return this.parser.parseInline(tokens);
+     },
+     //disable blockquote, we use this for hints
+-    blockquote(text) {
+-        return text;
++    blockquote({ tokens }) {
++        return this.parser.parse(tokens);
+     },
+     //disable heading, we only use h3 headings
+-    heading(text) {
+-        return text;
++    heading({ tokens }) {
++        return this.parser.parseInline(tokens);
+     },
+ };
+ 
++const marked = new Marked();
+ marked.use({
+     renderer: renderer,
+     // type definition does not allow custom token type
+--- a/src/quizdown.ts
++++ b/src/quizdown.ts
+@@ -43,7 +43,7 @@
+         });
+         return app;
+     } catch (e) {
+-        root.innerHTML = `${e}. App could not render. Please check your quizdown syntax.`;
++        root.textContent = `${e}. App could not render. Please check your quizdown syntax.`;
+     }
+ }
+ 
+--- a/src/App.svelte
++++ b/src/App.svelte
+@@ -136,4 +136,4 @@
+-<style type="text/scss" global>
+-    @import 'highlight.js/styles/github';
+-    @import 'katex/dist/katex';
+-    @import '@fortawesome/fontawesome-svg-core/styles';
++<style lang="scss" global>
++    @use 'highlight.js/styles/github.css';
++    @use 'katex/dist/katex.css';
++    @use '@fortawesome/fontawesome-svg-core/styles.css';
+--- a/src/components/Credits.svelte
++++ b/src/components/Credits.svelte
+@@ -0,0 +1,4 @@
++<script lang="ts">
++    import { version } from '../../package.json';
++</script>
++
+@@ -2,4 +6 @@
+-    <!-- inject the version number using rollup-plugin-version-injector -->
+-    <a href="https://github.com/bonartm/quizdown-js"
+-        >quizdown {'[VI]v{version}[/VI]'}</a
+-    >
++    <a href="https://github.com/bonartm/quizdown-js">quizdown v{version}</a>

@@ -99,6 +99,18 @@
     {{ $query = where $query "Kind" "in" . }}
   {{ end }}
 
+  {{ with $block.Params.content.include_pages }}
+    {{ range . }}
+      {{ with site.GetPage . }}
+        {{ $query = union $query (slice .) }}
+      {{ else }}
+        {{ errorf "%s: portfolio page %q not found" $block.File.Path . }}
+      {{ end }}
+    {{ end }}
+    {{/* Keep the site collection order for cards with the same sort value. */}}
+    {{ $query = intersect site.Pages $query }}
+  {{ end }}
+
   {{/* Sort */}}
   {{ $sort_by := $block.Params.content.sort_by | default "Date" }}
   {{ $sort_by = partial "blox-core/functions/get_sort_by_parameter" $sort_by }}
@@ -106,7 +118,11 @@
   {{ $sort_order := cond $sort_ascending "asc" "desc" }}
   {{ $query = sort $query $sort_by $sort_order }}
 
+  {{ $publish_resources := $block.Params.content.publish_resources }}
   {{ range $index, $item := $query }}
+    {{ with $publish_resources }}
+      {{ range $item.Resources.Match . }}{{ .Publish }}{{ end }}
+    {{ end }}
     {{ $tag_classes := apply (apply (apply $item.Params.tags "replace" "." " " "-") "printf" "js-id-%s" ".") "lower" "." }}
     {{ $js_tag_classes := delimit $tag_classes " " }}
       {{ if $masonry }}

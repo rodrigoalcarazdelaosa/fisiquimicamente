@@ -180,21 +180,18 @@
   background: nord.$nord10;
 }
 .notes-tutor button:disabled { opacity: 0.6; cursor: default; }
-.notes-tutor-privacy-details {
-  margin-top: 0.4rem;
-  margin-bottom: 0;
+.notes-tutor-privacy {
+  margin: 0.4rem 0 0;
   font-size: 0.78em;
   color: nord.$nord3;
-
+  a { text-decoration: underline; }
 }
-.notes-tutor-privacy { margin: 0.4rem 0; }
 
 @media (max-width: 1199.98px) {
   .notes-tutor[data-keyboard-open="true"] .notes-tutor-panel {
     bottom: 0;
     height: calc(var(--tutor-viewport-height, 100dvh) - 1rem);
   }
-  .notes-tutor[data-keyboard-open="true"] .notes-tutor-privacy-details { display: none; }
 }
 
 
@@ -229,7 +226,7 @@
   .notes-tutor-header, .notes-tutor-composer { border-color: nord.$nord3; }
   .notes-tutor-header h2 { color: inherit; }
   .notes-tutor-message-assistant { background: nord.$nord1; }
-  .notes-tutor-context-label, .notes-tutor-privacy-details { color: nord.$nord4; }
+  .notes-tutor-context-label, .notes-tutor-privacy { color: nord.$nord4; }
   .notes-tutor-clear-selection, .notes-tutor-reset, .notes-tutor-pin, .notes-tutor-selection-details summary { color: nord.$nord8; }
   .notes-tutor-suggestions button { color: nord.$nord6; }
 }

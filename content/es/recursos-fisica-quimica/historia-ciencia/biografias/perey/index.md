@@ -16,9 +16,6 @@ weight: 1909
 image:
   preview_only: true
 
-build:
-  render: link
-
 # Optional external URL for project (replaces project detail page).
 external_link: ""
 

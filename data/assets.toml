@@ -33,10 +33,6 @@
   version = "3.0.0"
   url = "https://cdn.jsdelivr.net/npm/3dmol@%s/build/3Dmol-min.js"
   sri = "sha256-qIbiSUQxDOqBEZFSCe+ywSRuMnhYqJitVqyQ/MwxQFM="
-[js.quizdown]
-  version = "0.6.0"
-  url = "https://cdn.jsdelivr.net/npm/quizdown@%s/public/build/quizdown.js"
-  sri = "sha256-5ImU45PrvZOeb2xQ6x0OEw0aQ+mwjIOGvPTkL0sMuow="
 [js.chartJs]
   version = "4.6.2"
   url = "https://cdn.jsdelivr.net/npm/chart.js@%s/dist/chart.umd.min.js"
@@ -54,6 +50,9 @@
 
 # Local copies of third-party scripts.
 
+[js.quizdown]
+  version = "0.6.0"
+  path = "js/vendor/quizdown.min.js"
 [js.fuse]
   version = "7.5.0"
   path = "js/vendor/fuse.min.mjs"

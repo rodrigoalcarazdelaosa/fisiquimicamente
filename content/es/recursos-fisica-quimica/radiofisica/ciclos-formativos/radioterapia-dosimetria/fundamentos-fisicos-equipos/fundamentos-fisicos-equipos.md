@@ -12,6 +12,7 @@ subtitle = "📚 Fundamentos Físicos y Equipos"
   render = "never"
 
 [content]
+  publish_resources = "*.{pdf,pptx,docx}"
   # Page type to display. E.g. project.
   page_type = "recursos-fundamentos-fisicos-equipos"
 

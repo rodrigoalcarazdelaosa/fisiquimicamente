@@ -19,6 +19,7 @@ image:
 
 build:
   render: link
+  publishResources: true  # Conserva la URL histórica de esta portada.
 
 # Optional external URL for project (replaces project detail page).
 external_link: ""

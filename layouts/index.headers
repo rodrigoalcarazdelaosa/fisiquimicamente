@@ -2,16 +2,18 @@
 {{- $csp_policy := $csp.policy | default "" -}}
 {{- $csp_candidate := "" -}}
 {{- $reporting_endpoints := "" -}}
-{{- if and $csp.report_policy $csp.report_endpoint -}}
-  {{- $csp_candidate = printf "%s; report-to csp;" ($csp.report_policy | strings.TrimSpace | strings.TrimSuffix ";") -}}
+{{- if and site.Params.security.noindex $csp.report_policy $csp.report_endpoint -}}
+  {{- if not (findRE `^https://[a-zA-Z0-9.-]+(:[0-9]+)?/csp-reports$` $csp.report_endpoint) -}}
+    {{- errorf "security.csp.report_endpoint must be an HTTPS URL ending in /csp-reports" -}}
+  {{- end -}}
+  {{- $report_csp := $csp.report_policy | strings.TrimSpace | strings.TrimSuffix ";" -}}
+  {{- $csp_candidate = printf "%s; report-uri %s; report-to csp;" $report_csp $csp.report_endpoint -}}
   {{- $reporting_endpoints = printf "csp=%q" $csp.report_endpoint -}}
 {{- end -}}
-{{- $scripts := partial "functions/csp_script_policy.html" (dict "page" . "enforce" $csp.enforce_scripts) -}}
 {{- if $csp.enforce_scripts -}}
   {{/* An explicit worker policy keeps blob workers from falling back to script-src. */}}
+  {{- $scripts := partial "functions/csp_script_policy.html" . -}}
   {{- $csp_policy = printf "%s; %s worker-src 'self' blob:;" ($csp_policy | strings.TrimSuffix ";") $scripts -}}
-{{- else if $csp_candidate -}}
-  {{- $csp_candidate = printf "default-src 'self'; %s %s" $scripts $csp_candidate -}}
 {{- end -}}
 {{- $allow_frame := site.Params.security.allow_frame | default false -}}
 {{- $default_perms := "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()" -}}
@@ -53,7 +55,7 @@
   "/js/vendor/chartjs-plugin-annotation.min.*.js" "/js/vendor/chartjs-chart-sankey.min.*.js"
   "/css/chart-sankey.min.*.css"
   "/js/gallery.*.js" "/js/jsbat.min.*.js" "/js/lazy-phet.min.*.js" "/js/model-viewer.*.js" "/js/molecule-viewers.*.js"
-  "/css/quizdown.min.*.css" "/js/lazy-quizdown.*.js"
+  "/css/quizdown.min.*.css" "/js/lazy-quizdown.*.js" "/js/vendor/quizdown.min.*.js"
   "/js/notes-tutor.min.*.mjs" "/js/notes-tutor-loader.min.*.mjs" "/js/wowchemy-slides.*.js"
   "/js/vendor/fuse.min.*.mjs" "/js/vendor/mark.min.*.js" "/js/vendor/medium-zoom.esm.*.js"
   "/tutor/*.json" "/media/immutable/*"
