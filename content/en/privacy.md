@@ -12,7 +12,7 @@ editable: false  # Allow visitors to edit the page? Supported by the Page, Post,
 
 ## Contact form
 
-When you submit the [contact form](/#contact), Formspree receives your name, email address and message so we can handle your enquiry and reply. Formspree stores submissions and may send a copy to the contact inbox. Our policy is to delete submissions and copies in the inbox 30 days after we receive them. Formspree explains its own retention criteria in its [privacy policy](https://formspree.io/legal/privacy-policy/#retention).
+When you submit the [contact form](/#contact), Formspree receives your name, email address and message so we can handle your enquiry and reply. Formspree retains submissions in accordance with its [privacy policy](https://formspree.io/legal/privacy-policy/#retention) and may send a copy to the contact inbox.
 
 ## Notes tutor
 

@@ -1,28 +1,39 @@
 {{- $privacy := site.Config.Privacy.X -}}
 {{- if not $privacy.Disable -}}
-  {{- if $privacy.Simple -}}
-    {{- template "_shortcodes/x_simple.html" . -}}
+  {{- $id := string (.Get "id" | default "") -}}
+  {{- $user := string (.Get "user" | default "") -}}
+  {{- if not (and (findRE `^[0-9]+$` $id) (findRE `^[A-Za-z0-9_]{1,15}$` $user)) -}}
+    {{- errorf "The x shortcode requires a valid user and numeric post id at %s" .Position -}}
   {{- else -}}
-    {{- $id := .Get "id" -}}
-    {{- $user := .Get "user" -}}
-    {{- if not (and $id $user) -}}
-      {{- errorf "The x shortcode requires user and id at %s" .Position -}}
-    {{- else -}}
-      {{- $url := printf "https://x.com/%v/status/%v" $user $id -}}
-      {{- $request := printf "https://publish.x.com/oembed?%s" (querify "url" $url "dnt" $privacy.EnableDNT) -}}
-      {{- $result := try (resources.GetRemote $request) -}}
-      {{- with $result.Value -}}
-        {{- $html := (. | transform.Unmarshal).html -}}
-        {{- if in $html `class="twitter-tweet"` -}}
-          {{- $.Page.Store.Set "has_deferred_embeds" true -}}
-          {{- $html = replace $html `class="twitter-tweet"` `data-x-post` -}}
-          {{- $html = replaceRE `(?is)<script\s+[^>]*src="https://platform\.twitter\.com/widgets\.js"[^>]*>\s*</script>` "" $html -}}
+    {{- $url := printf "https://x.com/%s/status/%s" $user $id -}}
+    {{- $request := printf "https://publish.x.com/oembed?%s" (querify "url" $url "dnt" $privacy.EnableDNT "omit_script" true) -}}
+    {{- $result := try (resources.GetRemote $request) -}}
+    {{- $quote := "" -}}
+    {{- with $result.Value -}}
+      {{- $payload := try (transform.Unmarshal .) -}}
+      {{- with $payload.Value -}}
+        {{- if reflect.IsMap . -}}
+          {{- with .html -}}
+            {{/* Read the post text. Template escaping applies after decoding entities. */}}
+            {{- with findRESubmatch `(?is)<p\b[^>]*>(.*?)</p>` (string .) 1 -}}
+              {{- $quote = index (index . 0) 1 | replaceRE `(?i)<br\s*/?>` " " | plainify | htmlUnescape | strings.TrimSpace -}}
+            {{- end -}}
+          {{- end -}}
         {{- end -}}
-        {{- $html | safeHTML -}}
-      {{- else -}}
-        {{- warnidf "shortcode-x-getremote" "Unable to retrieve the X post at %s: %v" .Position $result.Err -}}
-        <a href="{{ $url }}">@{{ $user }}</a>
       {{- end -}}
+    {{- else -}}
+      {{- warnidf "shortcode-x-getremote" "Unable to retrieve the X post at %s: %v" .Position $result.Err -}}
+    {{- end -}}
+    {{- if $quote -}}
+      {{- if not $privacy.Simple -}}
+        {{- .Page.Store.Set "has_deferred_embeds" true -}}
+      {{- end -}}
+      <blockquote{{ if not $privacy.Simple }} data-x-post data-dnt="{{ $privacy.EnableDNT }}"{{ end }}>
+        <p dir="auto">{{ $quote }}</p>
+        <a href="{{ $url }}">@{{ $user }}</a>
+      </blockquote>
+    {{- else -}}
+      <a href="{{ $url }}">@{{ $user }}</a>
     {{- end -}}
   {{- end -}}
 {{- end -}}

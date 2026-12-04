@@ -68,9 +68,11 @@ security:
     policy: >-
       base-uri 'self'; object-src 'none'; frame-ancestors 'none';
       form-action 'self' https://formspree.io
-    # Secondary scripts loaded by the providers, including CodePen's redirect.
+    # Secondary scripts loaded by the providers.
     script_sources:
       - https://platform.x.com/widgets.js
+      # Required by widgets.js to render an embedded X post.
+      - https://platform.twitter.com/js/tweet.7a6003258de838c35e66fd0f50ebdb0f.js
       - https://documentcloud.adobe.com/view-sdk/
       - https://public.codepenassets.com/embed/
       - https://imgur.com/min/embed-controller.js

@@ -53,6 +53,7 @@
   "/js/site-*.js" "/js/masonry.*.js" "/js/tgs-players.*.js" "/js/deferred-embeds.*.js" "/js/footnotes.min.*.js"
   "/js/deferred-content.*.js" "/js/charts/*"
   "/js/vendor/chartjs-plugin-annotation.min.*.js" "/js/vendor/chartjs-chart-sankey.min.*.js"
+  "/js/vendor/counterscale.*.js"
   "/css/chart-sankey.min.*.css"
   "/js/gallery.*.js" "/js/jsbat.min.*.js" "/js/lazy-phet.min.*.js" "/js/model-viewer.*.js" "/js/molecule-viewers.*.js"
   "/css/quizdown.min.*.css" "/js/lazy-quizdown.*.js" "/js/vendor/quizdown.min.*.js"
