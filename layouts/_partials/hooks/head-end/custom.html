@@ -2,6 +2,11 @@
 
 {{/*  Counterscale analytics */}}
 
-{{ with index (dict "es" "fisiquimicamente" "en" "physichemically" "ca" "fisiquimicament") .Lang }}
-  <script id="counterscale-script" data-site-id="{{ . }}" src="{{ hugo.Data.assets.js.counterscale.url }}" defer></script>
+{{ if not site.Params.security.noindex }}
+  {{ with index (dict "es" "fisiquimicamente" "en" "physichemically" "ca" "fisiquimicament") .Lang }}
+    {{ $analytics := hugo.Data.assets.js.counterscale }}
+    {{ $tracker := resources.Get $analytics.path | fingerprint "sha256" }}
+    <script id="counterscale-script" data-site-id="{{ . }}" data-reporter-url="{{ $analytics.reporter_url }}"
+            src="{{ $tracker.RelPermalink }}" integrity="{{ $tracker.Data.Integrity }}" crossorigin="anonymous" defer></script>
+  {{ end }}
 {{ end }}

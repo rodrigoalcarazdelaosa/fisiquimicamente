@@ -65,11 +65,12 @@
 [js.jsBat]
   version = "1.2"
   path = "js/jsbat.js"
+[js.counterscale]
+  path = "js/vendor/counterscale.js"
+  reporter_url = "https://counterscale.fisiquimicamente.workers.dev/collect"
 
 # Scripts served and updated by the provider.
 
-[js.counterscale]
-  url = "https://counterscale.fisiquimicamente.workers.dev/tracker.js"
 [js.adobePdf]
   url = "https://documentcloud.adobe.com/view-sdk/viewer.js"
 [js.xWidgets]
