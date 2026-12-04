@@ -7,6 +7,13 @@
 {{ $filename := .Get "filename" | default $pathBase }}
 {{ $embedMode := .Get "embedMode" | default "IN_LINE" }}
 
+{{ if and site.Params.security.noindex site.Params.pdf_embed_source_origin }}
+  {{ $sourcePrefix := printf "%s/" (strings.TrimSuffix "/" site.Params.pdf_embed_source_origin) }}
+  {{ if hasPrefix $url $sourcePrefix }}
+    {{ $url = printf "%s/%s" (strings.TrimSuffix "/" site.BaseURL) (strings.TrimPrefix $sourcePrefix $url) }}
+  {{ end }}
+{{ end }}
+
 {{ .Page.Store.Set "has_deferred_embeds" true }}
 <div id="{{ $divId }}" style="{{ $style }}" data-pdf-url="{{ $url }}" data-pdf-client-id="{{ $clientID }}"
      data-pdf-filename="{{ $filename }}" data-pdf-locale="{{ $locale }}" data-pdf-mode="{{ $embedMode }}"
