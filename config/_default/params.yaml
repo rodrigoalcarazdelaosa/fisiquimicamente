@@ -43,6 +43,7 @@ locale:
 
 seasonal:
   bats: false
+  christmas: true
 
 features:
   repository:

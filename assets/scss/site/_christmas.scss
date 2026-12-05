@@ -1,0 +1,61 @@
+@use "../breakpoints";
+
+.seasonal-christmas {
+  --christmas-garland-height: clamp(14px, 1.65vw, 22px);
+}
+
+.christmas-garland {
+  block-size: var(--christmas-garland-height);
+  background: var(--page-background) url('/media/christmas/navbar.svg') center top / auto 100% repeat-x;
+  pointer-events: none;
+}
+
+#christmas-snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.christmas-snow-toggle {
+  position: fixed;
+  inset-inline-end: calc(1rem + env(safe-area-inset-right));
+  inset-block-end: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 11;
+  inline-size: 40px;
+  block-size: 40px;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background-color: var(--page-background);
+  color: var(--page-text);
+  font-size: 1rem;
+  cursor: pointer;
+
+  &:not([hidden]) {
+    display: grid;
+    place-items: center;
+  }
+
+  &[aria-pressed="false"]::after {
+    content: "";
+    position: absolute;
+    inline-size: 20px;
+    border-block-start: 2px solid currentColor;
+    transform: rotate(-45deg);
+  }
+}
+
+@include breakpoints.down(lg) {
+  // Leave room for the floating table-of-contents button on notes pages.
+  body:has(.article-mobile-toc) .christmas-snow-toggle {
+    inset-block-end: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media print {
+  #christmas-snow,
+  .christmas-snow-toggle:not([hidden]),
+  .christmas-garland { display: none; }
+}

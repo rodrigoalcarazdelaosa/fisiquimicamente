@@ -15,6 +15,7 @@
   @include meta.load-css("site/print");
   @include meta.load-css("wowchemy/wowchemy");
   @include meta.load-css("theme-images");
+  @include meta.load-css("site/christmas");
   // Keep the original specificity of helpers that components can refine.
   @include meta.load-css("site/utilities");
 }

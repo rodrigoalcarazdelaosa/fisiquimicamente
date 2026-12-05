@@ -22,6 +22,9 @@ mounts:
     target: static/media/logo-dark.svg
   - source: assets/media/logo.svg
     target: static/media/logo-en-dark.svg
+  - source: assets/media/christmas
+    target: static/media/christmas
+    files: ["*.svg"]
 
   # Keep the published sticker URLs even when both themes share one source.
   - source: assets/media/lottie
