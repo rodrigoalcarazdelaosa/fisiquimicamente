@@ -7,7 +7,6 @@
 
 {{ $block_type := lower $block.Params.widget | default "markdown" }}
 {{ if eq $block_type "blank" }}{{ $block_type = "markdown" }}{{ end }}{{/* Support legacy Blank block */}}
-{{ if eq $block_type "features" }}{{ $block_type = "features" }}{{ end }}{{/* Support legacy Featurette block */}}
 {{ if eq $block_type "pages" }}{{ $block_type = "collection" }}{{ end }}{{/* Support legacy Pages block */}}
 {{ if eq $block_type "featured" }}{{ $block_type = "collection" }}{{ end }}{{/* Support legacy Featured block */}}
 {{ $widget_path := printf "blocks/v1/%s.html" $block_type }}
