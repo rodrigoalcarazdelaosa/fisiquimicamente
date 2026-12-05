@@ -1,11 +1,23 @@
 {{- $entry := .entry -}}
 {{- $page := .page -}}
 {{- $url := $entry.URL -}}
+{{- $current := $page.IsMenuCurrent $entry.Menu $entry -}}
+{{- if .basic -}}
+<li>
+  <a href="{{ $url }}"{{ if $current }} aria-current="page"{{ end }}>{{ $entry.Name | safeHTML }}</a>
+  {{- with $entry.Children }}
+  <ul>
+    {{- range . }}
+      {{ partial "components/headers/menu-item.html" (dict "entry" . "page" $page "basic" true) }}
+    {{- end }}
+  </ul>
+  {{- end }}
+</li>
+{{- else -}}
 {{- $subitem := .subitem | default false -}}
 {{- $mega := and $entry.HasChildren $entry.Params.mega -}}
 {{- $panel := printf "navbar-%s-%s" $entry.Menu ($entry.KeyName | anchorize) -}}
 {{- $class := cond $subitem "dropdown-item" "nav-link" -}}
-{{- $current := $page.IsMenuCurrent $entry.Menu $entry -}}
 {{- /* Some widget pages sit above content by permalink, not by Hugo section. */ -}}
 {{- $nested := and $entry.Page (not $entry.Page.IsHome) (hasPrefix $page.RelPermalink $url) -}}
 {{- $active := and (ne site.Params.header.navbar.highlight_active_link false) (or $current ($page.HasMenuCurrent $entry.Menu $entry) $nested) -}}
@@ -37,3 +49,4 @@
     </div>
   {{- else }}</a>{{ end }}
 </li>
+{{- end -}}

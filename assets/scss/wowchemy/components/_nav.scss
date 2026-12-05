@@ -233,6 +233,39 @@ html:has(.page-header #navbar-main) {
   justify-content: space-between;
 }
 
+#navbar-main:not(.navbar-enhanced) :is(.navbar-toggler, .navbar-collapse, .navbar-search, .navbar-theme, .i18n-dropdown),
+.navbar-enhanced .navbar-fallback {
+  display: none;
+}
+
+.navbar-fallback > summary {
+  padding-block: 0.4rem;
+  color: var(--menu-color);
+  cursor: pointer;
+}
+
+.navbar-fallback-panel {
+  position: absolute;
+  inset: 100% 0 auto;
+  z-index: 1031;
+  max-block-size: calc(100dvh - var(--navbar-height));
+  padding: 0.75rem 1rem;
+  overflow: auto;
+  background-color: var(--menu-background);
+  color: var(--menu-color);
+  overflow-wrap: anywhere;
+
+  ul { margin-block: 0; padding-inline-start: 1.25rem; }
+  p { margin-block: 0.5rem 0; font-weight: 600; }
+
+  a {
+    display: inline-block;
+    padding-block: 0.25rem;
+    color: inherit;
+    text-decoration: underline;
+  }
+}
+
 .navbar-brand:hover, .navbar-brand:focus {
   text-decoration: none;
 }

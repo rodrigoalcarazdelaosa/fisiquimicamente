@@ -2,6 +2,7 @@
 {{ if $show_navbar }}
 
 {{ $show_current_language := site.Params.header.navbar.show_language | default false }}
+{{ $show_translations := and .IsTranslated (site.Params.header.navbar.show_translations | default true) }}
 
 {{ $show_logo := site.Params.header.navbar.show_logo | default true }}
 {{ $wordmark := printf "icon/logo-%s" (urlize site.Title) }}
@@ -21,6 +22,8 @@
       </a>
     </div>
     {{ end }}
+
+    {{ partial "components/headers/navbar-fallback.html" (dict "page" . "show_translations" $show_translations) }}
 
     {{ if site.Menus.main }}
     <button type="button" class="navbar-toggler" data-toggle="collapse"
@@ -76,7 +79,7 @@
 
       {{ $show_search := site.Params.header.navbar.show_search | default true }}
       {{ if and (eq (lower site.Params.features.search.provider) "wowchemy") $show_search }}
-      <li class="nav-item">
+      <li class="nav-item navbar-search">
         <a class="nav-link js-search" href="#" aria-label="{{ i18n "search" }}"><span data-toggle="tooltip" data-placement="bottom" data-original-title="{{ i18n "search" }}">🔍</span></a>
       </li>
       {{ end }}
@@ -85,7 +88,7 @@
       {{ $has_day_night_themes := (and site.Params.appearance.theme_day site.Params.appearance.theme_night) }}
       {{ if and $has_day_night_themes $show_day_night }}
       {{ $theme_label := i18n "theme_selector" }}
-      <li class="nav-item">
+      <li class="nav-item navbar-theme">
         <button type="button" id="theme-cycle" class="nav-link theme-cycle" hidden
                 data-toggle="tooltip" data-placement="bottom" data-original-title="{{ $theme_label }}"
                 data-label="{{ $theme_label }}"
@@ -96,8 +99,7 @@
       </li>
       {{ end }}
 
-      {{ $show_translations := site.Params.header.navbar.show_translations | default true }}
-      {{ if .IsTranslated | and $show_translations }}
+      {{ if $show_translations }}
       <li class="nav-item dropdown i18n-dropdown">
         <a href="#" class="nav-link {{ if $show_current_language }}dropdown-toggle{{end}}" data-toggle="dropdown"
             aria-haspopup="true" aria-label="{{ i18n "languages" | default "Languages" }}">
