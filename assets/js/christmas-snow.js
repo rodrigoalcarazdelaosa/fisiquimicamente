@@ -1,7 +1,6 @@
 // Magic Snowflakes 7.1.0, https://github.com/hcodes/snowflakes (MIT).
 import Snowflakes from './vendor/magic-snowflakes.esm.js';
 
-const container = document.getElementById('christmas-snow');
 const toggle = document.getElementById('christmas-snow-toggle');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const storageKey = 'christmasSnowPaused';
@@ -20,7 +19,7 @@ function restorePreference() {
 
 function showInitialFlakes() {
   // Spread the first fall across the viewport without changing subsequent falls.
-  const flakes = container.querySelectorAll('.snowflake');
+  const flakes = snow.container.querySelectorAll('.snowflake');
   flakes.forEach((flake, index) => {
     const [fall] = flake.getAnimations?.() ?? [];
     if (!fall) return;
@@ -41,7 +40,8 @@ function updateSnow() {
   }
 
   if (!snow) {
-    snow = new Snowflakes({ container, color: '#88c0d0' });
+    snow = new Snowflakes({ color: '#88c0d0', zIndex: 9 });
+    snow.container.setAttribute('aria-hidden', 'true');
     showInitialFlakes();
   }
   snow.show();

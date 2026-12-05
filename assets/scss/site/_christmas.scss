@@ -1,21 +1,40 @@
 @use "../breakpoints";
 
 .seasonal-christmas {
-  --christmas-garland-height: clamp(14px, 1.65vw, 22px);
+  --christmas-garland-height: clamp(44px, 4.2vw, 56px);
+  --christmas-garland-overhang: 0.35rem;
+}
+
+.seasonal-christmas .header--hidden {
+  transform: translateY(calc(-100% - var(--header-breadcrumb-height, 0px) - var(--christmas-garland-overhang)));
 }
 
 .christmas-garland {
-  block-size: var(--christmas-garland-height);
-  background: var(--page-background) url('/media/christmas/navbar.svg') center top / auto 100% repeat-x;
+  position: relative;
+  block-size: calc(var(--christmas-garland-height) - var(--christmas-garland-overhang));
+  background-color: var(--page-background);
   pointer-events: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    block-size: var(--christmas-garland-height);
+    background-color: var(--page-text);
+    -webkit-mask: url('/media/christmas/garland-wire.svg') center top / auto 100% repeat-x;
+    mask: url('/media/christmas/garland-wire.svg') center top / auto 100% repeat-x;
+  }
 }
 
-#christmas-snow {
-  position: fixed;
+.christmas-garland-lights {
+  position: absolute;
   inset: 0;
-  overflow: hidden;
-  z-index: 9;
-  pointer-events: none;
+  block-size: var(--christmas-garland-height);
+  background: url('/media/christmas/garland.svg') center top / auto 100% repeat-x;
+
+  @media (prefers-reduced-motion: no-preference) {
+    background-image: url('/media/christmas/garland-lights.svg');
+  }
 }
 
 .christmas-snow-toggle {
@@ -55,7 +74,7 @@
 }
 
 @media print {
-  #christmas-snow,
+  .seasonal-christmas .snowflakes_body,
   .christmas-snow-toggle:not([hidden]),
   .christmas-garland { display: none; }
 }
