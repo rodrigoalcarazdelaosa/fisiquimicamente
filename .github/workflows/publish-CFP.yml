@@ -57,6 +57,7 @@ jobs:
         run: source get_last_commit_hash.sh && hugo --gc --minify
         env:
           HUGOxPARAMSxSECURITYxCSPxENFORCE_SCRIPTS: "true"
+          HUGOxPARAMSxSECURITYxCSPxENFORCE_CONNECTIONS_AND_FRAMES: "true"
           HUGOxPARAMSxMARKETINGxVERIFICATIONxGOOGLE: ${{ secrets[matrix.GoogleVerificationCode] }}
           HUGOxPARAMSxPDF_EMBED_API_KEY: ${{ secrets[matrix.PDFEmbedKey] }}
 

@@ -28,6 +28,7 @@ jobs:
           HUGO_MINIFY_TDEWOLFF_HTML_KEEPCOMMENTS: "true"
           HUGO_ENABLEMISSINGTRANSLATIONPLACEHOLDERS: "true"
           HUGOxPARAMSxSECURITYxCSPxENFORCE_SCRIPTS: "true"
+          HUGOxPARAMSxSECURITYxCSPxENFORCE_CONNECTIONS_AND_FRAMES: "true"
         run: |
           source get_last_commit_hash.sh
           output="$RUNNER_TEMP/hugo-audit"

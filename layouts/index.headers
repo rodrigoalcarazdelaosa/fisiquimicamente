@@ -1,13 +1,23 @@
 {{- $csp := site.Params.security.csp -}}
 {{- $csp_policy := $csp.policy | default "" -}}
-{{- $csp_candidate := "" -}}
+{{- $csp_candidate := $csp.report_policy | default "" | strings.TrimSpace | strings.TrimSuffix ";" -}}
+{{- $csp_connections_and_frames := "" -}}
+{{- $csp_report := "" -}}
 {{- $reporting_endpoints := "" -}}
-{{- if and site.Params.security.noindex $csp.report_policy $csp.report_endpoint -}}
+{{- if and $csp.enforce_connections_and_frames (not site.Params.security.noindex) -}}
+  {{- if not $csp_candidate -}}
+    {{- errorf "security.csp.report_policy is required to enforce connections and frames" -}}
+  {{- end -}}
+  {{- $csp_connections_and_frames = printf "%s;" $csp_candidate -}}
+  {{- with $csp.extra_connect_sources -}}
+    {{- $csp_connections_and_frames = replace $csp_connections_and_frames "connect-src 'self'" (printf "connect-src 'self' %s" (delimit . " ")) 1 -}}
+  {{- end -}}
+{{- end -}}
+{{- if and site.Params.security.noindex $csp_candidate $csp.report_endpoint -}}
   {{- if not (findRE `^https://[a-zA-Z0-9.-]+(:[0-9]+)?/csp-reports$` $csp.report_endpoint) -}}
     {{- errorf "security.csp.report_endpoint must be an HTTPS URL ending in /csp-reports" -}}
   {{- end -}}
-  {{- $report_csp := $csp.report_policy | strings.TrimSpace | strings.TrimSuffix ";" -}}
-  {{- $csp_candidate = printf "%s; report-uri %s; report-to csp;" $report_csp $csp.report_endpoint -}}
+  {{- $csp_report = printf "%s; report-uri %s; report-to csp;" $csp_candidate $csp.report_endpoint -}}
   {{- $reporting_endpoints = printf "csp=%q" $csp.report_endpoint -}}
 {{- end -}}
 {{- if $csp.enforce_scripts -}}
@@ -28,7 +38,8 @@
   Referrer-Policy: strict-origin-when-cross-origin
 {{ range slice
   (dict "name" "Content-Security-Policy" "value" $csp_policy)
-  (dict "name" "Content-Security-Policy-Report-Only" "value" $csp_candidate)
+  (dict "name" "Content-Security-Policy" "value" $csp_connections_and_frames)
+  (dict "name" "Content-Security-Policy-Report-Only" "value" $csp_report)
   (dict "name" "Reporting-Endpoints" "value" $reporting_endpoints) -}}
   {{- if .value -}}
     {{- $line := printf "  %s: %s" .name (.value | replaceRE "\\s+" " " | strings.TrimSpace) -}}

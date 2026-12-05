@@ -33,6 +33,11 @@ ca:
   contentDir: content/ca
   title: FisiQuímicament
   params:
+    security:
+      csp:
+        # The Sistema periòdic notes embed this PDF from the Spanish edition.
+        extra_connect_sources:
+          - https://fisiquimicamente.com/blog/2020/08/23/tabla-periodica-de-los-elementos/tabla-periodica-elementos.pdf
     marketing:
       seo:
         description: "Recursos de Física i Química, tutorials i ciència d'actualitat."
