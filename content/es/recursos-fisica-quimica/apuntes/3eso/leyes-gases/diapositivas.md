@@ -215,7 +215,7 @@ $$
 
 ---
 
-<iframe src="https://phet.colorado.edu/sims/html/gases-intro/latest/gases-intro_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Introducción a los gases" src="https://phet.colorado.edu/sims/html/gases-intro/latest/gases-intro_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 {{% /section %}}
 

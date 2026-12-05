@@ -68,7 +68,7 @@ Muchos animales usan los ultrasonidos como una forma de [**ecolocalización**](h
 
 Los [**delfines**](https://es.wikipedia.org/wiki/Delphinidae) son un conocido ejemplo de ecolocalización. Igual te preguntas por qué para esto suelen usar ultrasonidos. Cuanto mayor es la frecuencia de una onda, menor es su longitud de onda. Así, sus altas frecuencias les permiten detectar animales más pequeños.
 
-<div style="width:100%;height:0;padding-bottom:51%;position:relative;"><iframe src="https://giphy.com/embed/dvWHVxunxwimQ" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/dolphin-dvWHVxunxwimQ">via GIPHY</a></p>
+<div style="width:100%;height:0;padding-bottom:51%;position:relative;"><iframe title="GIF de delfines en la sección sobre ecolocalización" src="https://giphy.com/embed/dvWHVxunxwimQ" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/dolphin-dvWHVxunxwimQ">via GIPHY</a></p>
 
 En cambio, para comunicarse entre ellos, suelen usar frecuencias audibles para nosotros. ¿El motivo? Igual que solo oyes las frecuencias más bajas de la música que ponen los vecinos, estas frecuencias se atenúan menos en el agua, permitiendo la comunicación mayor distancia.
 
@@ -88,7 +88,7 @@ Pasemos a otros animales. Había oído que los [**murciélagos**](https://es.wik
 
 Yendo todavía a mayor frecuencia, nos encontramos con los ultrasonidos en [**imagen médica**](https://es.wikipedia.org/wiki/Imagen_médica) ([**ecografía**](https://es.wikipedia.org/wiki/Ecograf%C3%ADa)). Para esta entrada, solo deciros que, como los delfines, se tiene en cuenta el balance de usar altas frecuencias para una mayor resolución o bajas frecuencias para llegar a órganos internos.
 
-<div style="width:100%;height:0;padding-bottom:75%;position:relative;"><iframe src="https://giphy.com/embed/kvKSbXJfQKOY0" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/fetus-kvKSbXJfQKOY0">via GIPHY</a></p>
+<div style="width:100%;height:0;padding-bottom:75%;position:relative;"><iframe title="GIF de una ecografía fetal" src="https://giphy.com/embed/kvKSbXJfQKOY0" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/fetus-kvKSbXJfQKOY0">via GIPHY</a></p>
 
 Una última curiosidad. Al pegar el [transductor](https://es.wikipedia.org/wiki/Transductor) a nuestro cuerpo, se vierte un gel en él. ¿Sabíais para qué? Para "ajustar la [**impedancia**](https://es.wikipedia.org/wiki/Impedancia)", término que conocerá quien trabaje en [electrónica](https://es.wikipedia.org/wiki/Electrónica) o en algunas aplicaciones ópticas. ¿Qué significa en este contexto?
 

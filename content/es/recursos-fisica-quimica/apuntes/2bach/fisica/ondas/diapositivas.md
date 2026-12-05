@@ -543,7 +543,7 @@ $$
 
 **Explora** las **propiedades** de las **ondas** con esta magnífica **simulación**:
 
-<iframe loading=lazy src="https://phet.colorado.edu/sims/html/waves-intro/latest/waves-intro_all.html?locale=es" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Introducción a las ondas" loading=lazy src="https://phet.colorado.edu/sims/html/waves-intro/latest/waves-intro_all.html?locale=es" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 {{% /section %}}
 
@@ -611,7 +611,7 @@ $$
 
 **Explora** las **ondas sonoras** con esta magnífica **simulación**:
 
-<iframe loading=lazy src="https://phet.colorado.edu/sims/html/sound-waves/latest/sound-waves_all.html?locale=es" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Ondas sonoras" loading=lazy src="https://phet.colorado.edu/sims/html/sound-waves/latest/sound-waves_all.html?locale=es" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 ---
 
@@ -701,7 +701,7 @@ Está relacionado con la **forma** de las **ondas sonoras**.
 
 **Crea ondas** con ayuda de las [**series** de **Fourier**](https://es.wikipedia.org/wiki/Serie_de_Fourier) y esta magnífica **simulación**:
 
-<iframe loading=lazy src="https://phet.colorado.edu/sims/html/fourier-making-waves/latest/fourier-making-waves_all.html?locale=es" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Ondas y síntesis de Fourier" loading=lazy src="https://phet.colorado.edu/sims/html/fourier-making-waves/latest/fourier-making-waves_all.html?locale=es" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 
@@ -1033,7 +1033,7 @@ Así, la interferencia es otra onda armónica con la misma frecuencia y una ampl
 
 **Estudia** la **interferencia** de **ondas** con esta magnífica **simulación**:
 
-<iframe loading=lazy src="https://phet.colorado.edu/sims/html/wave-interference/latest/wave-interference_all.html?locale=es" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Interferencia de ondas" loading=lazy src="https://phet.colorado.edu/sims/html/wave-interference/latest/wave-interference_all.html?locale=es" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 
@@ -1159,7 +1159,7 @@ $$
 
 **Explora** las **ondas** en una **cuerda** con esta magnífica **simulación**:
 
-<iframe loading=lazy src="https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_all.html?locale=es" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Onda en una cuerda" loading=lazy src="https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_all.html?locale=es" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 

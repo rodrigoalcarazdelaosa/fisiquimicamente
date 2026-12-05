@@ -239,7 +239,7 @@ En el caso de **órbitas elípticas**, la distancia media se calcula como el pro
 
 **Explora** las **leyes** de **Kepler** con esta magnífica **simulación**:
 
-<iframe loading=lazy src="https://phet.colorado.edu/sims/html/keplers-laws/latest/keplers-laws_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Leyes de Kepler" loading=lazy src="https://phet.colorado.edu/sims/html/keplers-laws/latest/keplers-laws_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 {{% /section %}}
 
@@ -275,7 +275,7 @@ Para ello, empleó una [balanza de torsión](https://es.wikipedia.org/wiki/Balan
 
 **Experimenta** con este **laboratorio** de **fuerza** de **gravedad**:
 
-<iframe loading=lazy src="https://phet.colorado.edu/sims/html/gravity-force-lab/latest/gravity-force-lab_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Laboratorio de la fuerza gravitatoria" loading=lazy src="https://phet.colorado.edu/sims/html/gravity-force-lab/latest/gravity-force-lab_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 ---
 
@@ -941,11 +941,11 @@ E > 0 & \text{Órbita hiperbólica: $E_\mathrm c > E_\mathrm p$. Ej. asteroides.
 
 ---
 
-<iframe loading=lazy src="https://phet.colorado.edu/sims/html/gravity-and-orbits/latest/gravity-and-orbits_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Gravedad y órbitas" loading=lazy src="https://phet.colorado.edu/sims/html/gravity-and-orbits/latest/gravity-and-orbits_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 ---
 
-<iframe loading=lazy src="https://phet.colorado.edu/sims/html/my-solar-system/latest/my-solar-system_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Mi sistema solar" loading=lazy src="https://phet.colorado.edu/sims/html/my-solar-system/latest/my-solar-system_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 {{% /section %}}
 

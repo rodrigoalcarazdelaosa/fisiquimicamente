@@ -139,7 +139,7 @@ Al **1911**, **Geiger** i **Marsden**, dirigits per Ernest **Rutherford**, duen 
 
 Pots entendre millor les **conclusions** de l'**experiment** de **Rutherford** amb aquesta **simulació**:
 
-<iframe src="https://phet.colorado.edu/sims/html/rutherford-scattering/latest/rutherford-scattering_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulació PhET · Dispersió de Rutherford" src="https://phet.colorado.edu/sims/html/rutherford-scattering/latest/rutherford-scattering_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 {{% /section %}}
 

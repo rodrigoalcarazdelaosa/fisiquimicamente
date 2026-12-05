@@ -25,7 +25,7 @@ After having to be postponed due to bad weather[^1], last Saturday May 30, at 21
 
 [^1]: The launch was originally scheduled for Wednesday, May 27, but had to be cancelled with only 17 minutes left because of Tropical Storm Bertha.
 
-<div style="width:100%;height:0;padding-bottom:56%;position:relative;"><iframe src="https://giphy.com/embed/huaXHrRX3MfPzCxyBS" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/GreerTidbits-nasa-rocket-spacex-huaXHrRX3MfPzCxyBS">via GIPHY</a></p>
+<div style="width:100%;height:0;padding-bottom:56%;position:relative;"><iframe title="GIF of the SpaceX Demo-2 launch" src="https://giphy.com/embed/huaXHrRX3MfPzCxyBS" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/GreerTidbits-nasa-rocket-spacex-huaXHrRX3MfPzCxyBS">via GIPHY</a></p>
 
 Approximately 19 hours later, the Crew Dragon ship docked autonomously with the [International Space Station](https://en.wikipedia.org/wiki/International_Space_Station), with astronauts [Bob Behnken](https://en.wikipedia.org/wiki/Bob_Behnken) and [Doug Hurley](https://en.wikipedia.org/wiki/Doug_Hurley) on board, which has meant that the United States is putting humans back into space for the first time since 2011[^2].
 
@@ -72,7 +72,7 @@ return {
 The altitude rises rapidly during the first two minutes approximately (until minute 2.6), surpassing the 75$\thinspace$km of altitude, when the nine [Merlin](https://en.wikipedia.org/wiki/SpaceX_Merlin) engines of the Falcon 9 shut down, instant that is known as **MECO** (Main Engine Cutoff) [^5].
 
 [^5]: One of the distinguishing features of SpaceX's Falcon 9 is that the first stage of the rocket, once separated, is capable of returning to Earth and landing on its own, as shown in this gif 😲:
-	<div style="width:100%;height:0;padding-bottom:46%;position:relative;"><iframe src="https://giphy.com/embed/3o7WIIC8bMnvkFO30Q" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/buzzfeed-rocket-tesla-3o7WIIC8bMnvkFO30Q">via GIPHY</a></p>
+	<div style="width:100%;height:0;padding-bottom:46%;position:relative;"><iframe title="GIF illustrating the Falcon 9 flight" src="https://giphy.com/embed/3o7WIIC8bMnvkFO30Q" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/buzzfeed-rocket-tesla-3o7WIIC8bMnvkFO30Q">via GIPHY</a></p>
 
 From that moment the altitude continues to increase reaching 200$\thinspace$km after approximately 5 minutes of flight and remaining *constant*.
 

@@ -110,7 +110,7 @@ Para que se rompan los enlaces de los reactivos se han de producir **choques efi
 
 ---
 
-{{< vimeo 107976057 >}}
+{{< vimeo id=107976057 title="Clasificación de las reacciones químicas" >}}
 
 ---
 
@@ -263,11 +263,11 @@ y la **reacción** queda **ajustada**.
 ---
 
 ### Simulaciones
-<iframe src="https://phet.colorado.edu/sims/html/reactants-products-and-leftovers/latest/reactants-products-and-leftovers_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Reactivos, productos y sobrantes" src="https://phet.colorado.edu/sims/html/reactants-products-and-leftovers/latest/reactants-products-and-leftovers_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 ---
 
-<iframe src="https://phet.colorado.edu/sims/html/balancing-chemical-equations/latest/balancing-chemical-equations_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Ajuste de ecuaciones químicas" src="https://phet.colorado.edu/sims/html/balancing-chemical-equations/latest/balancing-chemical-equations_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 ---
 
@@ -346,7 +346,7 @@ La **actividad humana** industrial ha provocado sobretodo un **aumento** de las 
 
 Aprende más sobre el **efecto invernadero** con esta estupenda **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/greenhouse-effect/latest/greenhouse-effect_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Efecto invernadero" src="https://phet.colorado.edu/sims/html/greenhouse-effect/latest/greenhouse-effect_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 {{% /section %}}
 

@@ -577,7 +577,7 @@ Así, la energía eléctrica se transfiere del primario al secundario, cumplién
 
 **Aprende más** sobre **inducción electromagnética** con esta excelente **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/faradays-electromagnetic-lab/latest/faradays-electromagnetic-lab_es.html"
+<iframe title="Simulación PhET · Laboratorio electromagnético de Faraday" src="https://phet.colorado.edu/sims/html/faradays-electromagnetic-lab/latest/faradays-electromagnetic-lab_es.html"
         width="100%"
         height="500"
         allowfullscreen>

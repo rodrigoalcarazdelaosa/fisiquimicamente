@@ -121,7 +121,7 @@ $$
 
 Al següent vídeo el [Departament de Física i Química de l'IES Valle del Saja](http://www.fqsaja.com) aconsegueix reproduir a petita escala el funcionament d'un elevador hidràulic mitjançant un esquemàtic model amb dues xeringues:
 
-{{< vimeo 209053495 >}}
+{{< vimeo id=209053495 title="Elevador hidràulic amb dues xeringues" >}}
 
 ### Principi fonamental de la hidrostàtica
 
@@ -274,7 +274,7 @@ $$
 
 El [Departament de Física i Química de l'IES Valle del Saja](http://www.fqsaja.com) ens mostra aquesta cèlebre experiència al següent vídeo:
 
-{{< vimeo 110619312 >}}
+{{< vimeo id=110619312 title="Experiment de Torricelli" >}}
 
 Aprèn amb aquest 🧵 fil de Twitter com els [*sifons*](https://es.wikipedia.org/wiki/sifón) fan ús de la pressió atmosfèrica per a permetre'ns depassar un obstacle que supera el nivell del fluid, ajudant-nos a extreure un líquid d'un recipient no manipulable:
 
@@ -289,11 +289,11 @@ Al 1654, el científic alemany i burgmestre de Magdeburg **Otto von Guericke**, 
 
 A aquest vídeo del [Departament de Física i Química de l'IES Valle del Saja](http://www.fqsaja.com) pots ser testimoni de *la veritable lluita dels cavalls contra la pressió atmosfèrica*:
 
-{{< vimeo 33482842 >}}
+{{< vimeo id=33482842 title="Hemisferis de Magdeburg amb cavalls" >}}
 
 A aquest altre vídeo, també el [Departament de Física i Química de l'IES Valle del Saja](http://www.fqsaja.com) reprodueix altres extraordinàries demostracions que el mateix Otto Von Guericke recull en el seu llibre:
 
-{{< vimeo 67896094 >}}
+{{< vimeo id=67896094 title="Demostracions de la pressió atmosfèrica d’Otto von Guericke" >}}
 
 Finalment, el gran [*Bruce Yeany*](https://www.youtube.com/channel/ucnk3celpca0qizsuzgl09cw) ens mostra com la pressió atmosfèrica és capaç d'aixafar diferents recipients, a més d'un mètode alternatiu que no requereix una bomba de buit per a eliminar l'aire de l'interior de l'esfera:
 

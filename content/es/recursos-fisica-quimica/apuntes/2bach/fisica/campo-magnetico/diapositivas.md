@@ -125,7 +125,7 @@ El campo magnético terrestre interacciona con el [viento solar](https://es.wiki
 
 **Aprende más** sobre **imanes** y **brújulas** con esta excelente **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/magnet-and-compass/latest/magnet-and-compass_es.html"
+<iframe title="Simulación PhET · Imán y brújula" src="https://phet.colorado.edu/sims/html/magnet-and-compass/latest/magnet-and-compass_es.html"
         width="100%"
         height="500"
         allowfullscreen>
@@ -157,7 +157,7 @@ Pocos años después, [**Faraday**](https://es.wikipedia.org/wiki/Michael_Farada
 
 Puedes aprender más _jugando_ con esta **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/faradays-law/latest/faradays-law_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Ley de Faraday" src="https://phet.colorado.edu/sims/html/faradays-law/latest/faradays-law_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 ---
 
@@ -193,7 +193,7 @@ El [**diamagnetismo**](https://es.wikipedia.org/wiki/Diamagnetismo) da lugar a u
 
 ---
 
-{{< vimeo 104845362 >}}
+{{< vimeo id=104845362 title="Levitación magnética por diamagnetismo" >}}
 
 ---
 

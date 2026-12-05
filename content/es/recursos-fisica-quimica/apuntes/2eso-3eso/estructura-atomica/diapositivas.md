@@ -229,7 +229,7 @@ En 1911 **Rutherford** lleva a cabo un experimento histórico en el que **descub
 
 Puedes entender mejor las **conclusiones** del **experimento** de **Rutherford** con esta **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/rutherford-scattering/latest/rutherford-scattering_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Dispersión de Rutherford" src="https://phet.colorado.edu/sims/html/rutherford-scattering/latest/rutherford-scattering_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 
@@ -320,7 +320,7 @@ La masa atómica que encontramos en las tablas periódicas es la media **pondera
 
 ---
 
-<iframe src="https://phet.colorado.edu/sims/html/isotopes-and-atomic-mass/latest/isotopes-and-atomic-mass_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Isótopos y masa atómica" src="https://phet.colorado.edu/sims/html/isotopes-and-atomic-mass/latest/isotopes-and-atomic-mass_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 {{% /section %}}
 
@@ -330,7 +330,7 @@ La masa atómica que encontramos en las tablas periódicas es la media **pondera
 
 ## Constructor de átomos
 
-<iframe src="https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Construye un átomo" src="https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 {{% /section %}}
 

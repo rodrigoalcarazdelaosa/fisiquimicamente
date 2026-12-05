@@ -43,11 +43,11 @@ A diferencia de un gas, que es aislante, el **plasma** es un medio [**conductor*
 
 Gran parte del plasma en el Universo viene de las **estrellas**. Empezando por el [**Sol**](https://es.wikipedia.org/wiki/Sol), nuestra estrella, que está tan caliente que la mayoría de su gas es en realidad un plasma, formado mayoritariamente por iones de hidrógeno y helio y por electrones.
 
-<div style="width:100%;height:0;padding-bottom:80%;position:relative;"><iframe src="https://giphy.com/embed/3ogwG0cKu7x87xU6VG" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/feistmusic-century-feist-3ogwG0cKu7x87xU6VG">via GIPHY</a></p>
+<div style="width:100%;height:0;padding-bottom:80%;position:relative;"><iframe title="GIF en la sección sobre el plasma de las estrellas" src="https://giphy.com/embed/3ogwG0cKu7x87xU6VG" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/feistmusic-century-feist-3ogwG0cKu7x87xU6VG">via GIPHY</a></p>
 
 El propio Sol nos proporciona otro fenómeno relacionado con el plasma más cerca de la Tierra. Las [**auroras polares**](https://es.wikipedia.org/wiki/Aurora_polar) se deben a la interacción del [**viento solar**](https://es.wikipedia.org/wiki/Viento_solar) (iones de hidrógeno y helio y electrones emitidos por el Sol) con el campo magnético y la atmósfera de la Tierra.
 
-<div style="width:100%;height:0;padding-bottom:45%;position:relative;"><iframe src="https://giphy.com/embed/3oEjHObLVwE6PWUkzS" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/nasa-aurora-boreais-3oEjHObLVwE6PWUkzS">via GIPHY</a></p>
+<div style="width:100%;height:0;padding-bottom:45%;position:relative;"><iframe title="GIF de una aurora boreal" src="https://giphy.com/embed/3oEjHObLVwE6PWUkzS" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/nasa-aurora-boreais-3oEjHObLVwE6PWUkzS">via GIPHY</a></p>
 
 Cuando el viento solar interacciona con la parte alta de nuestra atmósfera, la excitación y desexcitación del nitrógeno y el oxígeno, con energías definidas por sus niveles atómicos o moleculares, da lugar a esos bonitos colores en el cielo.
 
@@ -71,7 +71,7 @@ En ciencia de materiales también aprovechamos el plasma. Veamos un ejemplo. La 
 
 Eso es porque el fabricante las limpia y pule mediante procesos químicos o mecánicos, hasta tener rugosidades de muy pocos nanómetros. Sin embargo, en estas superficies tan pulidas sigue habiendo residuos orgánicos, que pueden venir mismamente del aire.
 
-<div style="width:100%;height:0;padding-bottom:77%;position:relative;"><iframe src="https://giphy.com/embed/26tjZsCAK4UZOVKaA" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/season-11-the-simpsons-11x3-26tjZsCAK4UZOVKaA">via GIPHY</a></p>
+<div style="width:100%;height:0;padding-bottom:77%;position:relative;"><iframe title="GIF de Los Simpson en la sección de plasmas artificiales" src="https://giphy.com/embed/26tjZsCAK4UZOVKaA" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/season-11-the-simpsons-11x3-26tjZsCAK4UZOVKaA">via GIPHY</a></p>
 
 Una de las formas de eliminar estos residuos de la superficie es mediante plasma. Para generarlo, se suele trabajar con campanas donde se insertan moléculas de cierto gas (por ejemplo oxígeno) y se aplica un campo eléctrico:
 
@@ -104,7 +104,7 @@ Para terminar la entrada, una curiosidad y un comentario friki. Como curiosidad,
 
 Como comentario friki, creo que deberíamos llamar a los [**sables láser**](https://es.wikipedia.org/wiki/Sable_de_luz) de [Star Wars](https://es.wikipedia.org/wiki/Star_Wars) **sables de plasma**. Hemos visto que con un plasma es posible, mientras que con luz láser hay muchos problemas. Entre otros, ¡la luz láser saldría del sable y dañaría los ojos de los [*jedis*](https://es.wikipedia.org/wiki/Jedi)!
 
-<div style="width:100%;height:0;padding-bottom:47%;position:relative;"><iframe src="https://giphy.com/embed/l0IpYf36OQy9O7ENW" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/starwars-movie-star-wars-l0IpYf36OQy9O7ENW">via GIPHY</a></p>
+<div style="width:100%;height:0;padding-bottom:47%;position:relative;"><iframe title="GIF de Star Wars con sables de luz" src="https://giphy.com/embed/l0IpYf36OQy9O7ENW" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/starwars-movie-star-wars-l0IpYf36OQy9O7ENW">via GIPHY</a></p>
 
 {{% callout note %}}
 Para **aprender más** sobre el **plasma** y ver plasmas de distintos elementos recomiendo este vídeo de **Reacciona Explota**:

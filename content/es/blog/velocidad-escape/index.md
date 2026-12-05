@@ -101,7 +101,7 @@ Como puede verse en la figura 2, nuestro planeta debería de poder retener el he
 
 Así terminaría esta entrada sobre la velocidad de escape, donde hemos empezado viendo a qué velocidad hay que lanzar una pelota para que escape de la Tierra para terminar entendiendo por qué la Luna no retiene apenas gases a su alrededor. Un momento..., ¿por qué escribo *apenas*?
 
-<div style="width:100%;height:0;padding-bottom:56%;position:relative;"><iframe src="https://giphy.com/embed/dSd0f3W5zOzAmBfeW3" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/foxtv-fox-proven-innocent-innocentonfox-dSd0f3W5zOzAmBfeW3">via GIPHY</a></p>
+<div style="width:100%;height:0;padding-bottom:56%;position:relative;"><iframe title="GIF de reacción al hablar de la atmósfera de la Luna" src="https://giphy.com/embed/dSd0f3W5zOzAmBfeW3" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/foxtv-fox-proven-innocent-innocentonfox-dSd0f3W5zOzAmBfeW3">via GIPHY</a></p>
 
 Porque, aunque a efectos prácticos la Luna no tiene atmósfera por lo visto en esta entrada, si uno mide la composición gaseosa sobre su superficie, encuentra mayormente argón, helio y neón, si bien la presión es un billón (10<sup>12</sup>) de veces menor que en la atmósfera terrestre.
 

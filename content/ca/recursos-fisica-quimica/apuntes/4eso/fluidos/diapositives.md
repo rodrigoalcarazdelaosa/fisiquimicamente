@@ -132,7 +132,7 @@ $$
 
 ---
 
-{{< vimeo 209053495 >}}
+{{< vimeo id=209053495 title="Elevador hidràulic amb dues xeringues" >}}
 
 ---
 
@@ -217,7 +217,7 @@ En recipients comunicats entre si (**vasos comunicants**), el fluid es distribue
 ---
 
 #### Simulació
-<iframe src="https://phet.colorado.edu/sims/html/under-pressure/latest/under-pressure_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulació PhET · Pressió en els fluids" src="https://phet.colorado.edu/sims/html/under-pressure/latest/under-pressure_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 ---
 
@@ -341,7 +341,7 @@ $$
 
 ---
 
-{{< vimeo 110619312 >}}
+{{< vimeo id=110619312 title="Experiment de Torricelli" >}}
 
 ---
 
@@ -366,11 +366,11 @@ Després de segellar les vores amb greix i extreure l'aire amb una bomba de buit
 
 ---
 
-{{< vimeo 33482842 >}}
+{{< vimeo id=33482842 title="Hemisferis de Magdeburg amb cavalls" >}}
 
 ---
 
-{{< vimeo 67896094 >}}
+{{< vimeo id=67896094 title="Demostracions de la pressió atmosfèrica d’Otto von Guericke" >}}
 
 ---
 

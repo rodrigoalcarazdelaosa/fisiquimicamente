@@ -119,7 +119,7 @@ Una molécula será polar si el momento dipolar total (suma vectorial) es distin
 
 Estudia la **polaridad** de **moléculas** con esta **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/molecule-polarity/latest/molecule-polarity_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Polaridad molecular" src="https://phet.colorado.edu/sims/html/molecule-polarity/latest/molecule-polarity_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 {{% /section %}}
 
@@ -635,7 +635,7 @@ Cada carbono necesita formar un enlace triple (con el otro C) y un enlace simple
 
 Explora las **formas moleculares** mediante la **construcción** de **moléculas** en **3D** con la siguiente **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_es.html" width="100%" height="450" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Geometría molecular" src="https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_es.html" width="100%" height="450" scrolling="no" allowfullscreen></iframe>
 
 {{% /section %}}
 

@@ -190,7 +190,7 @@ La **fallida** de la **teoria clàssica** vigent a l'hora d'explicar la forma d'
 
 Aprèn més sobre la **radiació** de **cos negre** amb aquesta excel·lent **simulació**:
 
-<iframe src="https://phet.colorado.edu/sims/html/blackbody-spectrum/latest/blackbody-spectrum_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulació PhET · Espectre del cos negre" src="https://phet.colorado.edu/sims/html/blackbody-spectrum/latest/blackbody-spectrum_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 

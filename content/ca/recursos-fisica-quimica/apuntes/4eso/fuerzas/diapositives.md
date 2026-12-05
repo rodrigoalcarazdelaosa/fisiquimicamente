@@ -76,7 +76,7 @@ $$
 
 Pots practicar la suma de vectors amb la següent **simulació**:
 
-<iframe src="https://phet.colorado.edu/sims/html/vector-addition/latest/vector-addition_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulació PhET · Suma de vectors" src="https://phet.colorado.edu/sims/html/vector-addition/latest/vector-addition_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 {{% /section %}}
 
@@ -188,7 +188,7 @@ on $\mu$ és el coeficient de fregament
 
 Pots aprendre més sobre la naturalesa del fregament amb aquesta **simulació**:
 
-<iframe src="https://phet.colorado.edu/sims/html/friction/latest/friction_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulació PhET · Fregament" src="https://phet.colorado.edu/sims/html/friction/latest/friction_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 
@@ -283,7 +283,7 @@ $$
 
 ## Simulació
 
-<iframe src="https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_es.html" width="100%" height="550" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulació PhET · Forces i moviment" src="https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_es.html" width="100%" height="550" scrolling="no" allowfullscreen></iframe>
 
 {{% /section %}}
 

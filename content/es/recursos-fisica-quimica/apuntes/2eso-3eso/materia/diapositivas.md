@@ -112,7 +112,7 @@ En [esta tabla, tomada de la entrada sobre densidad en la versión inglesa de la
 
 Aprende más sobre la **densidad** con esta **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/density/latest/density_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Densidad" src="https://phet.colorado.edu/sims/html/density/latest/density_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 ---
 
@@ -294,7 +294,7 @@ Las **temperaturas** (o puntos) de **fusión** y **ebullición** (ambas aumentan
 
 ---
 
-<iframe src="https://phet.colorado.edu/sims/html/states-of-matter-basics/latest/states-of-matter-basics_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Estados de la materia" src="https://phet.colorado.edu/sims/html/states-of-matter-basics/latest/states-of-matter-basics_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 ---
 
@@ -380,7 +380,7 @@ Puedes aprender más con esta **simulación**, donde se expresa la concentració
 
 ---
 
-<iframe src="https://phet.colorado.edu/sims/html/concentration/latest/concentration_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Concentración de disoluciones" src="https://phet.colorado.edu/sims/html/concentration/latest/concentration_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 ---
 

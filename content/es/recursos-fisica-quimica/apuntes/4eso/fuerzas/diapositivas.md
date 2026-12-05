@@ -81,7 +81,7 @@ $$
 
 Puedes prácticar a sumar vectores con la siguiente **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/vector-addition/latest/vector-addition_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Suma de vectores" src="https://phet.colorado.edu/sims/html/vector-addition/latest/vector-addition_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 {{% /section %}}
 
@@ -196,7 +196,7 @@ donde $\mu$ es el coeficiente de rozamiento.
 
 Puedes aprender más sobre la naturaleza del rozamiento con esta **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/friction/latest/friction_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Rozamiento" src="https://phet.colorado.edu/sims/html/friction/latest/friction_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 
@@ -294,7 +294,7 @@ $$
 
 ## Simulación
 
-<iframe src="https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_es.html" width="100%" height="550" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Fuerzas y movimiento" src="https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_es.html" width="100%" height="550" scrolling="no" allowfullscreen></iframe>
 
 {{% /section %}}
 

@@ -192,7 +192,7 @@ La **masa molecular** se calcula teniendo en cuenta el **número** de **átomos*
 
 **Construye moléculas** con la siguiente **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/build-a-molecule/latest/build-a-molecule_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Construye una molécula" src="https://phet.colorado.edu/sims/html/build-a-molecule/latest/build-a-molecule_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 

@@ -244,7 +244,7 @@ $$
 
 Aprende más sobre la ley de Coulomb con esta excelente **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/coulombs-law/latest/coulombs-law_es.html"
+<iframe title="Simulación PhET · Ley de Coulomb" src="https://phet.colorado.edu/sims/html/coulombs-law/latest/coulombs-law_es.html"
         width="100%"
         height="500"
         allowfullscreen>
@@ -457,7 +457,7 @@ Son regiones del espacio en las que el potencial eléctrico tiene el mismo valor
 
 Aprende más sobre cargas y campos con esta excelente **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/charges-and-fields/latest/charges-and-fields_es.html"
+<iframe title="Simulación PhET · Cargas y campos eléctricos" src="https://phet.colorado.edu/sims/html/charges-and-fields/latest/charges-and-fields_es.html"
         width="100%"
         height="500"
         allowfullscreen>
@@ -565,7 +565,7 @@ $$
 
 Aprende más sobre el funcionamiento de un condensador con esta excelente **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/capacitor-lab-basics/latest/capacitor-lab-basics_es.html"
+<iframe title="Simulación PhET · Laboratorio de condensadores" src="https://phet.colorado.edu/sims/html/capacitor-lab-basics/latest/capacitor-lab-basics_es.html"
         width="100%"
         height="500"
         allowfullscreen>

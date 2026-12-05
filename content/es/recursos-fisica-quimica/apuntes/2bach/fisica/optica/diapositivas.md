@@ -426,7 +426,7 @@ Proceso en el cual los rayos de luz atraviesan la superficie de separación entr
 
 Puedes explorar con más detalle la **reflexión** y la **refracción** de la luz con la siguiente **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/bending-light/latest/bending-light_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Refracción de la luz" src="https://phet.colorado.edu/sims/html/bending-light/latest/bending-light_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 
@@ -982,7 +982,7 @@ donde $n'$ es el índice de refracción de la lente, $f'$ es la distancia focal 
 
 Aprende más sobre **óptica geométrica** y la **formación** de **imágenes** con la siguiente **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/geometric-optics/latest/geometric-optics_all.html?locale=es" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Óptica geométrica" src="https://phet.colorado.edu/sims/html/geometric-optics/latest/geometric-optics_all.html?locale=es" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 

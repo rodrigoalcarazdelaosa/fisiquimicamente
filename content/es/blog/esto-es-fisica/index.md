@@ -95,11 +95,11 @@ El propio **Departamento de Física y Química del IES Valle del Saja**, junto c
 
 Disponible en Spotify:
 
-<iframe loading=lazy style="border-radius:12px" src="https://open.spotify.com/embed/show/2lXf93QkCbsEcF6oBdPyLU?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+<iframe title="Pódcast Horror vacui en Spotify" loading=lazy style="border-radius:12px" src="https://open.spotify.com/embed/show/2lXf93QkCbsEcF6oBdPyLU?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
 
 y en Ivoox:
 
-<iframe loading=lazy src="https://www.ivoox.com/player_es_podcast_905431_zp_1.html" width="100%" style="border: 1px solid #FFFFFF;" height="400" frameborder="0" allowfullscreen="0" scrolling="no" loading="lazy"></iframe>
+<iframe title="Pódcast Horror vacui en iVoox" loading=lazy src="https://www.ivoox.com/player_es_podcast_905431_zp_1.html" width="100%" style="border: 1px solid #FFFFFF;" height="400" frameborder="0" allowfullscreen="0" scrolling="no" loading="lazy"></iframe>
 {{< /spoiler >}}
 
 ## 4. Música {{< hl >}}TIMBRE{{< /hl >}}
