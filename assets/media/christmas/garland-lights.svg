@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="11.5 17 49 24" width="49" height="24">
+  <!--
+    Adapted from GitHub Christmas Kit, https://github.com/kangchainx/github-christmas-kit
+    MIT License
+
+    Copyright (c) 2025 Chris Kang
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+  -->
+  <!-- Paint glows in the same order across the repeat boundaries. -->
+  <circle cx="6" cy="33" r="7" fill="#fb7185" opacity=".08"><animate attributeName="opacity" values="0.02;0.12;0.02" dur="1.4s" begin="0.8s" repeatCount="indefinite"/></circle>
+  <circle cx="17" cy="33" r="7" fill="#ef4444" opacity=".08"><animate attributeName="opacity" values="0.02;0.12;0.02" dur="1.4s" repeatCount="indefinite"/></circle>
+  <circle cx="27" cy="29" r="7" fill="#22c55e" opacity=".08"><animate attributeName="opacity" values="0.12;0.02;0.12" dur="1.4s" begin="0.2s" repeatCount="indefinite"/></circle>
+  <circle cx="37" cy="27" r="7" fill="#fbbf24" opacity=".08"><animate attributeName="opacity" values="0.02;0.12;0.02" dur="1.4s" begin="0.4s" repeatCount="indefinite"/></circle>
+  <circle cx="47" cy="29" r="7" fill="#60a5fa" opacity=".08"><animate attributeName="opacity" values="0.12;0.02;0.12" dur="1.4s" begin="0.6s" repeatCount="indefinite"/></circle>
+  <circle cx="55" cy="33" r="7" fill="#fb7185" opacity=".08"><animate attributeName="opacity" values="0.02;0.12;0.02" dur="1.4s" begin="0.8s" repeatCount="indefinite"/></circle>
+  <circle cx="66" cy="33" r="7" fill="#ef4444" opacity=".08"><animate attributeName="opacity" values="0.02;0.12;0.02" dur="1.4s" repeatCount="indefinite"/></circle>
+  <g stroke="#fff" stroke-width="1.2" stroke-linejoin="round">
+    <g transform="translate(14 24)">
+      <rect width="6" height="4" rx="2" fill="#334155" opacity=".9"/>
+      <circle cx="3" cy="9" r="4.6" fill="#ef4444" opacity=".9"><animate attributeName="opacity" values="0.25;1;0.25" dur="1.4s" repeatCount="indefinite"/></circle>
+    </g>
+    <g transform="translate(24 20)">
+      <rect width="6" height="4" rx="2" fill="#334155" opacity=".9"/>
+      <circle cx="3" cy="9" r="4.6" fill="#22c55e" opacity=".9"><animate attributeName="opacity" values="1;0.25;1" dur="1.4s" begin="0.2s" repeatCount="indefinite"/></circle>
+    </g>
+    <g transform="translate(34 18)">
+      <rect width="6" height="4" rx="2" fill="#334155" opacity=".9"/>
+      <circle cx="3" cy="9" r="4.6" fill="#fbbf24" opacity=".9"><animate attributeName="opacity" values="0.25;1;0.25" dur="1.4s" begin="0.4s" repeatCount="indefinite"/></circle>
+    </g>
+    <g transform="translate(44 20)">
+      <rect width="6" height="4" rx="2" fill="#334155" opacity=".9"/>
+      <circle cx="3" cy="9" r="4.6" fill="#60a5fa" opacity=".9"><animate attributeName="opacity" values="1;0.25;1" dur="1.4s" begin="0.6s" repeatCount="indefinite"/></circle>
+    </g>
+    <g transform="translate(52 24)">
+      <rect width="6" height="4" rx="2" fill="#334155" opacity=".9"/>
+      <circle cx="3" cy="9" r="4.6" fill="#fb7185" opacity=".9"><animate attributeName="opacity" values="0.25;1;0.25" dur="1.4s" begin="0.8s" repeatCount="indefinite"/></circle>
+    </g>
+  </g>
+</svg>

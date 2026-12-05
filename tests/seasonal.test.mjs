@@ -44,13 +44,24 @@ for (const [language, privacy, snowLabel] of [
     for (const html of [home, page(true, language, `${privacy}/index.html`)]) {
       assert.match(html, /<html\b[^>]*class="seasonal-christmas"/);
       assert.match(html, /class="christmas-garland" aria-hidden="true"/);
+      assert.match(html, /class="christmas-garland-lights"/);
       assert.match(html, /id="christmas-snow-toggle"/);
       assert.ok(html.includes(`aria-label="${snowLabel}"`));
       assert.match(html, /src="\/js\/christmas-snow\.[^"]+\.js"/);
     }
     assert.match(home, /data-src="\/media\/lottie\/home-navidad\.tgs"/);
     assert.match(home, /family=Mountains\+of\+Christmas/);
-    assert.match(stylesheet(true, language, home), /h1,h2,h3,h4,h5,h6\{font-family:mountains of christmas,/i);
+    const css = stylesheet(true, language, home);
+    assert.match(css, /h1,h2,h3,h4,h5,h6\{font-family:mountains of christmas,/i);
+    assert.match(css, /\/media\/christmas\/garland\.svg/);
+    assert.match(css, /\.christmas-garland::?before\{[^}]*background-color:var\(--page-text\)[^}]*\/media\/christmas\/garland-wire\.svg/);
+    assert.match(css, /@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{\s*\.christmas-garland-lights\{[^}]*\/media\/christmas\/garland-lights\.svg/);
+    assert.match(css, /\/media\/christmas\/garland-lights\.svg/);
+    const garland = readFileSync(join(output, 'true', language, 'media/christmas/garland.svg'), 'utf8');
+    assert.doesNotMatch(garland, /<animate|animation\s*:/);
+    readFileSync(join(output, 'true', language, 'media/christmas/garland-wire.svg'));
+    const lights = readFileSync(join(output, 'true', language, 'media/christmas/garland-lights.svg'), 'utf8');
+    assert.equal((lights.match(/<animate\b[^>]*dur="1\.4s"/g) || []).length, 12);
   });
 
   test(`${language}: disabling Christmas restores the normal site`, () => {

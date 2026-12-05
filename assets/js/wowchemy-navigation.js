@@ -1,8 +1,13 @@
 const navbar = document.getElementById('navbar-main');
 const pageHeader = navbar?.closest('.page-header') || navbar;
+const garlandLights = pageHeader?.querySelector('.christmas-garland-lights');
 const desktop = matchMedia('(min-width: 1200px)');
 let breadcrumbHeight = 0;
-const headerHeight = () => (pageHeader?.getBoundingClientRect().height || 0) + breadcrumbHeight;
+const headerHeight = () => {
+  const header = pageHeader?.getBoundingClientRect();
+  const lights = garlandLights?.getBoundingClientRect();
+  return Math.max(header?.height || 0, lights && header ? lights.bottom - header.top : 0) + breadcrumbHeight;
+};
 
 function anchorTarget(hash) {
   try {
