@@ -13,7 +13,7 @@ editable: false  # Allow visitors to edit the page? Supported by the Page, Post,
 
 ## Formulari de contacte
 
-Quan envies el [formulari de contacte](/#contacte), Formspree rep el teu nom, l’adreça electrònica i el missatge perquè puguem tramitar la consulta i respondre’t. Formspree conserva els enviaments d’acord amb la seva [política de privacitat](https://formspree.io/legal/privacy-policy/#retention) i en pot enviar una còpia a la bústia de contacte.
+Quan envies el [formulari de contacte](/#contacte), Formspree rep el teu nom, l’adreça electrònica i el missatge perquè puguem tramitar la consulta i respondre’t. Formspree conserva els enviaments d’acord amb la seva [política de privacitat](https://formspree.io/legal/privacy-policy/#retention) i nosaltres conservem la nostra còpia del missatge fins que resolem la consulta.
 
 ## Tutor dels apunts
 

@@ -13,7 +13,7 @@ editable: false  # Allow visitors to edit the page? Supported by the Page, Post,
 
 ## Formulario de contacto
 
-Cuando envías el [formulario de contacto](/#contacto), Formspree recibe tu nombre, correo electrónico y mensaje para que podamos tramitar tu consulta y responderte. Formspree conserva los envíos según su [política de privacidad](https://formspree.io/legal/privacy-policy/#retention) y puede enviar una copia al buzón de contacto.
+Cuando envías el [formulario de contacto](/#contacto), Formspree recibe tu nombre, correo electrónico y mensaje para que podamos tramitar tu consulta y responderte. Formspree conserva los envíos según su [política de privacidad](https://formspree.io/legal/privacy-policy/#retention) y nosotros conservamos nuestra copia del mensaje hasta que resolvemos la consulta.
 
 ## Tutor de los apuntes
 

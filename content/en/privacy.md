@@ -12,7 +12,7 @@ editable: false  # Allow visitors to edit the page? Supported by the Page, Post,
 
 ## Contact form
 
-When you submit the [contact form](/#contact), Formspree receives your name, email address and message so we can handle your enquiry and reply. Formspree retains submissions in accordance with its [privacy policy](https://formspree.io/legal/privacy-policy/#retention) and may send a copy to the contact inbox.
+When you submit the [contact form](/#contact), Formspree receives your name, email address and message so we can handle your enquiry and reply. Formspree retains submissions in accordance with its [privacy policy](https://formspree.io/legal/privacy-policy/#retention), and we keep our copy of the message until we resolve your enquiry.
 
 ## Notes tutor
 
