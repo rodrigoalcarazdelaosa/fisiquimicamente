@@ -102,14 +102,6 @@
   overflow-x: hidden;
 }
 
-// Override Algolia results style
-.ais-Hits-item,
-.ais-InfiniteHits-item {
-  background: unset;
-  box-shadow: unset;
-  padding: unset;
-}
-
 .dark #search-query {
   background-color: theme.$dark-background;
 }
@@ -206,12 +198,6 @@
 
 .dark #search-common-queries li a {
   color: nord.$nord6;
-}
-
-// Algolia dark-themed search input
-
-.dark .ais-search-box--input {
-  background-color: theme.$dark-background;
 }
 
 // Hide body scrollbars whilst searching in modal
