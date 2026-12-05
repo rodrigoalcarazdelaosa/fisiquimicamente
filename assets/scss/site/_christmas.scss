@@ -10,14 +10,6 @@
   pointer-events: none;
 }
 
-#christmas-snow {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  z-index: 9;
-  pointer-events: none;
-}
-
 .christmas-snow-toggle {
   position: fixed;
   inset-inline-end: calc(1rem + env(safe-area-inset-right));
@@ -55,7 +47,7 @@
 }
 
 @media print {
-  #christmas-snow,
+  .seasonal-christmas .snowflakes_body,
   .christmas-snow-toggle:not([hidden]),
   .christmas-garland { display: none; }
 }

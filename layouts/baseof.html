@@ -37,7 +37,6 @@
             aria-label="{{ $snow_label }}" title="{{ $snow_label }}" aria-pressed="true" hidden>
       <span aria-hidden="true">❄</span>
     </button>
-    <div id="christmas-snow" aria-hidden="true"></div>
     {{ $snow := resources.Get "js/christmas-snow.js" | js.Build (dict "minify" hugo.IsProduction) | fingerprint }}
     <script type="module" src="{{ $snow.RelPermalink }}"></script>
   {{ end }}
