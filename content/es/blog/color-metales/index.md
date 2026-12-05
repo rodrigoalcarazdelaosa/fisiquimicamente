@@ -121,7 +121,7 @@ Volviendo al espectro de reflectancia, ahora entendemos la caída de reflectanci
 
 Con esto termina la entrada, más densa que lo habitual pero que, a cambio, nos da un ejemplo visual que ayuda a profundizar en conceptos de las dos mayores revoluciones de la física del siglo XX. Si has leído hasta aquí, gracias por tu tiempo y esfuerzo; dale mucha difusión. 😊
 
-<div style="width:100%;height:0;padding-bottom:75%;position:relative;"><iframe src="https://giphy.com/embed/wb6xgCSpLl0m4" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/disney-cartoon-gold-wb6xgCSpLl0m4">via GIPHY</a></p>
+<div style="width:100%;height:0;padding-bottom:75%;position:relative;"><iframe title="GIF de Disney sobre el oro" src="https://giphy.com/embed/wb6xgCSpLl0m4" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/disney-cartoon-gold-wb6xgCSpLl0m4">via GIPHY</a></p>
 
 Espero que la entrada os haya mostrado lo bonita y compleja que puede llegar a ser la [**física del estado sólido**](https://es.wikipedia.org/wiki/Física_del_estado_sólido) para explicar algo tan cercano como el color del oro.
 

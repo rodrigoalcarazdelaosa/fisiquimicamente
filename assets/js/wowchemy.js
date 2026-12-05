@@ -171,6 +171,10 @@ function initPage() {
 
   initThemeControl(setTooltipLabel);
 
+  const navbar = document.getElementById('navbar-main');
+  const fallback = navbar?.querySelector('.navbar-fallback');
+  if (!fallback?.open && !fallback?.contains(document.activeElement)) navbar?.classList.add('navbar-enhanced');
+
   if (document.querySelector('tgs-player, lottie-player')) {
     import(playersURL).catch(error => console.error('Could not load animation players', error));
   }

@@ -1,0 +1,19 @@
+<details class="navbar-fallback">
+  <summary>{{ i18n "main_navigation" }}</summary>
+  <div class="navbar-fallback-panel">
+    <ul>
+      <li><a href="{{ site.Home.RelPermalink }}"{{ if .page.IsHome }} aria-current="page"{{ end }}>{{ i18n "home" }}</a></li>
+      {{ range union site.Menus.main site.Menus.main_right }}
+        {{ partial "components/headers/menu-item.html" (dict "entry" . "page" $.page "basic" true) }}
+      {{ end }}
+    </ul>
+    {{ if .show_translations }}
+      <p>{{ i18n "languages" }}</p>
+      <ul>
+        {{ range .page.Translations }}
+        <li><a href="{{ .Permalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a></li>
+        {{ end }}
+      </ul>
+    {{ end }}
+  </div>
+</details>

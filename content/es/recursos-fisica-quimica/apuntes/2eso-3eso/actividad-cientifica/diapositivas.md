@@ -87,7 +87,7 @@ Razonamos si la hipótesis es o no válida.
 
 Estudia los **factores** que **influyen** en el **periodo** de un **péndulo** con este ***laboratorio***:
 
-<iframe src="https://phet.colorado.edu/sims/html/pendulum-lab/latest/pendulum-lab_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Laboratorio del péndulo" src="https://phet.colorado.edu/sims/html/pendulum-lab/latest/pendulum-lab_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 

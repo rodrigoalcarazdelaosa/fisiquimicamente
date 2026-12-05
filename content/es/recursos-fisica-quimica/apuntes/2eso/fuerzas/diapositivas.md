@@ -98,11 +98,11 @@ Como se puede ver en la figura, el **alargamiento** sufrido por el muelle es **p
 
 Puedes aprender más sobre **masas**, **resortes** y la **ley de Hooke** con las siguientes **simulaciones**:
 
-<iframe src="https://phet.colorado.edu/sims/html/masses-and-springs-basics/latest/masses-and-springs-basics_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Introducción a masas y muelles" src="https://phet.colorado.edu/sims/html/masses-and-springs-basics/latest/masses-and-springs-basics_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 
-<iframe src="https://phet.colorado.edu/sims/html/hookes-law/latest/hookes-law_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Ley de Hooke" src="https://phet.colorado.edu/sims/html/hookes-law/latest/hookes-law_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 {{% /section %}}
 
@@ -208,13 +208,13 @@ La fuerza de **rozamiento** está asociada al **contacto** entre **superficies**
 
 Puedes aprender más sobre la **naturaleza** del **rozamiento** con esta **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/friction/latest/friction_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Rozamiento" src="https://phet.colorado.edu/sims/html/friction/latest/friction_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 
 Puedes seguir aprendiendo más cosas sobre la **relación** entre las **fuerzas** y el **movimiento** con esta **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Fuerzas y movimiento" src="https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 
@@ -270,7 +270,7 @@ Descubre a qué altura podrías saltar en otros planetas con este genial **víde
 
 Puedes aprender más sobre la **fuerza gravitatoria** con esta **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/gravity-force-lab-basics/latest/gravity-force-lab-basics_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Introducción al laboratorio de la fuerza gravitatoria" src="https://phet.colorado.edu/sims/html/gravity-force-lab-basics/latest/gravity-force-lab-basics_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 
@@ -289,13 +289,13 @@ La materia cargada ➕ tiene un **defecto** de **electrones**, mientras que la m
 
 Puedes aprender más sobre la **fuerza eléctrica** con esta **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/balloons-and-static-electricity/latest/balloons-and-static-electricity_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Globos y electricidad estática" src="https://phet.colorado.edu/sims/html/balloons-and-static-electricity/latest/balloons-and-static-electricity_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 
 También puedes aprender más sobre la **electricidad estática** con esta **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/john-travoltage/latest/john-travoltage_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Electricidad estática en el cuerpo humano" src="https://phet.colorado.edu/sims/html/john-travoltage/latest/john-travoltage_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 
@@ -388,7 +388,7 @@ Demostró que los **campos magnéticos pueden crear corrientes eléctricas**.
 
 Puedes aprender más *jugando* con esta **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/faradays-law/latest/faradays-law_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Ley de Faraday" src="https://phet.colorado.edu/sims/html/faradays-law/latest/faradays-law_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 

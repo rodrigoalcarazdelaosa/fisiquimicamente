@@ -188,7 +188,7 @@ Webb está diseñado para mirar más profundamente en el espacio para ver las pr
 
 Para ello, Webb dispone de un espejo primario mucho más grande que el del [**Hubble**](https://es.wikipedia.org/wiki/Telescopio_espacial_Hubble) (2.5 veces más de diámetro, es decir, unas 6 veces más de superficie), lo que le proporcionará una mayor capacidad de captación de luz.
 
-<div style="width:100%;height:0;padding-bottom:56%;position:relative;"><iframe src="https://giphy.com/embed/fvZm1bEsgU2dHGuWgd" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/nasa-hubble-webb-nasawebb-fvZm1bEsgU2dHGuWgd">via GIPHY</a></p>
+<div style="width:100%;height:0;padding-bottom:56%;position:relative;"><iframe title="GIF de la NASA con los telescopios Hubble y Webb" src="https://giphy.com/embed/fvZm1bEsgU2dHGuWgd" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/nasa-hubble-webb-nasawebb-fvZm1bEsgU2dHGuWgd">via GIPHY</a></p>
 
 También dispone de instrumentos infrarrojos con mayor cobertura de longitudes de onda y una sensibilidad muy superior a la del Hubble. Por último, Webb funciona mucho más lejos de la Tierra, manteniendo su temperatura de funcionamiento extremadamente fría, su apuntamiento estable y su mayor eficiencia de observación que con el Hubble en órbita terrestre.
 

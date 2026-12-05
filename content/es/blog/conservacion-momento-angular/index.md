@@ -91,7 +91,7 @@ $$
 
 Hemos obtenido que el día se alargaría 0.07 segundos. Haciendo cálculos mucho más exactos, la [NASA](https://es.wikipedia.org/wiki/NASA) obtiene un valor todavía inferior: 2 milisegundos, es decir, 0.002 segundos. Así que podemos quedarnos tranquilos en ese sentido; no nos daremos ni cuenta.
 
-<div style="width:100%;height:0;padding-bottom:55%;position:relative;"><iframe src="https://giphy.com/embed/EDt1m8p5hqXG8" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/phew-alan-ritchson-i-can-do-that-EDt1m8p5hqXG8">via GIPHY</a></p>
+<div style="width:100%;height:0;padding-bottom:55%;position:relative;"><iframe title="GIF de reacción al cálculo de la duración del día" src="https://giphy.com/embed/EDt1m8p5hqXG8" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/phew-alan-ritchson-i-can-do-that-EDt1m8p5hqXG8">via GIPHY</a></p>
 
 De hecho, el día en la Tierra se ha estado lentamente alargando por la [interacción de marea](https://es.wikipedia.org/wiki/Fuerza_de_marea) entre la Tierra y la Luna. A partir de los datos de civilizaciones antiguas sobre [eclipses lunares](https://es.wikipedia.org/wiki/Eclipse_lunar), se estima que a un ritmo de [unos 2 milisegundos cada 100 años](https://www.science.org/content/article/ancient-eclipses-show-earth-s-rotation-slowing)[^2]. Es decir, si derretimos permanentemente el hielo de Groenlandia, habremos logrado un efecto similar en el periodo de rotación de la Tierra que la Luna en un siglo.
 

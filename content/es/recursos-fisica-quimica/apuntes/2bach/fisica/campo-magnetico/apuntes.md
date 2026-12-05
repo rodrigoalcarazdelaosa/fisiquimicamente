@@ -147,7 +147,7 @@ El [**diamagnetismo**](https://es.wikipedia.org/wiki/Diamagnetismo) da lugar a u
 
 {{< youtube lCDcoy3pKxs >}}
 
-{{< vimeo 104845362 >}}
+{{< vimeo id=104845362 title="Levitación magnética por diamagnetismo" >}}
 
 {{< youtube -2fzzk6BM9U >}}
 

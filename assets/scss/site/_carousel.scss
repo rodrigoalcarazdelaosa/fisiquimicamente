@@ -122,23 +122,27 @@
 }
 
 .carousel-indicators {
+  --indicator-min-width: 24px;
+  --indicator-gap: 6px;
+  --indicators-min-width: calc(var(--slide-count) * (var(--indicator-min-width) + var(--indicator-gap)) - var(--indicator-gap));
+
   position: absolute;
   right: 0;
   bottom: 0;
   left: 0;
   z-index: 15;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  padding-left: 0;
-  margin-right: 6rem;
-  margin-left: 6rem;
+  gap: var(--indicator-gap);
+  padding-inline-start: 0;
+  margin-inline: clamp(0.5rem, (100% - var(--indicators-min-width)) / 2, 6rem);
   list-style: none;
 }
 
 .carousel-indicators li {
-  flex: 0 1 auto;
-  width: 90px;
-  margin-inline: 3px;
+  flex: 1 0 var(--indicator-min-width);
+  max-inline-size: 90px;
 }
 
 .carousel-indicators button {

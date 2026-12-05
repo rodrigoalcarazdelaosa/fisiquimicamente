@@ -215,7 +215,7 @@ $$
 
 Puedes aprender más sobre **masas** y **resortes** con este excelente ***laboratorio***:
 
-<iframe src="https://phet.colorado.edu/sims/html/masses-and-springs/latest/masses-and-springs_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Masas y muelles" src="https://phet.colorado.edu/sims/html/masses-and-springs/latest/masses-and-springs_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 
@@ -261,7 +261,7 @@ $$
 
 Puedes estudiar los **factores** que **influyen** en el **periodo** de un **péndulo** con este excelente ***laboratorio***:
 
-<iframe src="https://phet.colorado.edu/sims/html/pendulum-lab/latest/pendulum-lab_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Laboratorio del péndulo" src="https://phet.colorado.edu/sims/html/pendulum-lab/latest/pendulum-lab_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 {{% /section %}}
 

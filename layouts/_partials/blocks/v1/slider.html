@@ -9,7 +9,7 @@
 
 <!-- Indicators -->
 {{ if gt $slide_count 1 }}
-<ol class="carousel-indicators">
+<ol class="carousel-indicators" style="--slide-count: {{ $slide_count }};">
   {{ range $index, $item := $block.Params.content.slides }}
   <li><button type="button" data-slide-to="{{$index}}" aria-label="{{ $item.content | default $item.title | markdownify | plainify }}" {{if eq $index 0}}class="active" aria-current="true"{{end}}></button></li>
   {{ end }}

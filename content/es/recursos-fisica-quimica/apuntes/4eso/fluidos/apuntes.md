@@ -123,7 +123,7 @@ $$
 
 En el siguiente vídeo el [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) logra reproducir a pequeña escala el funcionamiento de un elevador hidráulico mediante un esquemático modelo con dos jeringuillas:
 
-{{< vimeo 209053495 >}}
+{{< vimeo id=209053495 title="Elevador hidráulico con dos jeringuillas" >}}
 
 ### Principio fundamental de la hidrostática
 
@@ -287,7 +287,7 @@ $$
 
 El [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) nos muestra esta célebre experiencia en el siguiente vídeo:
 
-{{< vimeo 110619312 >}}
+{{< vimeo id=110619312 title="Experimento de Torricelli" >}}
 
 Aprende cómo los [**sifones**](https://es.wikipedia.org/wiki/Sifón) hacen uso de la presión atmosférica para permitirnos rebasar un obstáculo que supera el nivel del fluido, ayudándonos a extraer un líquido de un recipiente no manipulable:
 
@@ -304,11 +304,11 @@ En 1654, el científico alemán y burgomaestre de Magdeburgo **Otto von Guericke
 
 En este vídeo del [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) puedes ser testigo de *la verdadera lucha de los caballos contra la presión atmosférica*:
 
-{{< vimeo 33482842 >}}
+{{< vimeo id=33482842 title="Hemisferios de Magdeburgo con caballos" >}}
 
 En este otro vídeo, también el [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) reproduce otras extraordinarias demostraciones que el propio Otto Von Guericke recoge en su libro:
 
-{{< vimeo 67896094 >}}
+{{< vimeo id=67896094 title="Demostraciones de la presión atmosférica de Otto von Guericke" >}}
 
 Finalmente, el gran [**Bruce Yeany**](https://www.youtube.com/channel/UCNk3CeLpCA0qIZsuzGl09cw) nos muestra cómo la presión atmosférica es capaz de aplastar distintos recipientes, además de un método alternativo que no requiere una bomba de vacío para eliminar el aire del interior de la esfera:
 

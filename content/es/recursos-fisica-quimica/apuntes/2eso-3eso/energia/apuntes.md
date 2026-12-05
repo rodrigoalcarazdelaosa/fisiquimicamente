@@ -206,4 +206,4 @@ Te recomendamos echar un vistazo a [esta excelente entrada del **blog**]({{< ref
 
 Puedes conocer más sobre algunas de las principales **fuentes** de **energía** en el siguiente **vídeo**, extraído de la [película pedagógica Energía 3D](http://www.energia3d.es/):
 
-{{< vimeo 30840000 >}}
+{{< vimeo id=30840000 title="Energía nuclear de fusión" >}}

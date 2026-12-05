@@ -49,7 +49,7 @@ El matrimonio Curie se enfrentaba ahora a la necesidad de investigar la [pechble
 
 ### Proceso de obtención del polonio
 
-{{< vimeo 591834404 >}}
+{{< vimeo id=591834404 title="Proceso de obtención del polonio" >}}
 
 El 27 de junio de 1898 Marie Curie precipita sulfuros de una disolución que contiene plomo, bismuto y la sustancia activa. El sólido era 300 veces más activo que el uranio. El 18 de julio de 1898 Pierre obtuvo un depósito 400 veces más activo que el uranio.
 
@@ -57,7 +57,7 @@ Ante los recientes hallazgos ambos escriben una carta a la [Academia de Ciencias
 
 ### Proceso de obtención del radio
 
-{{< vimeo 591834498 >}}
+{{< vimeo id=591834498 title="Proceso de obtención del radio" >}}
 
 Poco después, los Curie sospechaban de *otro* nuevo elemento radiactivo en la pechblenda y que mostraba un comportamiento similar al del bario. Su hipótesis se confirmaría en 3 pasos:
 
@@ -69,7 +69,7 @@ En 1902, el radio fue aislado por Marie Curie y [André Debierne](https://es.wik
 
 ### Electrómetro
 
-{{< vimeo 591834366 >}}
+{{< vimeo id=591834366 title="Electrómetro" >}}
 
 A día de hoy, la medida de la radiactividad no tendría ninguna dificultad, se llevaría a cabo con una [cámara de ionización](https://es.wikipedia.org/wiki/Cámara_de_ionización) cuyo fundamento físico se basa en la ionización de un gas inerte debido a la interacción con la radiación ionizante. Madame Curie describe en sus escritos el uso de varios tipos de cámaras de ionización. El problema es que dichas cámaras no eran capaces de medir con precisión la intensidad de corriente que se producía en los experimentos (del orden de picoamperios). Sólo se disponía de electroscopios o de [electrómetros](https://es.wikipedia.org/wiki/Electrómetro) del tipo de Kelvin, de cuadrantes, de manejo muy delicado (y que, en realidad, medían voltajes).
 
@@ -87,7 +87,7 @@ Una vez medidas las intensidades de corriente, se  determina la actividad de  la
 
 ### Proceso de medida
 
-{{< vimeo 591834536 >}}
+{{< vimeo id=591834536 title="Proceso de medida de la radiactividad" >}}
 
 {{% callout note %}}
 El texto que se encuentra a continuación ha sido tomado de la excelente [recreación del laboratorio Curie por parte del CSIC](http://museovirtual.csic.es/csic75/laboratorios/lab1/lab1.html).
@@ -125,7 +125,7 @@ En el caso del montaje original, la sensibilidad del aparato de medida era de 40
 
 ## Radioluminiscencia
 
-{{< vimeo 591286832 >}}
+{{< vimeo id=591286832 title="Radioluminiscencia" >}}
 
 La pechblenda es una variedad masiva y probablemente impura de uraninita. La uraninita es básicamente UO<sub>2</sub> aunque también tiene U<sub>3</sub>O<sub>8</sub> (el [óxido más estable del uranio](https://es.wikipedia.org/wiki/Óxido_de_uranio)), óxidos de plomo, helio, torio, y tierras raras. Todos los minerales de uraninita contienen pequeñas cantidades de radio como producto de la desintegración radiactiva del uranio (U–238).
 
@@ -150,7 +150,7 @@ Describen los historiadores un *tenue fulgor verdoso* desprendido por las piedra
 
 ## Productos hechos con radio
 
-{{< vimeo 591286537 >}}
+{{< vimeo id=591286537 title="Productos hechos con radio" >}}
 
 En este clip de citan algunos usos que se han dado tradicionalmente al radio, si bien es cierto que se ha usado con fines terapéuticos desde prácticamente su descubrimiento. Durante la [Primera Guerra Mundial](https://es.wikipedia.org/wiki/Primera_Guerra_Mundial), en hospitales de campaña para cauterizar heridas o en el propio campo de batalla, hasta que finalmente acabó siendo el precursor de la [Radioterapia](https://es.wikipedia.org/wiki/Radioterapia) como tratamiento contra tumores (típicamente cutáneos que eran los que podían *ver*). Citan el uso de cloruro de radio sobre un tumor cutáneo reduciéndose considerablemente su tamaño. Aquí nace el inicio de la [Braquiterapia](https://es.wikipedia.org/wiki/Braquiterapia) (parte de la radioterapia que utiliza fuentes radiactivas con fin terapeútico). A día de hoy esta técnica se sigue usando, si bien existen diferentes técnicas (más seguras, evidentemente) y se usan otros elementos radiactivos como son el [Ir–192](https://es.wikipedia.org/wiki/Anexo:Isótopos_de_iridio#Iridio-192) o el [I–125](https://es.wikipedia.org/wiki/Anexo:Isótopos_de_yodo#Yodo_123_y_yodo_125) por ejemplo.
 
@@ -164,7 +164,7 @@ Me gustaría aprovechar para citar el fantástico 🧵 hilo de Twitter de [Opera
 
 ## Radioterapia
 
-{{< vimeo 591287109 >}}
+{{< vimeo id=591287109 title="Radioterapia" >}}
 
 Los [aceleradores lineales](https://es.wikipedia.org/wiki/Acelerador_lineal) de electrones (LINAC por sus siglas en inglés) son de uso extendido hoy en día en radioterapia. El primer paciente oncológico tratado con un acelerador lineal fue en Londres (UK) en 1953, en el hospital de Hammersmith, con un máquina trabajando a una energía de 8 MeV construida por [Metropolitan-Vickers](https://en.wikipedia.org/wiki/Metropolitan-Vickers) e instalada en 1952 como el primer acelerador lineal de uso médico. Poco después, en 1954, se instaló en Stanford (USA) una máquina similar que comenzó a tratar pacientes en 1956 a una energía de 6 MeV.
 
@@ -176,7 +176,7 @@ En el tratamiento de tumores con radioterapia es de suma importancia la inmovili
 
 ## Nominación Nobel
 
-{{< vimeo 591286165 >}}
+{{< vimeo id=591286165 title="Nominación al Nobel" >}}
 
 En 1903, el Premio Nobel de Física se repartió de la siguiente manera:
 
@@ -190,19 +190,19 @@ Finalmente, tras mover algunos hilos, ambos fueron premiados con el prestigioso 
 
 ## Muerte de Pierre Curie
 
-{{< vimeo 591286129 >}}
+{{< vimeo id=591286129 title="Muerte de Pierre Curie" >}}
 
 Pierre Curie muere el 19 de abril de 1906 a la edad de 46 años. Cruzando la concurrida calle parisina [Rue Dauphine](https://es.wikipedia.org/wiki/Rue_Dauphine) en un dío lluvioso, resbaló y cayó debajo de un carro tirado por caballos. Murió instantáneamente cuando una de las ruedas pasó por encima de su cabeza y le fracturó el cráneo. Declaraciones hechas por su padre y su asistente de laboratorio achacan su muerte a un despiste debido a su mente distraída. Sin embargo, como se muestra en la película, su salud estaba ya deteriorara debido a los efectos de la radiación y de no haber sido atropellado es probable que hubiera muerto debido a estos efectos, al igual que su mujer Marie o su hija [Irène](https://es.wikipedia.org/wiki/Irène_Joliot-Curie).
 
 ## Marie Curie como profesora
 
-{{< vimeo 591286668 >}}
+{{< vimeo id=591286668 title="Marie Curie como profesora" >}}
 
 No cabe duda de que la repentina muerte de Pierre Curie supuso un duro golpe para Marie, pues no solo fallecía su marido, sino también su compañero de investigación y laboratorio. Sin embargo, esta tragedia fue también un punto de inflexión en su carrera: a partir de entonces dedicaría todos sus esfuerzos a completar sola el trabajo científico que habían emprendido. El 13 de Mayo de 1906, siete meses después de que muriera Pierre, fue nombrada para la cátedra que había quedado vacante por la muerte de su marido Pierre, convirtiéndose en la primera mujer en enseñar en [La Sorbona](https://es.wikipedia.org/wiki/Sorbona). En 1908 se convirtió en profesora titular, en 1910 se publicó su tratado fundamental sobre radiactividad y en 1911 preparó un patrón internacional del radio que depositó en la [Oficina Internacional de Pesos y Medidas](https://es.wikipedia.org/wiki/Oficina_Internacional_de_Pesas_y_Medidas) de París. Ese año recibió por segunda vez el Premio Nobel, en esta ocasión de Química, por el descubrimiento del radio y del polonio; era la primera vez que un científico merecía por dos veces el galardón.
 
 ### Primera clase
 
-{{< vimeo 591286394 >}}
+{{< vimeo id=591286394 title="Primera clase de Marie Curie" >}}
 
 Siete meses después de que Pierre falleciera, el 15 de Noviembre de 1906,  Marie Curie daba su primera clase en La Sorbona de París. Ante un auditorio tan abarrotado como expectante, pronunciaba la primera lección impartida por una profesora (mujer) de la reputada universidad parisina. Fue recibida por un largo aplauso y comenzó su ponencia enunciando su teoría de la radiactividad y la obra de Becquerel y sus consecuencias, citando por supuesto a *Monsieur Curie* y su investigación trágicamente interrumpida.
 
@@ -218,7 +218,7 @@ Cabe destacar también en el clip de la película la tabla periódica de los ele
 
 ## Segundo Nobel
 
-{{< vimeo 591286317 >}}
+{{< vimeo id=591286317 title="Segundo Nobel de Marie Curie" >}}
 
 En 1911, Marie Curie es galardonada con un segundo Premio Nobel, esta vez en Química:
 > "*En reconocimiento a sus servicios para el avance de la Química al descubrir los elementos radio y polonio, por medio del aislamiento del radio y el estudio de la naturaleza y los componentes de este sorprendente elemento.*"
@@ -227,7 +227,7 @@ Este Premio no estuvo exento de controversia, ya que meses antes corría como la
 
 ### Discurso
 
-{{< vimeo 591286213 >}}
+{{< vimeo id=591286213 title="Discurso de Marie Curie" >}}
 
 El **discurso** decía así:
 
@@ -247,7 +247,7 @@ El **discurso** decía así:
 
 ## Radiactividad artificial
 
-{{< vimeo 591286752 >}}
+{{< vimeo id=591286752 title="Radiactividad artificial" >}}
 
 [Frédéric Joliot](https://es.wikipedia.org/wiki/Frédéric_Joliot-Curie) (nacido Jean Frédéric Joliot; París, 19 de marzo de 1900-ibídem, 14 de agosto de 1958), se licenció en Física por la [Escuela Superior de Física y Química Industriales de París](https://es.wikipedia.org/wiki/Escuela_Superior_de_F%C3%ADsica_y_de_Qu%C3%ADmica_Industriales_de_Par%C3%ADs). Siguiendo las recomendaciones de [Paul Langevin](https://es.wikipedia.org/wiki/Paul_Langevin), tras terminar su servicio militar, en 1925 acepta un contrato de ayudante para trabajar en el Instituto del Radio ([Instituto Curie](https://es.wikipedia.org/wiki/Instituto_Curie)) bajo la dirección de Marie Curie, donde se doctoró en Ciencias. Trabajando en este instituto conocería a la hija mayor de Marie y Pierre, [Irène](https://es.wikipedia.org/wiki/Irène_Joliot-Curie), con quien contraería matrimonio en 1926. A partir de ahí adoptaría el apellido Joliot-Curie. Ambos trabajarían juntos en el campo de la física nuclear y buscando la estructura atómica. Ambos fueron galardonados con el Premio Nobel de Química en 1935 "*por sus trabajos en la síntesis de nuevos elementos radiactivos*".
 
@@ -255,7 +255,7 @@ La escena que se muestra en la película en la que [Irène](https://es.wikipedia
 
 ## Ambulancias Curie
 
-{{< vimeo 591286038 >}}
+{{< vimeo id=591286038 title="Ambulancias de Marie Curie" >}}
 
 Marie Curie no solo hizo grandes contribuciones en los campos de la Física y la Química, sino también en el mundo de la Medicina. Curie había estudiado los rayos X y máquinas de rayos X en sus investigaciones anteriores y, al comienzo de la Primera Guerra Mundial en 1914, hizo avances en este campo. Trabajó en la máquina de rayos X descubierta por el científico alemán [Wilhelm Röntgen](https://es.wikipedia.org/wiki/Wilhelm_Röntgen) en 1895. Usó su elemento recién descubierto, el radio, como fuente de rayos gamma en las máquinas de rayos X. Esto permitió obtener radiografías más precisas. También creó máquinas de rayos X más pequeñas y portátiles que podrían ser utilizadas en los campos de batalla. De esta manera, salvó muchas vidas y apoyó el esfuerzo de guerra a través de su trabajo. Estas unidades, denominadas ***Petit Curie***, eran accionadas mediante tubos que emanaban lo que hoy se sabe que es radón, un gas incoloro y radiactivo producto de la desintegración del radio. Marie operaba personalmente los tubos, llenándolos con el radio que ella purificaba. Inmediatamente después de que comenzó la Guerra, vendió las monedas de oro que ella y su marido habían recibido por el Premio Nobel, para apoyar el esfuerzo bélico.
 
@@ -267,7 +267,7 @@ Marie Curie no solo hizo grandes contribuciones en los campos de la Física y la
 Activa los subtítulos pinchando en el botón que pone **CC**.
 {{% /callout %}}
 
-{{< vimeo 591866547 >}}
+{{< vimeo id=591866547 title="Resumen final de Radioactive" >}}
 
 Como resumen de la apasionante vida de Marie Curie, dejo por aquí su *timeline*:
 

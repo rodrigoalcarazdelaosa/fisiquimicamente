@@ -132,7 +132,7 @@ $$
 
 ---
 
-{{< vimeo 209053495 >}}
+{{< vimeo id=209053495 title="Elevador hidráulico con dos jeringuillas" >}}
 
 ---
 
@@ -217,7 +217,7 @@ En recipientes comunicados entre sí (**vasos comunicantes**), el fluido se dist
 ---
 
 #### Simulación
-<iframe src="https://phet.colorado.edu/sims/html/under-pressure/latest/under-pressure_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Presión en los fluidos" src="https://phet.colorado.edu/sims/html/under-pressure/latest/under-pressure_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 ---
 
@@ -304,7 +304,7 @@ Para determinar **densidades** y **fuerzas de empuje**:
 
 #### Simulación
 
-<iframe src="https://phet.colorado.edu/sims/html/buoyancy/latest/buoyancy_all.html?locale=es" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Flotabilidad" src="https://phet.colorado.edu/sims/html/buoyancy/latest/buoyancy_all.html?locale=es" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 {{% /section %}}
 
@@ -351,7 +351,7 @@ $$
 
 ---
 
-{{< vimeo 110619312 >}}
+{{< vimeo id=110619312 title="Experimento de Torricelli" >}}
 
 ---
 
@@ -380,11 +380,11 @@ Tras sellar los bordes con grasa y extraer el aire con una bomba de vacío que �
 
 ---
 
-{{< vimeo 33482842 >}}
+{{< vimeo id=33482842 title="Hemisferios de Magdeburgo con caballos" >}}
 
 ---
 
-{{< vimeo 67896094 >}}
+{{< vimeo id=67896094 title="Demostraciones de la presión atmosférica de Otto von Guericke" >}}
 
 ---
 

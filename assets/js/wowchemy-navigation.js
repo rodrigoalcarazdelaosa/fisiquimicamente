@@ -68,7 +68,7 @@ function initScrollHeader() {
     const y = scrollPosition();
     const headerHeight = header.offsetHeight;
     updateBreadcrumb(y, headerHeight);
-    const expanded = navbar.querySelector(desktop.matches
+    const expanded = navbar.querySelector('.navbar-fallback[open]') || navbar.querySelector(desktop.matches
       ? '[data-toggle="dropdown"][aria-expanded="true"]'
       : '[aria-expanded="true"]');
     if (y < previousY || y <= headerHeight || expanded || header.querySelector(':focus-visible')) {
@@ -89,7 +89,7 @@ function initScrollHeader() {
 function trackSections() {
   const menu = document.querySelector(document.body.dataset.target || '#TableOfContents');
   if (!menu) return;
-  const links = [...menu.querySelectorAll('a')].map(link => ({
+  const links = [...menu.querySelectorAll('a:not(.navbar-fallback a)')].map(link => ({
     link,
     target: anchorTarget(link.dataset.target?.startsWith('#') ? link.dataset.target : link.hash),
   })).filter(({link, target}) => target && link.pathname === location.pathname);

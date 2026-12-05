@@ -263,7 +263,7 @@ $$
 
 También puedes *jugar* con esta **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Escala de pH" src="https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 {{% /section %}}
 
@@ -714,7 +714,7 @@ Algunas de las **soluciones** propuestas son:
 
 ## Simulación
 
-<iframe src="https://phet.colorado.edu/sims/html/acid-base-solutions/latest/acid-base-solutions_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Disoluciones ácido-base" src="https://phet.colorado.edu/sims/html/acid-base-solutions/latest/acid-base-solutions_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 {{% /section %}}
 

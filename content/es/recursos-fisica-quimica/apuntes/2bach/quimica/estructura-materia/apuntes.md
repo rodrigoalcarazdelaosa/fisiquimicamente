@@ -112,9 +112,9 @@ emiten la energía absorbida en forma de radiación electromagnética.
 
 {{< figure library="true" src="estructura-materia-2Bach-quimica/espectro-em.svg" title="Dispositivo experimental para observar el **espectro** discreto de **emisión** de un elemento químico. Traducida y adaptada de https://chem.libretexts.org/Courses/DePaul_University/Thermodynamics_and_Introduction_to_Quantum_Mechanics_%28Southern%29/07%3A_The_Development_of_Quantum_Mechanics/7.03%3A_Atomic_Emission_Spectra." lightbox="false" width="100%" >}}
 
-{{< vimeo 690918333 >}}
+{{< vimeo id=690918333 title="Espectros en tubos de descarga" >}}
 
-{{< vimeo 690916797 >}}
+{{< vimeo id=690916797 title="Espectros a la llama" >}}
 
 Absorción
 

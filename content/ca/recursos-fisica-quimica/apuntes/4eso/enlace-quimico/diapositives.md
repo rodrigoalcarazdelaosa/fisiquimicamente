@@ -186,7 +186,7 @@ L'**enllaç covalent** sol donar-se **entre no metalls** (tendència a captar el
 
 **Construeix molècules** amb la següent **simulació**:
 
-<iframe src="https://phet.colorado.edu/sims/html/build-a-molecule/latest/build-a-molecule_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulació PhET · Construeix una molècula" src="https://phet.colorado.edu/sims/html/build-a-molecule/latest/build-a-molecule_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 

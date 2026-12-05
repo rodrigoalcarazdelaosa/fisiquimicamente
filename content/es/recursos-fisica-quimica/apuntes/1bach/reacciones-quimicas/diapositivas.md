@@ -59,7 +59,7 @@ Descarga estas diapositivas en formato PDF [📥](#/PDF)
 
 ---
 
-{{< vimeo 107976057 >}}
+{{< vimeo id=107976057 title="Clasificación de las reacciones químicas" >}}
 
 ---
 
@@ -124,7 +124,7 @@ razón por la que **quemar combustibles fósiles** libera cantidades ingentes de
 
 Aprende más sobre el **efecto invernadero** con esta estupenda **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/greenhouse-effect/latest/greenhouse-effect_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Efecto invernadero" src="https://phet.colorado.edu/sims/html/greenhouse-effect/latest/greenhouse-effect_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 
@@ -224,11 +224,11 @@ Los **coeficientes estequiométricos** indican el número de átomos/moléculas/
 
 Puedes practicar más el **ajuste** de **ecuaciones químicas** con estas **simulaciones**:
 
-<iframe src="https://phet.colorado.edu/sims/html/reactants-products-and-leftovers/latest/reactants-products-and-leftovers_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Reactivos, productos y sobrantes" src="https://phet.colorado.edu/sims/html/reactants-products-and-leftovers/latest/reactants-products-and-leftovers_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 
-<iframe src="https://phet.colorado.edu/sims/html/balancing-chemical-equations/latest/balancing-chemical-equations_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Ajuste de ecuaciones químicas" src="https://phet.colorado.edu/sims/html/balancing-chemical-equations/latest/balancing-chemical-equations_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 {{% /section %}}
 
@@ -349,7 +349,7 @@ $$
 
 Puedes aprender más con esta excelente **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/molarity/latest/molarity_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Molaridad" src="https://phet.colorado.edu/sims/html/molarity/latest/molarity_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 {{% /section %}}
 

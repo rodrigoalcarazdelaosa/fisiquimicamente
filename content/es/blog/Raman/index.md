@@ -82,7 +82,7 @@ Como hay varios modos de vibración, las moléculas dan lugar a no solo una úni
 
 Cada especie molecular tiene su huella dactilar de dispersión Raman. Más allá del Perseverance, aquí en la Tierra la espectroscopía Raman se usa en la identificación de fármacos, en el análisis de proteínas biológicas... y, por supuesto, la usamos en [ciencia de materiales](https://es.wikipedia.org/wiki/Ciencia_de_materiales):
 
-<div style="width:100%;height:0;padding-bottom:102%;position:relative;"><iframe src="https://giphy.com/embed/5Xfn2En9gZybm" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/5Xfn2En9gZybm">via GIPHY</a></p>
+<div style="width:100%;height:0;padding-bottom:102%;position:relative;"><iframe title="GIF sobre la huella dactilar molecular en espectroscopia Raman" src="https://giphy.com/embed/5Xfn2En9gZybm" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/5Xfn2En9gZybm">via GIPHY</a></p>
 
 Por ejemplo, en uno de mis artículos recientes podéis ver este espectro Raman realizado sobre una nanoestructura alargada de óxido de galio. A partir de la intensidad relativa de sus emisiones Raman, pudimos deducir las direcciones cristalográficas del nanohilo:
 

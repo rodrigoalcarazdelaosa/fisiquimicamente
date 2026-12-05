@@ -130,11 +130,11 @@ emiten la energía absorbida en forma de radiación electromagnética.
 
 ---
 
-{{< vimeo 690918333 >}}
+{{< vimeo id=690918333 title="Espectros en tubos de descarga" >}}
 
 ---
 
-{{< vimeo 690916797 >}}
+{{< vimeo id=690916797 title="Espectros a la llama" >}}
 
 ---
 
@@ -223,7 +223,7 @@ donde $h = 6.626\times 10^{-34}\thinspace\mathrm{J\thinspace s}$ es la constante
 
 **Explora** los **modelos atómicos del hidrógeno** y su relación con los **espectros** con esta magnífica **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/models-of-the-hydrogen-atom/latest/models-of-the-hydrogen-atom_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Modelos del átomo de hidrógeno" src="https://phet.colorado.edu/sims/html/models-of-the-hydrogen-atom/latest/models-of-the-hydrogen-atom_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 {{% /section %}}
 
@@ -273,7 +273,7 @@ El **fallo** de la **teoría clásica** vigente a la hora de explicar este espec
 
 Aprende más sobre la **radiación** de **cuerpo negro** con esta excelente **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/blackbody-spectrum/latest/blackbody-spectrum_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Espectro del cuerpo negro" src="https://phet.colorado.edu/sims/html/blackbody-spectrum/latest/blackbody-spectrum_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 

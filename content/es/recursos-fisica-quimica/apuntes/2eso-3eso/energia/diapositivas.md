@@ -136,7 +136,7 @@ Es la energía que poseen las **cargas eléctricas** en movimiento.
 
 Aprende más sobre las **formas** y **cambios** de **energía** con esta **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Formas y transformaciones de energía" src="https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 {{% /section %}}
 
@@ -177,7 +177,7 @@ $$
 
 Puedes profundizar en el concepto de **temperatura** con ayuda de esta **simulación**:
 
-<iframe src="https://phet.colorado.edu/sims/html/gases-intro/latest/gases-intro_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
+<iframe title="Simulación PhET · Introducción a los gases" src="https://phet.colorado.edu/sims/html/gases-intro/latest/gases-intro_es.html" width="100%" height="500" scrolling="no" allowfullscreen></iframe>
 
 ---
 
@@ -382,7 +382,7 @@ Te recomendamos echar un vistazo a [esta excelente entrada del **blog**]({{< ref
 
 Puedes conocer más sobre algunas de las principales **fuentes** de **energía** en el siguiente **vídeo**:
 
-{{< vimeo 30840000 >}}
+{{< vimeo id=30840000 title="Energía nuclear de fusión" >}}
 
 {{% /section %}}
 

@@ -21,7 +21,7 @@ El [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja
 {{% toc %}}
 
 ## 1. Espejo de plata
-{{< vimeo 690917401 >}}
+{{< vimeo id=690917401 title="Espejo de plata" >}}
 
 {{% callout note %}}
 Más información [aquí](http://www.fqsaja.com/?portfolio_page=pildora-espejo-de-plata).
@@ -30,7 +30,7 @@ Más información [aquí](http://www.fqsaja.com/?portfolio_page=pildora-espejo-d
 ## 2. Espectros a la llama
 > Iones adecuados, metanol, llama 🔥 y... fuegos artificiales 🎆🎇.
 
-{{< vimeo 690916797 >}}
+{{< vimeo id=690916797 title="Espectros a la llama" >}}
 
 {{% callout note %}}
 Más información [aquí](http://www.fqsaja.com/?portfolio_page=pildora-espectros-a-la-llama) y [aquí](https://www.usgs.gov/media/images/what-minerals-produce-colors-fireworks).
@@ -39,7 +39,7 @@ Más información [aquí](http://www.fqsaja.com/?portfolio_page=pildora-espectro
 ## 3. Fuente de nitrato y cobre
 > Las reacciones químicas provocan variaciones de concentración, temperatura o presión que permiten generar vistosas fuentes ⛲.
 
-{{< vimeo 690916224 >}}
+{{< vimeo id=690916224 title="Fuente de nitrato y cobre" >}}
 
 {{% callout note %}}
 Más información [aquí](http://www.fqsaja.com/?portfolio_page=pildora-nitrato-vs-cobre).
@@ -48,7 +48,7 @@ Más información [aquí](http://www.fqsaja.com/?portfolio_page=pildora-nitrato-
 ## 4. Lluvia de oro
 > Algunos precipitados son de una espectacularidad tal que lo convierten casi en obras de arte.
 
-{{< vimeo 584055823 >}}
+{{< vimeo id=584055823 title="Lluvia de oro" >}}
 
 {{% callout note %}}
 Más información [aquí](http://www.fqsaja.com/?portfolio_page=pildora-lluvia-de-oro).
@@ -57,7 +57,7 @@ Más información [aquí](http://www.fqsaja.com/?portfolio_page=pildora-lluvia-d
 ## 5. Espectros en tubos de descarga
 > Otra búsqueda del color y de descifrar los códigos de barras escondidos en cada radiación.
 
-{{< vimeo 690918333 >}}
+{{< vimeo id=690918333 title="Espectros en tubos de descarga" >}}
 
 {{% callout note %}}
 Más información [aquí](http://www.fqsaja.com/?portfolio_page=pildora-espectros-atomicos).
@@ -66,7 +66,7 @@ Más información [aquí](http://www.fqsaja.com/?portfolio_page=pildora-espectro
 ## 6. Luminiscencia
 > ¿Luciérnagas? ¿Algas? Los fenómenos luminiscentes resultan siempre de los más evocador.
 
-{{< vimeo 690916039 >}}
+{{< vimeo id=690916039 title="Luminiscencia" >}}
 
 {{% callout note %}}
 Más información [aquí](http://www.fqsaja.com/?portfolio_page=pildora-quimioluminiscencia).
@@ -84,7 +84,7 @@ Más información [aquí](http://www.fqsaja.com/?portfolio_page=termometro-de-ga
 ## 8. Péndulo de Newton
 > Dispositivo conocidísimo que no por ello provoca cada año nuevos estudios igual de interesantes.
 
-{{< vimeo 693207953 >}}
+{{< vimeo id=693207953 title="Péndulo de Newton" >}}
 
 {{% callout note %}}
 Más información [aquí](http://www.fqsaja.com/?portfolio_page=pildora-pendulo-de-newton).
@@ -102,7 +102,7 @@ Más información [aquí](http://www.fqsaja.com/?portfolio_page=reflexiones-desd
 ## 10. Instantes
 > Todos esos momentos de emoción que se perdieron con la pandemia se recogen aquí en instantes de otros cursos.
 
-{{< vimeo 690916496 >}}
+{{< vimeo id=690916496 title="Instantes" >}}
 
 {{% callout note %}}
 Más información [aquí](http://www.fqsaja.com/?portfolio_page=pildora-instantes).

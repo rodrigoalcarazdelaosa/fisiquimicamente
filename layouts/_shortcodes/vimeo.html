@@ -1,14 +1,13 @@
 {{- /*
 Renders an embedded Vimeo video.
 
-Accepts named or positional arguments. If positional, order is id, class,
-title, then loading.
+Accepts named arguments or a positional video ID.
 
 @param {bool} [allowFullScreen=true] Whether the iframe element can activate full screen mode.
 @param {string} [class] The class attribute of the wrapping div element. When specified, removes the style attributes from the iframe element and its wrapping div element.
 @param {string} [id] The video id. Optional if the id is the first and only positional argument.
 @param {string} [loading=eager] The loading attribute of the iframe element.
-@param {string} [title=Vimeo video] The title attribute of the iframe element.
+@param {string} [title] Descriptive label for the video. Defaults to a localized Vimeo label.
 
 @returns {template.HTML}
 
@@ -26,7 +25,7 @@ title, then loading.
     {{- $class := or (.Get "class") }}
     {{- $id := or (.Get "id") (.Get 0) }}
     {{- $loading := or (.Get "loading") }}
-    {{- $title := or (.Get "title") }}
+    {{- $title := (.Get "title" | default "" | strings.TrimSpace) | default (i18n "vimeo_video") }}
 
     {{- if in (slice "true" true 1) (.Get "allowFullScreen") }}
       {{- $allowFullScreen = true }}
@@ -57,7 +56,7 @@ title, then loading.
           {{- end }}
           {{- with $iframeAllowList }} allow="{{ . }}" {{- end }}
           {{- with $loading }} loading="{{ . }}" {{- end }}
-          {{- with $title }} title="{{ . }}" {{- end }}>
+          title="{{ $title }}">
         </iframe>
       </div>
     {{- else }}
