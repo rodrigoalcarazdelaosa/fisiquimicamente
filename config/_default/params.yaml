@@ -65,6 +65,7 @@ security:
   noindex: false
   csp:
     enforce_scripts: false
+    enforce_connections_and_frames: false
     policy: >-
       base-uri 'self'; object-src 'none'; frame-ancestors 'none';
       form-action 'self' https://formspree.io
@@ -78,6 +79,7 @@ security:
       - https://imgur.com/min/embed-controller.js
     # Optional HTTPS collector ending in /csp-reports for the noindex preview.
     report_endpoint: ""
+    # Preview reports on these directives. The production workflow enforces them.
     report_policy: >-
       connect-src 'self' https://counterscale.fisiquimicamente.workers.dev
       https://fisiquimicamente-notes-tutor.fisiquimicamente.workers.dev https://cdn.jsdelivr.net
