@@ -1,3 +1,4 @@
+@use "sass:color";
 @use "../../nord";
 
 @use "../../theme";
@@ -481,19 +482,34 @@ article .article-metadata {
 }
 
 .article-style a {
-  color: nord.$nord10;
+  color: color.scale(nord.$nord10, $lightness: -24%, $space: hsl);
 }
 
 .dark .article-style a {
   color: nord.$nord8;
 }
 
-.article-style a:hover {
-  color: nord.$nord11;
+.article-style a:is(:hover, :focus) {
+  color: color.scale(nord.$nord11, $lightness: -24%, $space: hsl);
 }
 
-.dark .article-style a:hover {
+.dark .article-style a:is(:hover, :focus) {
   color: nord.$nord13;
+}
+
+.article-style :where(p, li, dt, dd, th, td, figcaption, blockquote) a[href]:where(
+  :not(
+    .btn, .footnote-ref, .footnote-backref, .heading-permalink, [data-fancybox],
+    aside a, .alert a, :has(> :only-child:is(img, picture, svg))
+  )
+) {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
 }
 
 .heading-permalink {

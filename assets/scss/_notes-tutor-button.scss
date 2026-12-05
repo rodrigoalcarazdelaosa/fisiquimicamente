@@ -20,7 +20,7 @@
   :where(button:not(.btn), textarea) { font: inherit; }
   button, summary { cursor: pointer; }
   button:not(.btn):focus-visible, textarea:focus-visible, summary:focus-visible {
-    outline: 3px solid nord.$nord10;
+    outline: 3px solid currentColor;
     outline-offset: 3px;
   }
 }
