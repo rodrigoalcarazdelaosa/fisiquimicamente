@@ -42,6 +42,6 @@ Algunas páginas cargan visores PDF de Adobe, vídeos de YouTube o Vimeo, public
 - [<img draggable="false" class="icon" alt="paypal" src="/icon/paypal.svg"> Paypal](https://www.paypal.com/es/webapps/mpp/ua/privacy-full) para los *cafés* ([donativos](/donativos))[^4].
 - [<img draggable="false" class="icon" alt="cc" src="/icon/cc.svg"> Creative Commons](https://creativecommons.org/privacy/) para la [licencia](/licencia).
 
-[^3]: Actualmente la web utiliza las tipografías [Cabin Sketch](https://fonts.google.com/specimen/Cabin+Sketch), [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) e [Inconsolata](https://fonts.google.com/specimen/Inconsolata). Además, [Cloudflare Fonts](https://www.cloudflare.com/es-es/cloudflare-fonts/) está activado.
+[^3]: La web utiliza [Cabin Sketch](https://fonts.google.com/specimen/Cabin+Sketch), [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) e [Inconsolata](https://fonts.google.com/specimen/Inconsolata). En Navidad, los encabezados y el menú usan [Mountains of Christmas](https://fonts.google.com/specimen/Mountains+of+Christmas). Además, [Cloudflare Fonts](https://www.cloudflare.com/es-es/cloudflare-fonts/) está activado.
 
 [^4]: Con el fin de cubrir los gastos de la web relacionados con el dominio y el alojamiento. FisiQuímicamente funciona sin anuncios.

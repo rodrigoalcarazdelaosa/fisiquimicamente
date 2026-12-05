@@ -2,7 +2,7 @@
 {{ "<!-- This site was created with Hugo Blox. https://hugoblox.com -->" | safeHTML }}
 {{ printf "<!-- Last Published: %s -->" (now | time.Format ":date_long") | safeHTML }}
 {{- $language_code := site.Language.Locale | default "en-us" -}}
-<html lang="{{$language_code}}" {{ if eq site.Language.Direction "rtl" }}dir="rtl"{{end}}{{ if not (and site.Params.appearance.theme_day site.Params.appearance.theme_night) }} data-theme="{{ if site.Params.appearance.theme_day }}light{{ else }}dark{{ end }}"{{ end }}>
+<html lang="{{$language_code}}"{{ if site.Params.seasonal.christmas }} class="seasonal-christmas"{{ end }} {{ if eq site.Language.Direction "rtl" }}dir="rtl"{{end}}{{ if not (and site.Params.appearance.theme_day site.Params.appearance.theme_night) }} data-theme="{{ if site.Params.appearance.theme_day }}light{{ else }}dark{{ end }}"{{ end }}>
 
 {{ partial "site_head" . }}
 
@@ -30,6 +30,17 @@
     {{ end }}
   {{ end }}
   </header>
+
+  {{ if site.Params.seasonal.christmas }}
+    {{ $snow_label := i18n "christmas_snow" }}
+    <button type="button" class="christmas-snow-toggle" id="christmas-snow-toggle"
+            aria-label="{{ $snow_label }}" title="{{ $snow_label }}" aria-pressed="true" hidden>
+      <span aria-hidden="true">❄</span>
+    </button>
+    <div id="christmas-snow" aria-hidden="true"></div>
+    {{ $snow := resources.Get "js/christmas-snow.js" | js.Build (dict "minify" hugo.IsProduction) | fingerprint }}
+    <script type="module" src="{{ $snow.RelPermalink }}"></script>
+  {{ end }}
 
   <div class="page-body"{{ if ne .Type "book" }} role="main"{{ end }}>
     {{ block "main" . }}{{ end }}

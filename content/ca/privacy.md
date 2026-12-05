@@ -42,6 +42,6 @@ Algunes pàgines carreguen visors PDF d’Adobe, vídeos de YouTube o Vimeo, pub
 - [<img draggable="false" class="icon" alt="paypal" src="/icon/paypal.svg"> Paypal](https://www.paypal.com/es/webapps/mpp/ua/privacy-full) per als *cafès* ([donatius](/donatius))[^4].
 - [<img draggable="false" class="icon" alt="cc" src="/icon/cc.svg"> Creative Commons](https://creativecommons.org/privacy/) per la [llicència](/llicencia).
 
-[^3]: Actualment la web utilitza les tipografies [Cabin Sketch](https://fonts.google.com/specimen/Cabin+Sketch), [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) i [Inconsolata](https://fonts.google.com/specimen/Inconsolata). A més, [Cloudflare Fonts](https://www.cloudflare.com/es-es/cloudflare-fonts/) està activat.
+[^3]: El web utilitza [Cabin Sketch](https://fonts.google.com/specimen/Cabin+Sketch), [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) i [Inconsolata](https://fonts.google.com/specimen/Inconsolata). Per Nadal, els encapçalaments i el menú fan servir [Mountains of Christmas](https://fonts.google.com/specimen/Mountains+of+Christmas). A més, [Cloudflare Fonts](https://www.cloudflare.com/es-es/cloudflare-fonts/) està activat.
 
 [^4]: Per tal de cobrir les despeses de la web relacionats amb el domini i l'allotjament. FisiQuímicament funciona sense anuncis.

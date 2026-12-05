@@ -10,6 +10,10 @@
   --section-even: #{theme.$dark-home-section-even};
   --divider-default: url('/media/divider-dark.svg');
   --divider-en: url('/media/divider-en-dark.svg');
+  &.seasonal-christmas {
+    --divider-default: url('/media/christmas/divider-dark.svg');
+    --divider-en: url('/media/christmas/divider-en-dark.svg');
+  }
   --menu-background: #{theme.$dark-menu-primary};
   --menu-color: #{theme.$dark-menu-text};
   --menu-link: #{rgba(theme.$dark-menu-text, 0.85)};
@@ -42,6 +46,11 @@
   --code-background: #{nord.$nord4};
   --code-text: #{nord.$nord0};
   --tooltip-background: #{nord.$nord4};
+}
+
+:root.seasonal-christmas {
+  --divider-default: url('/media/christmas/divider.svg');
+  --divider-en: url('/media/christmas/divider-en.svg');
 }
 
 :root[data-theme="light"] {

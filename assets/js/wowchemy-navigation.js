@@ -1,7 +1,8 @@
 const navbar = document.getElementById('navbar-main');
+const pageHeader = navbar?.closest('.page-header') || navbar;
 const desktop = matchMedia('(min-width: 1200px)');
 let breadcrumbHeight = 0;
-const headerHeight = () => (navbar?.getBoundingClientRect().height || 0) + breadcrumbHeight;
+const headerHeight = () => (pageHeader?.getBoundingClientRect().height || 0) + breadcrumbHeight;
 
 function anchorTarget(hash) {
   try {
@@ -24,9 +25,9 @@ function initScrollHeader() {
     return Math.max(0, Math.min(window.scrollY, root.scrollHeight - root.clientHeight));
   };
 
-  function updateBreadcrumb(y, navbarHeight) {
+  function updateBreadcrumb(y, headerHeight) {
     breadcrumb?.classList.toggle('header-breadcrumb--visible',
-      y > navbarHeight && (original?.getBoundingClientRect().bottom ?? 0) <= navbarHeight);
+      y > headerHeight && (original?.getBoundingClientRect().bottom ?? 0) <= headerHeight);
   }
 
   if (breadcrumb) {
@@ -41,7 +42,7 @@ function initScrollHeader() {
       }
       breadcrumbHeight = Math.ceil(breadcrumb.getBoundingClientRect().height);
       document.documentElement.style.setProperty('--header-breadcrumb-height', `${breadcrumbHeight}px`);
-      updateBreadcrumb(scrollPosition(), navbar.offsetHeight);
+      updateBreadcrumb(scrollPosition(), header.offsetHeight);
     }
     alignBreadcrumb();
 
@@ -60,12 +61,12 @@ function initScrollHeader() {
 
   window.addEventListener('scroll', () => {
     const y = scrollPosition();
-    const navbarHeight = navbar.offsetHeight;
-    updateBreadcrumb(y, navbarHeight);
+    const headerHeight = header.offsetHeight;
+    updateBreadcrumb(y, headerHeight);
     const expanded = navbar.querySelector(desktop.matches
       ? '[data-toggle="dropdown"][aria-expanded="true"]'
       : '[aria-expanded="true"]');
-    if (y < previousY || y <= navbarHeight || expanded || header.querySelector(':focus-visible')) {
+    if (y < previousY || y <= headerHeight || expanded || header.querySelector(':focus-visible')) {
       header.classList.remove('header--hidden');
       downFrom = y;
     } else if (y - downFrom >= 12) {

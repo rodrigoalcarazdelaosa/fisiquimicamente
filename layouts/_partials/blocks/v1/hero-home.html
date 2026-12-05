@@ -6,6 +6,7 @@
 {{ $page := .wcPage }}
 {{ $block := .wcBlock }}
 {{ $bg := $block.Params.design.background }}
+{{ $christmas := and $page.IsHome (site.Params.seasonal.christmas | default false) }}
 
 {{ if $block.Params.hero_media }}
 <div class="hero-layout justify-content-center">
@@ -78,9 +79,10 @@
   {{ if $block.Params.hero_media }}
   </div>
   <div class="mx-auto hero-media{{ if $block.Params.design.flip }} hero-media-first{{ end }}">
-    {{- $image := ($block.Parent.Resources.ByType "image").GetMatch $block.Params.hero_media -}}
+    {{- $hero_media := cond $christmas "lottie/home-navidad.tgs" $block.Params.hero_media -}}
+    {{- $image := ($block.Parent.Resources.ByType "image").GetMatch $hero_media -}}
     {{- if not $image -}}
-      {{- $image = resources.Get (path.Join "media" $block.Params.hero_media) -}}
+      {{- $image = resources.Get (path.Join "media" $hero_media) -}}
     {{- end -}}
     {{ if $image }}
       {{ $isSVG := eq $image.MediaType.SubType "svg" }}

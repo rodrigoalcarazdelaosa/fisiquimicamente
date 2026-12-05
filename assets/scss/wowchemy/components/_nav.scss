@@ -185,7 +185,7 @@ html {
 }
 
 html:has(.page-header #navbar-main) {
-  --navbar-scroll-offset: calc(var(--navbar-height) + var(--header-breadcrumb-height, 0px));
+  --navbar-scroll-offset: calc(var(--navbar-height) + var(--christmas-garland-height, 0px) + var(--header-breadcrumb-height, 0px));
   scroll-padding-top: var(--navbar-scroll-offset);
 }
 
