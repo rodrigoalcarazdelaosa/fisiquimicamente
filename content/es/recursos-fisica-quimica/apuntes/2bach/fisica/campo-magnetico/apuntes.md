@@ -378,11 +378,11 @@ Sentido
 
 Conocida $\vec F_\mathrm m$ es posible describir el movimiento de la carga en $\vec B$ (considerado siempre uniforme). Consideramos tres casos.
 
-### Velocidad paralela al campo ($\symbf{\vec v \parallel \vec B}$)
+### Velocidad paralela al campo ($\vec{\symbf{v}} \parallel \vec{\symbf{B}}$)
 
 Como $\vec v \parallel \vec B$, $\vec F_\mathrm m = 0$, por lo que $q$ describe un [**MRU**]({{< relref "/recursos-fisica-quimica/apuntes/4eso/movimientos/apuntes#movimiento-rectilíneo-uniforme-mru" >}}).
 
-### Velocidad perpendicular al campo ($\symbf{\vec v \perp \vec B}$)
+### Velocidad perpendicular al campo ($\vec{\symbf{v}} \perp \vec{\symbf{B}}$)
 
 {{< figure library="true" src="campo-magnetico-2Bach-fisica/v-perpendicular-B.svg" title="Si $q$ fuera negativa, la trayectoria sería en sentido horario. Adaptada de https://tikz.net/magnetic_field/." lightbox="false" width="100%" theme="light" >}}
 
