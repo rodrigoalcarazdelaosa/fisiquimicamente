@@ -260,10 +260,16 @@ article .article-metadata {
   }
 
   .article-toc {
-    margin-inline-start: calc(100% + 2rem);
-    width: 240px;
+    margin-inline-start: calc(100% + 1rem);
+    // The centered article occupies half of its own width on each side of the viewport midpoint.
+    inline-size: min(240px, calc(50vw - 50% - 2rem));
     font-size: 0.875rem;
+    overflow-wrap: anywhere;
     pointer-events: auto;
+  }
+
+  .article-toc :is(.toc-top, #TableOfContents) li a {
+    padding-inline: min(1.5rem, 8%);
   }
 
   .article-toc-inner {
