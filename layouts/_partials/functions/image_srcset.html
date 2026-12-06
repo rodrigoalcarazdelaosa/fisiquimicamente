@@ -1,0 +1,10 @@
+{{- $candidates := slice -}}
+{{- $seen := slice -}}
+{{- range . -}}
+  {{- $url := .RelPermalink -}}
+  {{- if not (in $seen .Width) -}}
+    {{- $candidates = $candidates | append (printf "%s %dw" $url .Width) -}}
+    {{- $seen = $seen | append .Width -}}
+  {{- end -}}
+{{- end -}}
+{{- return (delimit $candidates ", ") -}}
