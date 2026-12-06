@@ -3,6 +3,7 @@
 
 @use "../../theme";
 @use "../../breakpoints";
+@use "../../math-alignment";
 @use "../helpers/all" as helpers;
 
 /*************************************************
@@ -467,10 +468,8 @@ article .article-metadata {
   > math { min-width: max-content; }
 }
 
-// Native MathML may ignore columnalign on mtable.
-.article-style .katex mtable[columnalign="right left"] > mtr {
-  > mtd:nth-child(1 of mtd:not(.mtr-glue, .mml-eqn-num)) { text-align: right; }
-  > mtd:nth-child(2 of mtd:not(.mtr-glue, .mml-eqn-num)) { text-align: left; }
+.article-style {
+  @include math-alignment.columns;
 }
 
 .dark .article-style {
@@ -503,7 +502,10 @@ article .article-metadata {
   color: nord.$nord13;
 }
 
-.article-style :where(p, li, dt, dd, th, td, figcaption, blockquote) a[href]:where(
+.article-style a[href]:where(
+  .article-style :is(p, li, dt, dd, th, td, figcaption, blockquote) a,
+  :is(.view-card, .view-compact) .article-style > a
+):where(
   :not(
     .btn, .footnote-ref, .footnote-backref, .heading-permalink, [data-fancybox],
     aside a, .alert a, :has(> :only-child:is(img, picture, svg))

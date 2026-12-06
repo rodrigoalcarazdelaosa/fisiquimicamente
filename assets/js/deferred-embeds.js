@@ -41,9 +41,8 @@ function loadAdobe() {
 }
 
 async function renderPdf(target) {
-  const {pdfUrl, pdfClientId, pdfFilename, pdfLocale, pdfMode, pdfFallback} = target.dataset;
+  const {pdfUrl, pdfClientId, pdfFilename, pdfLocale, pdfMode} = target.dataset;
   try {
-    if (!pdfClientId) throw new Error('PDF viewer has no client ID');
     const View = await loadAdobe();
     const viewer = new View({clientId: pdfClientId, divId: target.id, locale: pdfLocale});
     await viewer.previewFile({
@@ -51,10 +50,8 @@ async function renderPdf(target) {
       metaData: {fileName: pdfFilename},
     }, {embedMode: pdfMode});
   } catch (error) {
-    const link = document.createElement('a');
-    link.href = pdfUrl;
-    link.textContent = `${pdfFallback} ${pdfFilename}`;
-    target.replaceChildren(link);
+    target.replaceChildren();
+    target.hidden = true;
     console.warn('PDF preview unavailable', error);
   }
 }

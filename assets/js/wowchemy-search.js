@@ -1,12 +1,23 @@
+function normalizeSearchText(text) {
+  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
 export function initSearch({search_config, i18n, content_type, libraries}) {
-  const input = document.querySelector('#search-query');
-  const hits = document.querySelector('#search-hits');
-  const suggestions = document.querySelector('#search-common-queries');
+  const dialog = document.querySelector('#search');
+  if (!dialog) return;
+  const input = dialog.querySelector('#search-query');
+  const hits = dialog.querySelector('#search-hits');
+  const suggestions = dialog.querySelector('#search-common-queries');
+  const status = dialog.querySelector('#search-error');
+  const retry = dialog.querySelector('#search-retry');
   const template = document.querySelector('#search-hit-fuse-template');
-  if (!input || !hits || !template) return;
+  if (!input || !hits || !status || !retry || !template) return;
 
   const scriptLoads = new Map();
   let engine;
+  let reloadIndex = false;
+  let fuse;
+  let fuseRetries = 0;
   let timer;
   let generation = 0;
 
@@ -30,17 +41,28 @@ export function initSearch({search_config, i18n, content_type, libraries}) {
   }
 
   async function loadIndex() {
-    const response = await fetch(search_config.indexURI);
-    if (!response.ok) throw new Error('Search index: ' + response.status);
-    return response.json();
+    try {
+      const response = await fetch(search_config.indexURI, {cache: reloadIndex ? 'reload' : 'default'});
+      if (!response.ok) throw new Error('Search index: ' + response.status);
+      const index = await response.json();
+      if (!Array.isArray(index)) throw new Error('Invalid search index');
+      reloadIndex = false;
+      return index;
+    } catch (error) {
+      reloadIndex = true;
+      throw error;
+    }
   }
 
-  async function loadFuse() {
+  async function importFuse() {
     const {url, integrity} = libraries.fuse;
+    const source = new URL(url, location.href);
+    // A failed module load can remain cached for its URL.
+    if (fuseRetries) source.searchParams.set('retry', fuseRetries);
     const link = document.createElement('link');
     if (link.relList.supports('modulepreload')) {
       link.rel = 'modulepreload';
-      link.href = url;
+      link.href = source.href;
       link.integrity = integrity;
       link.crossOrigin = 'anonymous';
       await new Promise((resolve, reject) => {
@@ -52,26 +74,43 @@ export function initSearch({search_config, i18n, content_type, libraries}) {
         document.head.append(link);
       });
     }
-    return (await import(url)).default;
+    return (await import(source.href)).default;
   }
 
   function loadEngine() {
     if (!engine) {
-      engine = Promise.all([loadIndex(), loadFuse()]).then(([index, Fuse]) => {
+      fuse ??= importFuse().catch(error => {
+        fuse = null;
+        fuseRetries++;
+        throw error;
+      });
+      engine = Promise.all([loadIndex(), fuse]).then(([index, Fuse]) => {
         const options = {
           ignoreDiacritics: true,
           threshold: search_config.threshold,
           minMatchCharLength: search_config.minLength,
           keys: [
-            {name: 'title', weight: 0.99}, {name: 'summary', weight: 0.6},
-            {name: 'authors', weight: 0.5}, {name: 'content', weight: 0.2},
+            {name: 'title', weight: 0.99}, {name: 'headings', weight: 0.85}, {name: 'summary', weight: 0.6},
+            {name: 'authors', weight: 0.5},
+            // Keep fuzzy matching on long documents bounded.
+            {name: 'content', weight: 0.2, getFn: item => item.content?.slice(0, 5000)},
             {name: 'tags', weight: 0.5}, {name: 'categories', weight: 0.5},
           ],
         };
         const phrases = new Fuse(index, options);
+        const bodies = index.map(({content}) => normalizeSearchText(content ?? ''));
         let words;
         return query => {
           const matches = phrases.search(query);
+          const literal = normalizeSearchText(query);
+          if (literal) {
+            const found = new Set(matches.map(({refIndex}) => refIndex));
+            bodies.forEach((text, refIndex) => {
+              if (!found.has(refIndex) && text.includes(literal)) {
+                matches.push({item: index[refIndex], refIndex});
+              }
+            });
+          }
           if (matches.length || !/\s/.test(query)) return matches;
           words ??= new Fuse(index, {...options, useTokenSearch: true});
           return words.search(query);
@@ -85,19 +124,25 @@ export function initSearch({search_config, i18n, content_type, libraries}) {
     return loadScript(libraries.mark).then(() => window.Mark).catch(console.warn);
   }
 
+  function clearError() {
+    status.textContent = '';
+    retry.hidden = true;
+  }
+
   async function search(force = false) {
     const current = ++generation;
+    const isCurrent = () => current === generation && dialog.open;
     const query = input.value.trim();
     const url = new URL(location.href);
     if (query) url.searchParams.set('q', query);
     else url.searchParams.delete('q');
     history.replaceState(history.state, '', url);
     hits.replaceChildren();
+    clearError();
     if (suggestions) suggestions.hidden = !!query;
     if (!query || (!force && query.length < search_config.minLength)) return;
     try {
       const find = await loadEngine();
-      const isCurrent = () => current === generation && input.closest('dialog').open;
       if (!isCurrent()) return;
       const results = find(query);
       const header = document.createElement(results.length ? 'h3' : 'div');
@@ -118,11 +163,15 @@ export function initSearch({search_config, i18n, content_type, libraries}) {
       const entries = fragment.querySelectorAll('.search-hit');
       hits.replaceChildren(fragment);
       if (entries.length) {
-        const Mark = await loadHighlighter();
-        if (Mark && isCurrent()) new Mark(entries).mark(query);
+        loadHighlighter().then(Mark => {
+          if (Mark && isCurrent()) new Mark(entries).mark(query);
+        }).catch(console.warn);
       }
     } catch (error) {
       console.error('Search unavailable', error);
+      if (!isCurrent()) return;
+      status.textContent = i18n.error;
+      retry.hidden = false;
     }
   }
 
@@ -132,6 +181,7 @@ export function initSearch({search_config, i18n, content_type, libraries}) {
   });
   input.addEventListener('input', () => {
     ++generation;
+    clearError();
     clearTimeout(timer);
     timer = setTimeout(() => search(), 250);
   });
@@ -141,9 +191,20 @@ export function initSearch({search_config, i18n, content_type, libraries}) {
     search(true);
   });
   input.addEventListener('blur', () => clearTimeout(timer));
-  const initial = new URLSearchParams(location.search).get('q');
-  if (initial) {
-    input.value = initial;
+  retry.addEventListener('click', () => {
+    input.focus();
     search(true);
-  }
+  });
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    ++generation;
+    clearTimeout(timer);
+    clearError();
+  });
+
+  const initial = new URLSearchParams(location.search).get('q');
+  if (initial) input.value = initial;
+  return () => {
+    if (input.value.trim()) search(true);
+  };
 }

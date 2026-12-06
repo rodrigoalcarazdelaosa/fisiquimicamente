@@ -48,7 +48,7 @@ function fitChart(chart, printView) {
 }
 
 const selector = '[data-chart-src], [data-deferred-widget]';
-const deck = window.Reveal;
+const deck = typeof window.Reveal?.isPrintView === 'function' ? window.Reveal : undefined;
 const printView = deck?.isPrintView();
 
 function initContent() {

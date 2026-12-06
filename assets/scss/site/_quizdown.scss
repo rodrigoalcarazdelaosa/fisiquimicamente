@@ -2,8 +2,9 @@
   [data-quizdown-pending] {
     min-block-size: 24rem;
   }
+}
 
-  [data-quizdown-pending] > .quizdown-source {
-    display: none;
-  }
+.quizdown-retry[aria-disabled="true"] {
+  opacity: 0.65;
+  cursor: wait;
 }

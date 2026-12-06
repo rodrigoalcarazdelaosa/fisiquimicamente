@@ -14,8 +14,9 @@
   {{ end }}
 {{ end }}
 
-{{ .Page.Store.Set "has_deferred_embeds" true }}
-<div id="{{ $divId }}" style="{{ $style }}" data-pdf-url="{{ $url }}" data-pdf-client-id="{{ $clientID }}"
-     data-pdf-filename="{{ $filename }}" data-pdf-locale="{{ $locale }}" data-pdf-mode="{{ $embedMode }}"
-     data-pdf-fallback="{{ i18n "btn_download" }}"></div>
-<noscript><a href="{{ $url }}">{{ i18n "btn_download" }} {{ $filename }}</a></noscript>
+<p{{ if not $clientID }} id="{{ $divId }}"{{ end }}><a class="pdf-download" href="{{ $url }}" download="{{ $filename }}">{{ i18n "btn_download" }} {{ $filename }}</a></p>
+{{ if $clientID }}
+  {{ .Page.Store.Set "has_deferred_embeds" true }}
+  <div id="{{ $divId }}" style="{{ $style }}" data-pdf-url="{{ $url }}" data-pdf-client-id="{{ $clientID }}"
+       data-pdf-filename="{{ $filename }}" data-pdf-locale="{{ $locale }}" data-pdf-mode="{{ $embedMode }}"></div>
+{{ end }}

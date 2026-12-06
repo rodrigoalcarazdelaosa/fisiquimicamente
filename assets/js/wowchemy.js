@@ -6,7 +6,7 @@ import {initTooltips} from './tooltips';
 import {initThemeControl, isDarkTheme} from './wowchemy-theming';
 import {initSearch} from './wowchemy-search';
 
-function initSearchDialog() {
+function initSearchDialog(onOpen) {
   const dialog = document.querySelector('#search');
   if (!dialog) return;
   let opener;
@@ -21,6 +21,7 @@ function initSearchDialog() {
     document.body.style.setProperty('--search-scrollbar-width', `${gutter}px`);
     document.body.classList.add('searching');
     dialog.showModal();
+    onOpen?.();
   }
 
   dialog.querySelector('.search-dismiss').addEventListener('click', () => dialog.close());
@@ -164,8 +165,7 @@ function initPage() {
   const setTooltipLabel = initTooltips();
   initCarousels();
   if (search.search_config) {
-    initSearchDialog();
-    initSearch(search);
+    initSearchDialog(initSearch(search));
   }
   document.querySelectorAll('.projects-container:is(.js-layout-row, .js-layout-masonry)').forEach(initPortfolio);
 

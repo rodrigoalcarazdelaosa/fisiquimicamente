@@ -1,12 +1,8 @@
 {{ if .Params.quizdown }}
   {{ $asset := resources.Get hugo.Data.assets.js.quizdown.path | fingerprint }}
   {{ (resources.Get "js/vendor/quizdown.LICENSE").Publish }}
-  {{ if .Params.quizdown_loading }}
-    {{ $params := dict "url" $asset.RelPermalink "integrity" $asset.Data.Integrity "options" (partial "functions/quizdown_options.html" .) "eagerFirst" (eq .Params.quizdown_loading "eager-first") }}
-    {{ $quizdown := resources.Get "js/lazy-quizdown.js" | js.Build (dict "params" $params "minify" true) | fingerprint }}
-    <script type="module" src="{{ $quizdown.RelPermalink }}"></script>
-  {{ else }}
-    <script src="{{ $asset.RelPermalink }}" integrity="{{ $asset.Data.Integrity }}" crossorigin="anonymous"></script>
-    <script>{{ partial "functions/quizdown_inline_init.html" . | safeJS }}</script>
-  {{ end }}
+  {{ $messages := dict "error" (i18n "quizdown_error") "retry" (i18n "quizdown_retry") "retrying" (i18n "quizdown_retrying") }}
+  {{ $params := dict "url" $asset.RelPermalink "integrity" $asset.Data.Integrity "options" (partial "functions/quizdown_options.html" .) "mode" (.Params.quizdown_loading | default "eager") "messages" $messages }}
+  {{ $quizdown := resources.Get "js/lazy-quizdown.js" | js.Build (dict "params" $params "minify" true) | fingerprint }}
+  <script type="module" src="{{ $quizdown.RelPermalink }}"></script>
 {{ end }}

@@ -1,10 +1,16 @@
+@use "math-alignment";
+
+.slides-deck {
+  @include math-alignment.columns;
+}
+
 /*********************************************
  * GLOBAL STYLES
  *********************************************/
 :root {
-  --r-background-color: #eceff4;
-  --r-main-color: #2e3440;
-  --r-heading-color: #2e3440;
+  --r-background-color: #fff;
+  --r-main-color: #000;
+  --r-heading-color: #000;
   --r-link-color: #5e81ac;
   --r-link-color-dark: #4c566a;
   --r-link-color-hover: #bf616a;
@@ -15,13 +21,13 @@
 }
 
 body {
-  background: #eceff4;
-  background-color: #eceff4;
+  background: var(--r-background-color);
+  background-color: var(--r-background-color);
 }
 
 .reveal {
   font-family: "EB Garamond", serif;
-  color: #2e3440;
+  color: var(--r-main-color);
 }
 
 ::selection {
@@ -43,7 +49,7 @@ body {
 .reveal h4,
 .reveal h5,
 .reveal h6 {
-  color: #2e3440;
+  color: var(--r-heading-color);
   font-family: "Cabin Sketch", sans-serif;
   text-transform: none;
 }
@@ -64,7 +70,7 @@ body {
 }
 
 .reveal table > thead > tr > th {
-  color: #2e3440;
+  color: var(--r-main-color);
 }
 
 .reveal table th,
@@ -206,4 +212,60 @@ body {
 
 @media print {
   .molecule-print-status { display: none; }
+}
+
+/* The document remains readable until Reveal is ready to lay out the slides. */
+.slides-reading-header,
+.slides-deck:not(.reveal) {
+  box-sizing: border-box;
+  max-inline-size: 64rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  font-family: "EB Garamond", serif;
+  color: var(--r-main-color);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.slides-reading-header {
+  padding-block: 0.75rem;
+  border-block-end: 1px solid #d8dee9;
+}
+
+.slides-reading-header a {
+  margin-inline-start: 1rem;
+}
+
+.slides-deck:not(.reveal) {
+  font-size: 1.15rem;
+}
+
+.slides-deck:not(.reveal) section {
+  padding-block: 0.75rem;
+  min-inline-size: 0;
+  overflow: auto;
+}
+
+.slides-deck:not(.reveal) :is(div, figure, img, iframe, svg, video, canvas, model-viewer, tgs-player, lottie-player) {
+  max-inline-size: 100%;
+}
+
+.slides-deck:not(.reveal) img {
+  block-size: auto;
+}
+
+.slides-deck:not(.reveal) :is(pre, .katex-display) {
+  display: block;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.slides-deck:not(.reveal) iframe[data-slide-embed],
+.reveal .slide-media-link {
+  display: none;
+}
+
+.slides-deck:not(.reveal) :has(> iframe[data-slide-embed]) {
+  height: auto !important;
+  padding-block-end: 0 !important;
 }

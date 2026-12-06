@@ -215,11 +215,11 @@
   color: nord.$nord6;
 }
 
-.home-section.light a:not(:where(.btn-primary, .summary-link, .article-metadata a)) {
+.home-section.light a:not(:where(.btn-primary, .article-metadata a)) {
   color: theme.$primary;
 }
 
-.dark .home-section.light a:not(:where(.btn-primary, .summary-link, .article-metadata a)) {
+.dark .home-section.light a:not(:where(.btn-primary, .article-metadata a)) {
   color: nord.$nord6;
 }
 
