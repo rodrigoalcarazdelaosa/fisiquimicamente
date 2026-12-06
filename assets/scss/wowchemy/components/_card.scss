@@ -26,13 +26,6 @@
   border: 1px solid nord.$nord2;
 }
 
-/* In page listings, display the linked summaries as normal text except for the hover cursor. */
-a.summary-link,
-a.summary-link:is(:hover, :focus) {
-  color: nord.$nord3;
-  text-decoration: none;
-}
-
 .card {
   position: relative;
   display: flex;
@@ -167,11 +160,6 @@ a.summary-link:is(:hover, :focus) {
 
 .dark .card .card-image.hover-overlay::after {
   color: nord.$nord6;
-}
-
-.dark a.summary-link,
-.dark a.summary-link:is(:hover, :focus) {
-  color: nord.$nord4;
 }
 
 .dark .card,

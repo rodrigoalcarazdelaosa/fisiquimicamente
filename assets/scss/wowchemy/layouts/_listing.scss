@@ -1,3 +1,5 @@
+@use "../../nord";
+
 /*************************************************
  *  List items
  **************************************************/
@@ -27,6 +29,12 @@
 .media.stream-item .article-style {
   margin-top: 2px;
   font-size: 0.8rem;
+  color: nord.$nord3;
+}
+
+.dark .card-simple .article-style,
+.dark .media.stream-item .article-style {
+  color: nord.$nord4;
 }
 
 .media.stream-item .stream-meta {
