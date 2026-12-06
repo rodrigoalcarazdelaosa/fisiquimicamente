@@ -67,6 +67,13 @@ video {
   text-align: center;
 }
 
+@media (scripting: enabled) {
+  #tgs-home {
+    // Reserve the square canvas while the player loads.
+    aspect-ratio: 1;
+  }
+}
+
 /*************************************************
  *  Image zoom on hover for previews.
  **************************************************/

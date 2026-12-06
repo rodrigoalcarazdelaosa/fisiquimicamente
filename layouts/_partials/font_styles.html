@@ -1,3 +1,7 @@
+{{ if eq .font.body_font "EB Garamond" }}
+  {{ $fallback := resources.Get "css/eb-garamond-fallback.css" | minify }}
+  <style>{{ $fallback.Content | safeCSS }}</style>
+{{ end }}
 {{ with .font.local_css }}
   {{ $css := resources.Get . | minify }}
   <style>{{ $css.Content | safeCSS }}</style>

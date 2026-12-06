@@ -1,0 +1,12 @@
+{{- $image := .image -}}
+{{- $candidates := slice -}}
+{{- range slice 1200 800 400 -}}
+  {{- $candidate := $image -}}
+  {{- if gt $image.Width . -}}
+    {{- $candidate = $image.Resize (printf "%dx" .) -}}
+  {{- end -}}
+  {{- $candidates = $candidates | append $candidate -}}
+{{- end -}}
+<img src="{{ (index $candidates 2).RelPermalink }}" srcset="{{ partial "functions/image_srcset.html" $candidates }}"
+     sizes="(min-width: 1200px) 615px, (min-width: 992px) 450px, (min-width: 768px) 330px, (min-width: 576px) 510px, calc(100vw - 30px)"
+     width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ .alt }}">

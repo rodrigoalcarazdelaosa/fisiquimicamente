@@ -40,20 +40,11 @@
            {{- with $size.style }} style="{{ . | safeCSS }}"{{ end }}
            {{- with $img_class }} class="{{.}}"{{end}} />
         {{- else }}
-          {{- $img_lg := $img.Fit "1200x1200 webp" -}}
-          {{- $img_md := $img_lg.Fit "760x760 webp" -}}
-          {{- $img_sm := $img_md.Fit "400x400 webp" -}}
-          {{- $width := $width | default $img_md.Width -}}
-          {{- $height := $height | default $img_md.Height -}}
-          <img alt="{{ $alt }}" srcset="
-               {{ $img_sm.RelPermalink }} 400w,
-               {{ $img_md.RelPermalink }} 760w,
-               {{ $img_lg.RelPermalink }} 1200w"
-               src="{{ $img_sm.RelPermalink }}"
-               width="{{ $width }}"
-               height="{{ $height }}"
+          {{- $raster := partial "functions/figure_raster.html" (dict "page" .Page "image" $img "width" $width) -}}
+          <img alt="{{ $alt }}" src="{{ $raster.src }}" srcset="{{ $raster.srcset }}" sizes="{{ $raster.sizes }}"
+               width="{{ $raster.width }}" height="{{ $raster.height }}"
                loading="lazy"
-               {{- if $zoom }} data-zoomable{{end}}
+               {{- if $zoom }} data-zoomable data-zoom-src="{{ $raster.zoom }}"{{end}}
                {{- with $img_class }} class="{{.}}"{{end}} />
         {{- end }}
       {{- else -}}

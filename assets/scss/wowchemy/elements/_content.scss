@@ -281,12 +281,6 @@ article .article-metadata {
   }
 }
 
-@include breakpoints.down(lg) {
-  .article-with-toc {
-    max-width: 760px;
-  }
-}
-
 .article-mobile-toc {
   position: fixed;
   margin: 0;

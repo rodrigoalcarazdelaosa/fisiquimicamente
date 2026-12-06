@@ -1,4 +1,12 @@
 {{- $page := .page -}}
-{{- $source := resources.Get "scss/theme-bundle.scss" | resources.ExecuteAsTemplate (printf "scss/%s-%s.scss" .name $page.Lang) . -}}
-{{- $css := $source | toCSS (dict "targetPath" (printf "css/%s.css" .name)) -}}
+{{- $template := resources.Get "scss/theme-bundle.scss" | resources.ExecuteAsTemplate (printf "scss/%s-%s.scss" .name $page.Lang) . -}}
+{{- $content := $template.Content -}}
+{{- $variant := sha256 $content -}}
+{{- /* Share identical Sass inputs while keeping different language settings on distinct paths. */ -}}
+{{- $source := resources.FromString (printf "scss/%s.%s.scss" .name $variant) $content -}}
+{{- $target := printf "css/%s.css" .name -}}
+{{- if not hugo.IsProduction -}}
+  {{- $target = printf "css/%s.%s.css" .name $variant -}}
+{{- end -}}
+{{- $css := $source | toCSS (dict "targetPath" $target) -}}
 {{- return (partial "functions/stylesheet.html" $css) -}}

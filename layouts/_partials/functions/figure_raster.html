@@ -1,0 +1,41 @@
+{{- $large := .image.Fit "1200x1200 webp" -}}
+{{- $medium := $large.Fit "760x760 webp" -}}
+{{- $small := $medium.Fit "400x400 webp" -}}
+{{- $width := $medium.Width -}}
+{{- $displayWidth := strings.TrimSpace (string .width) -}}
+{{- $percentage := 0.0 -}}
+{{- $style := "" -}}
+{{- if findRE `^[0-9]+(?:\.[0-9]+)?%$` $displayWidth -}}
+  {{- $percentage = float (strings.TrimSuffix "%" $displayWidth) -}}
+  {{- $style = printf "width: %s;" $displayWidth -}}
+{{- else if findRE `^[1-9][0-9]*(?:px)?$` $displayWidth -}}
+  {{- $width = int (strings.TrimSuffix "px" $displayWidth) -}}
+{{- end -}}
+{{- $height := int (math.Round (div (mul (float $width) $medium.Height) $medium.Width)) | math.Max 1 -}}
+
+{{- /* Lazy images can select from their actual layout width. The fallback matches article padding. */ -}}
+{{- $sizes := printf "auto, min(calc(100vw - 40px), %dpx)" (math.Min 720 $width | int) -}}
+{{- if gt $percentage 0 -}}
+  {{- $sizes = printf "auto, min(calc(%.4gvw - %.4gpx), %.4gpx)" $percentage (mul $percentage 0.4) (mul $percentage 7.2) -}}
+{{- end -}}
+{{- if eq .page.Type "slides" -}}
+  {{- /* Reveal scales the site's default 960 × 700 stage by the available viewport. */ -}}
+  {{- $deckWidth := 960.0 -}}
+  {{- $deckHeight := 700.0 -}}
+  {{- $margin := 0.04 -}}
+  {{- $maxScale := 2.0 -}}
+  {{- $slot := math.Min $deckWidth (float $width) -}}
+  {{- if gt $percentage 0 -}}
+    {{- $slot = math.Min $deckWidth (div (mul $deckWidth $percentage) 100) -}}
+  {{- end -}}
+  {{- $available := mul $slot (sub 1.0 $margin) 100.0 -}}
+  {{- $slide := printf "min(%.5gvw, %.5gvh, %.5gpx)" (div $available $deckWidth) (div $available $deckHeight) (mul $slot $maxScale) -}}
+  {{- $reading := printf "min(calc(100vw - 2rem), %dpx)" $width -}}
+  {{- if gt $percentage 0 -}}
+    {{- $reading = printf "min(calc(%.5gvw - %.5grem), %.5grem)" $percentage (div $percentage 50) (mul $percentage 0.62) -}}
+  {{- end -}}
+  {{- $sizes = printf "(scripting: none) %s, %s" $reading $slide -}}
+{{- end -}}
+
+{{- return (dict "src" $small.RelPermalink "srcset" (partial "functions/image_srcset.html" (slice $large $medium $small))
+  "width" $width "height" $height "style" $style "sizes" $sizes "zoom" $large.RelPermalink) -}}
