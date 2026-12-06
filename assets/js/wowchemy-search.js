@@ -1,3 +1,5 @@
+const RESULTS_PER_PAGE = 20;
+
 function normalizeSearchText(text) {
   return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
 }
@@ -10,8 +12,9 @@ export function initSearch({search_config, i18n, content_type, libraries}) {
   const suggestions = dialog.querySelector('#search-common-queries');
   const status = dialog.querySelector('#search-error');
   const retry = dialog.querySelector('#search-retry');
+  const more = dialog.querySelector('#search-more');
   const template = document.querySelector('#search-hit-fuse-template');
-  if (!input || !hits || !status || !retry || !template) return;
+  if (!input || !hits || !status || !retry || !more || !template) return;
 
   const scriptLoads = new Map();
   let engine;
@@ -20,6 +23,7 @@ export function initSearch({search_config, i18n, content_type, libraries}) {
   let fuseRetries = 0;
   let timer;
   let generation = 0;
+  let showMore;
 
   function loadScript({url, integrity}) {
     if (scriptLoads.has(url)) return scriptLoads.get(url);
@@ -129,6 +133,51 @@ export function initSearch({search_config, i18n, content_type, libraries}) {
     retry.hidden = true;
   }
 
+  function renderResults(results, query, isCurrent) {
+    const header = document.createElement(results.length ? 'h3' : 'div');
+    header.className = results.length ? 'mt-0' : 'search-no-results';
+    header.textContent = results.length ? results.length + ' ' + i18n.results : i18n.no_results;
+    hits.replaceChildren(header);
+    if (!results.length) return;
+
+    let rendered = 0;
+    function appendPage(focus) {
+      if (!isCurrent()) return;
+      const fragment = document.createDocumentFragment();
+      const page = results.slice(rendered, rendered + RESULTS_PER_PAGE);
+      page.forEach(({item}, index) => {
+        const hit = template.content.firstElementChild.cloneNode(true);
+        hit.id = 'summary-' + (rendered + index);
+        const link = hit.querySelector('a');
+        link.href = item.relpermalink;
+        link.textContent = item.title;
+        hit.querySelector('.search-hit-type').textContent = content_type[item.section] ?? item.section;
+        hit.querySelector('.search-hit-description').textContent = item.summary;
+        fragment.append(hit);
+      });
+      const firstLink = fragment.querySelector('a');
+      const entries = fragment.querySelectorAll('.search-hit');
+      hits.append(fragment);
+      rendered += page.length;
+      if (focus && firstLink) {
+        firstLink.focus({preventScroll: true});
+        firstLink.scrollIntoView({block: 'center'});
+      }
+      more.hidden = rendered >= results.length;
+
+      // Give the browser a frame to show the results before highlighting their text.
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (!isCurrent()) return;
+        loadHighlighter().then(Mark => {
+          if (Mark && isCurrent()) new Mark(entries).mark(query);
+        }).catch(console.warn);
+      }));
+    }
+
+    showMore = () => appendPage(true);
+    appendPage(false);
+  }
+
   async function search(force = false) {
     const current = ++generation;
     const isCurrent = () => current === generation && dialog.open;
@@ -138,6 +187,8 @@ export function initSearch({search_config, i18n, content_type, libraries}) {
     else url.searchParams.delete('q');
     history.replaceState(history.state, '', url);
     hits.replaceChildren();
+    more.hidden = true;
+    showMore = undefined;
     clearError();
     if (suggestions) suggestions.hidden = !!query;
     if (!query || (!force && query.length < search_config.minLength)) return;
@@ -145,28 +196,7 @@ export function initSearch({search_config, i18n, content_type, libraries}) {
       const find = await loadEngine();
       if (!isCurrent()) return;
       const results = find(query);
-      const header = document.createElement(results.length ? 'h3' : 'div');
-      header.className = results.length ? 'mt-0' : 'search-no-results';
-      header.textContent = results.length ? results.length + ' ' + i18n.results : i18n.no_results;
-      const fragment = document.createDocumentFragment();
-      fragment.append(header);
-      results.forEach(({item}, index) => {
-        const hit = template.content.firstElementChild.cloneNode(true);
-        hit.id = 'summary-' + index;
-        const link = hit.querySelector('a');
-        link.href = item.relpermalink;
-        link.textContent = item.title;
-        hit.querySelector('.search-hit-type').textContent = content_type[item.section] ?? item.section;
-        hit.querySelector('.search-hit-description').textContent = item.summary;
-        fragment.append(hit);
-      });
-      const entries = fragment.querySelectorAll('.search-hit');
-      hits.replaceChildren(fragment);
-      if (entries.length) {
-        loadHighlighter().then(Mark => {
-          if (Mark && isCurrent()) new Mark(entries).mark(query);
-        }).catch(console.warn);
-      }
+      renderResults(results, query, isCurrent);
     } catch (error) {
       console.error('Search unavailable', error);
       if (!isCurrent()) return;
@@ -177,10 +207,10 @@ export function initSearch({search_config, i18n, content_type, libraries}) {
 
   input.addEventListener('focus', () => {
     loadEngine().catch(console.error);
-    loadHighlighter();
   });
   input.addEventListener('input', () => {
     ++generation;
+    more.hidden = true;
     clearError();
     clearTimeout(timer);
     timer = setTimeout(() => search(), 250);
@@ -191,6 +221,7 @@ export function initSearch({search_config, i18n, content_type, libraries}) {
     search(true);
   });
   input.addEventListener('blur', () => clearTimeout(timer));
+  more.addEventListener('click', () => showMore?.());
   retry.addEventListener('click', () => {
     input.focus();
     search(true);
