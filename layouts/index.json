@@ -64,8 +64,9 @@
          {{- $section = .Type -}}
        {{- end -}}
        {{- $headings := slice -}}
-       {{- range .Fragments.HeadingsMap -}}
-         {{- with .Title | plainify | htmlUnescape | strings.TrimSpace -}}
+       {{- /* Fragment titles can still contain shortcode placeholders. Read the rendered headings. */ -}}
+       {{- range findRESubmatch `(?is)<!--.*?-->|<(?:script|style|template)\b[^>]*>.*?</(?:script|style|template)\s*>|<h[1-6]\b[^>]*>(.*?)</h[1-6]\s*>` .Content -}}
+         {{- with index . 1 | plainify | htmlUnescape | strings.TrimSpace -}}
            {{- $headings = $headings | append . -}}
          {{- end -}}
        {{- end -}}
