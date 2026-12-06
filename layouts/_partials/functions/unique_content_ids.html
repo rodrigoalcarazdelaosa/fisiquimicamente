@@ -1,0 +1,34 @@
+{{- $content := . -}}
+{{- if or (in $content `id="figure-`) (in $content `id="h-sc-math-`) -}}
+  {{- /* Reserve existing IDs so a suffix cannot take over an authored fragment. */ -}}
+  {{- $ids := findRESubmatch `(?i)<[a-z][\w:-]*\b[^<>]*?\sid\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s"'=<>\x60]+))` $content -}}
+  {{- $reserved := newScratch -}}
+  {{- range $ids -}}
+    {{- $reserved.Set (or (index . 1) (index . 2) (index . 3)) true -}}
+  {{- end -}}
+
+  {{- $nextOrdinal := newScratch -}}
+  {{- $parts := slice -}}
+  {{- range findRESubmatch `(?s)(.*?)(<(?:figure\b[^<>]*?\sid="(figure-[^"]+)"|(?:div|span) class="math math-(?:block|inline)(?: [^"]*)?" id="(h-sc-math-[0-9]+)")[^<>]*>|$)` $content -}}
+    {{- $tag := index . 2 -}}
+    {{- with or (index . 3) (index . 4) -}}
+      {{- $id := . -}}
+      {{- with $nextOrdinal.Get $id -}}
+        {{- range seq . (add (len $ids) 1) -}}
+          {{- $candidate := printf "%s-%d" $id . -}}
+          {{- if not ($reserved.Get $candidate) -}}
+            {{- $tag = replace $tag (printf ` id="%s"` $id) (printf ` id="%s"` $candidate) 1 -}}
+            {{- $reserved.Set $candidate true -}}
+            {{- $nextOrdinal.Set $id (add . 1) -}}
+            {{- break -}}
+          {{- end -}}
+        {{- end -}}
+      {{- else -}}
+        {{- $nextOrdinal.Set $id 2 -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $parts = $parts | append (print (index . 1) $tag) -}}
+  {{- end -}}
+  {{- $content = delimit $parts "" -}}
+{{- end -}}
+{{- return ($content | safeHTML) -}}

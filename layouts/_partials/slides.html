@@ -1,4 +1,5 @@
 {{ $playerURL := partial "functions/script_url.html" hugo.Data.assets.js.lottiePlayer }}
+{{ $sections := slice }}
 <div class="reveal">
   <div class="slides">
     {{/* Loop over each page. */}}
@@ -26,13 +27,14 @@
     {{/* Each `<section>` defines a new slide. */}}
     {{/* Only begin new slide `<section>` if not already added by custom `slide` shortcode. */}}
     {{ if not (in . "data-noprocess") }}
-    <section>
+      {{ $sections = $sections | append (printf "<section>\n%s\n</section>" .) }}
+    {{ else }}
+      {{ $sections = $sections | append (printf "%s\n</section>" .) }}
     {{ end }}
-      {{ . | safeHTML }}
-    </section>
     {{ end }}
 
     {{ end }}
     {{ end }}
+    {{ partial "functions/unique_content_ids.html" (delimit $sections "\n") }}
   </div>
 </div>
