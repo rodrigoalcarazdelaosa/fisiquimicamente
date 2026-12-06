@@ -14,12 +14,9 @@
 
 {{- $js := hugo.Data.assets.js -}}
 {{- $urls := site.Params.security.csp.script_sources | default slice -}}
-{{- range $name, $dependency := $js -}}
+{{- range $dependency := $js -}}
   {{- if $dependency.url -}}
     {{- $url := partial "functions/script_url.html" $dependency -}}
-    {{- if eq $name "reveal" -}}
-      {{- $url = printf "%s/dist/reveal.js" $url -}}
-    {{- end -}}
     {{- $urls = $urls | append $url -}}
   {{- end -}}
 {{- end -}}

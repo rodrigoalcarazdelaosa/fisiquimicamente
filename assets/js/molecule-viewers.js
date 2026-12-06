@@ -1,7 +1,7 @@
 import {integrity, libraryURL, preparingPrint, unavailable} from '@params';
 
 const selector = '[data-molecule-viewer]';
-const deck = window.Reveal;
+const deck = typeof window.Reveal?.isPrintView === 'function' ? window.Reveal : undefined;
 const printView = deck?.isPrintView();
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const models = new Map();

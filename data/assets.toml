@@ -22,9 +22,9 @@
   css_sri = "sha384-CKeYI6jsYBV4DV34zRfxht32qlPolZvokUknVb7SnE4PCoiTTqCN47Tr+hQAKkXY"
 [js.reveal]
   version = "6.0.2"
-  url = "https://cdn.jsdelivr.net/npm/reveal.js@%s"
-  sri = "sha384-UilXW7W77EPIY5TmQGBrjhBPcfX40NqGwuIC8DGs6OeGTCxKy36B+DiOXtfqgk9S"
-  css_sri = "sha384-rKClnwfQQ2b7LYSOAhRvm5m4LS7QKciQTAXBpVvr30y6oGB+ZBBXlpDnvFqlv5Eu"
+  path = "js/vendor/reveal.min.js"
+  css_path = "css/libs/reveal/reveal.min.css"
+  theme_url = "https://cdn.jsdelivr.net/npm/reveal.js@%s/dist/theme"
 [js.liteYouTube]
   version = "1.9.0"
   url = "https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@%s/lite-youtube.min.js"

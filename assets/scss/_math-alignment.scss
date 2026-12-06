@@ -1,0 +1,7 @@
+@mixin columns {
+  // Some browsers ignore columnalign on native MathML tables.
+  .katex mtable[columnalign="right left"] > mtr {
+    > mtd:nth-child(1 of mtd:not(.mtr-glue, .mml-eqn-num)) { text-align: right; }
+    > mtd:nth-child(2 of mtd:not(.mtr-glue, .mml-eqn-num)) { text-align: left; }
+  }
+}

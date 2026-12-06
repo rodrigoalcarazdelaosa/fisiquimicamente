@@ -1,0 +1,21 @@
+{{- $content := . -}}
+{{- $source := `(?i)(\s)src(\s*=\s*["']https://(?:phet\.colorado\.edu/sims/|player\.vimeo\.com/video/))` -}}
+{{- if findRE $source $content -}}
+  {{- $parts := slice -}}
+  {{- range findRESubmatch `(?is)(.*?)(<!--.*?-->|<iframe\b[^>]*?\ssrc\s*=\s*["'](https://(?:phet\.colorado\.edu/sims/|player\.vimeo\.com/video/)[^"']+)["'][^>]*>\s*</iframe\s*>|$)` $content -}}
+    {{- $frame := index . 2 -}}
+    {{- with index . 3 -}}
+      {{- $url := . | htmlUnescape | htmlEscape -}}
+      {{- $label := i18n "slides_open_media" -}}
+      {{- with findRESubmatch `(?i)\stitle\s*=\s*(?:"([^"]+)"|'([^']+)')` $frame 1 -}}
+        {{- $title := index . 0 -}}
+        {{- $label = printf "%s · %s" $label (or (index $title 1) (index $title 2) | htmlUnescape) -}}
+      {{- end -}}
+      {{- $frame = replaceRE $source `${1}data-slide-embed data-src${2}` $frame -}}
+      {{- $frame = print $frame (printf `<a class="slide-media-link" href="%s">%s</a>` $url ($label | htmlEscape)) -}}
+    {{- end -}}
+    {{- $parts = $parts | append (print (index . 1) $frame) -}}
+  {{- end -}}
+  {{- $content = delimit $parts "" -}}
+{{- end -}}
+{{- return ($content | safeHTML) -}}

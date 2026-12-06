@@ -4,7 +4,8 @@
 
   {{/* Asset versions */}}
   {{ $js := hugo.Data.assets.js }}
-  {{ $cdn_url_reveal := partial "functions/script_url.html" $js.reveal }}
+  {{ $reveal := resources.Get $js.reveal.path | fingerprint "sha384" }}
+  {{ (resources.Get "js/vendor/reveal.LICENSE").Publish }}
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,13 +33,14 @@
   <title>{{ .Title }} | {{ site.Title }}</title>
 
   {{/* Load Reveal CSS */}}
-  <link rel="stylesheet" href="{{ $cdn_url_reveal }}/dist/reveal.css" integrity="{{ $js.reveal.css_sri }}" crossorigin="anonymous">
+  {{ $reveal_style := resources.Get $js.reveal.css_path | fingerprint "sha384" }}
+  <link rel="stylesheet" href="{{ $reveal_style.RelPermalink }}" integrity="{{ $reveal_style.Data.Integrity }}" crossorigin="anonymous" data-reveal-style>
   {{- $theme := $.Param "slides.theme" | default "black" -}}
   {{ if eq $theme "white" }}
     {{ $white := resources.Get "css/libs/reveal/white.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $white.RelPermalink }}">
   {{ else }}
-    <link rel="stylesheet" href="{{ $cdn_url_reveal }}/dist/theme/{{ $theme }}.css">
+    <link rel="stylesheet" href="{{ printf $js.reveal.theme_url $js.reveal.version }}/{{ $theme }}.css">
   {{ end }}
 
   {{ $hasHighlighting := false }}
@@ -73,9 +75,8 @@
   {{ end }}
 
    {{/* Load any Reveal CSS customizations */}}
-   {{ with resources.Get "css/reveal_custom.css" }}
-     <link rel="stylesheet" href="{{ (. | minify | fingerprint).RelPermalink }}">
-   {{ end }}
+   {{ $reveal_custom := resources.Get "scss/reveal_custom.scss" | toCSS (dict "targetPath" "css/reveal_custom.css") | minify | fingerprint }}
+   <link rel="stylesheet" href="{{ $reveal_custom.RelPermalink }}">
 
   <meta name="format-detection" content="telephone=no">
 
@@ -84,10 +85,21 @@
 </head>
 <body>
 
+  <header class="slides-reading-header">
+    <strong>{{ i18n "slides_reading_view" }}</strong>
+    {{ with .Parent }}
+      {{ if .Params.topic_bundle }}
+        {{ with .GetPage "apuntes" }}
+          <a href="{{ .RelPermalink }}">{{ i18n "slides_open_notes" }}</a>
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  </header>
+
   {{ block "main" . }}{{ end }}
 
   {{/* Load Reveal. */}}
-  <script src="{{ $cdn_url_reveal }}/dist/reveal.js" integrity="{{ $js.reveal.sri }}" crossorigin="anonymous"></script>
+  <script src="{{ $reveal.RelPermalink }}" integrity="{{ $reveal.Data.Integrity }}" crossorigin="anonymous"></script>
 
   {{/* Initialize slides. */}}
   {{ $params := dict "slides" $.Params.slides }}

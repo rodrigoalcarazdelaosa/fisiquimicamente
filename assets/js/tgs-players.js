@@ -1,7 +1,7 @@
 import {playerURL, integrity} from '@params';
 import {respectReducedMotion} from './player-motion';
 
-const deck = window.Reveal;
+const deck = typeof window.Reveal?.isPrintView === 'function' ? window.Reveal : undefined;
 const printView = deck?.isPrintView();
 
 function initPlayers() {

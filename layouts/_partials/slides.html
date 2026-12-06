@@ -1,6 +1,6 @@
 {{ $playerURL := partial "functions/script_url.html" hugo.Data.assets.js.lottiePlayer }}
 {{ $sections := slice }}
-<div class="reveal">
+<main class="slides-deck">
   <div class="slides">
     {{/* Loop over each page. */}}
     {{ range . }}
@@ -19,7 +19,7 @@
         {{ end }}
       {{ end }}
     {{ end }}
-    {{ $content = replaceRE `(?i)(<iframe\b[^>]*?\s)src(\s*=\s*["']https://(?:phet\.colorado\.edu/sims/|player\.vimeo\.com/video/))` `${1}data-slide-embed data-src${2}` $content }}
+    {{ $content = partial "functions/slides_media.html" $content }}
 
     {{/* Let `---` delimit slides. In Goldmark, that is `<hr>`. Alternatively, for Blackfriday, use `<hr />`. */}}
     {{ range (split $content "<hr>") }}
@@ -37,4 +37,4 @@
     {{ end }}
     {{ partial "functions/unique_content_ids.html" (delimit $sections "\n") }}
   </div>
-</div>
+</main>
