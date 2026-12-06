@@ -403,7 +403,8 @@ $$
 
 Causada per l'emissió d'**òxids de sofre i nitrogen** que, en contacte amb l'aigua, formen **àcid sulfúric** i **àcid nítric**, entre d'altres:
 
-<table>
+<div class="table-responsive" tabindex="0" role="group" aria-label="Reaccions que produeixen pluja àcida">
+<table class="table">
 <thead>
 <tr>
 <th style="text-align:center">Òxids de sofre (SO<sub>x</sub>)</th>
@@ -420,6 +421,7 @@ Causada per l'emissió d'**òxids de sofre i nitrogen** que, en contacte amb l'a
 </tr>
 </tbody>
 </table>
+</div>
 
 Es considera pluja àcida si $\mathrm{pH} < 5.5$. Els seus principals **efectes** són:
 

@@ -1,0 +1,33 @@
+{{- $responsive := ne .Page.Type "slides" -}}
+{{- $class := .Attributes.class | default "" -}}
+{{- if $responsive -}}
+  {{- $class = printf "table %s" $class | strings.TrimSpace -}}
+  <div class="table-responsive" tabindex="0" role="group" aria-label="{{ i18n "scrollable_table" }}">
+{{- end -}}
+<table
+  {{- with $class }} class="{{ . }}"{{ end -}}
+  {{- range $name, $value := .Attributes -}}
+    {{- if ne $name "class" }} {{ $name | safeHTMLAttr }}="{{ $value }}"{{ end -}}
+  {{- end -}}>
+  <thead>
+    {{- range .THead }}
+      <tr>
+        {{- range . }}
+          <th{{ with .Alignment }} style="text-align: {{ . | safeCSS }}"{{ end }}>{{ .Text }}</th>
+        {{- end }}
+      </tr>
+    {{- end }}
+  </thead>
+  {{- with .TBody }}
+    <tbody>
+      {{- range . }}
+        <tr>
+          {{- range . }}
+            <td{{ with .Alignment }} style="text-align: {{ . | safeCSS }}"{{ end }}>{{ .Text }}</td>
+          {{- end }}
+        </tr>
+      {{- end }}
+    </tbody>
+  {{- end }}
+</table>
+{{- if $responsive }}</div>{{ end }}

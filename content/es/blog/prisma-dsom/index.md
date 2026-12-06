@@ -64,7 +64,8 @@ Hablar de longitud de onda, a grandes rasgos, es como hablar de color. [Como vim
 
 Esto indica que el índice de refracción del vidrio debe ser ligeramente distinto para cada uno de los colores, es decir, de las longitudes de onda. Si fuera igual para todas, no habría dispersión y solo veríamos un rayo blanco dentro del prisma. Y así es.
 
-<table id="colores-resistencias">
+<div class="table-responsive" tabindex="0" role="group" aria-label="Índices de refracción del vidrio por color">
+<table id="colores-resistencias" class="table">
 <caption>Tabla que muestra el índice de refracción de un tipo de vidrio común (<a href="https://es.wikipedia.org/wiki/Vidrio_crown" target="_blank" rel="noopener"><em>crown</em></a>) dependiendo de la longitud de onda. El índice de refracción es mayor según la longitud de onda es menor (es decir, hacia el violeta), lo que hace que el violeta se desvíe más que el azul, el azul más que el amarillo, etc., dando lugar al patrón de colores característico del prisma. Adaptada de <a href="http://cs-fs-primero.blogspot.com/2015/06/refraccion-velocidad-de-la-luz-y.html" target="_blank" rel="noopener">http://cs-fs-primero.blogspot.com/2015/06/refraccion-velocidad-de-la-luz-y.html</a>.</caption>
 <thead>
 <tr>
@@ -106,6 +107,7 @@ Esto indica que el índice de refracción del vidrio debe ser ligeramente distin
 </tr>
 </tbody>
 </table>
+</div>
 
 Cuando la luz blanca llega al prisma, la parte roja se ve ligeramente menos desviada que la violeta, lo cual se ve tanto dentro como al salir del prisma. Newton entonces colocó un segundo prisma, invertido. Aquí tenemos que desmentir un bulo; no se recupera la luz blanca.
 

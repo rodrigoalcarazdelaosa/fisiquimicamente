@@ -212,7 +212,8 @@ También puedes aprender más sobre la **electricidad estática** con esta **sim
 <iframe src="https://phet.colorado.edu/sims/html/john-travoltage/latest/john-travoltage_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 #### Analogías y diferencias entre las fuerzas gravitatoria y eléctrica
-<table>
+<div class="table-responsive" tabindex="0" role="group" aria-label="Comparación entre las fuerzas gravitatoria y eléctrica">
+<table class="table">
 <thead>
 <tr>
 <th>Fuerza gravitatoria</th>
@@ -244,6 +245,7 @@ También puedes aprender más sobre la **electricidad estática** con esta **sim
 </tr>
 </tbody>
 </table>
+</div>
 
 ### Magnética
 Un **imán** es un material u objeto que produce un *campo magnético*, responsable de la **fuerza** de **atracción** o **repulsión** que ejerce sobre otros materiales, como el hierro (Fe).

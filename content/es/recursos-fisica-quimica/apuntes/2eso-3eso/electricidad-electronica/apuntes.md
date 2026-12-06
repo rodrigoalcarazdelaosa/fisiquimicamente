@@ -125,6 +125,7 @@ Elementos que **transforman** la **energía eléctrica** en otro tipo de energí
 {{< figure library="true" src="electricidad-electronica-2ESO-3ESO/resistencia-colores.svg" title="**Código** de **colores** para conocer el **valor** de una **resistencia**.<br> Adaptada de https://commons.wikimedia.org/wiki/File:Resistencia.svg" lightbox="false" width="100%" >}}
 
 Tomado de [aquí](https://en.wikipedia.org/wiki/Electronic_color_code#Color_band_system).
+<div class="table-responsive" tabindex="0" role="group" aria-label="Código de colores de las resistencias">
 <table id="colores-resistencias" class="table">
 <thead>
 <tr>
@@ -236,6 +237,7 @@ Tomado de [aquí](https://en.wikipedia.org/wiki/Electronic_color_code#Color_band
 </tr>
 </tbody>
 </table>
+</div>
 
 En la resistencia de la figura:
 
