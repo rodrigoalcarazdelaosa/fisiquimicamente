@@ -63,7 +63,13 @@
        {{- else if and .IsPage (in (slice "recursos-fisica-quimica" "presentaciones" "enlaces-interes" "blog") .Section) -}}
          {{- $section = .Type -}}
        {{- end -}}
-       {{- $index = $index | append (dict "objectID" .File.UniqueID "date" .Date.UTC.Unix "publishdate" .PublishDate "lastmod" .Lastmod.UTC.Unix "expirydate" .ExpiryDate.UTC.Unix "lang" .Lang "permalink" $permalink "relpermalink" $rel_permalink "title" $title "summary" (plainify $desc | htmlUnescape) "content" (partial "functions/plain_content.html" . | truncate 5000) "authors" $authors "kind" .Kind "type" .Type "section" $section "tags" .Params.Tags "categories" .Params.Categories) -}}
+       {{- $headings := slice -}}
+       {{- range .Fragments.HeadingsMap -}}
+         {{- with .Title | plainify | htmlUnescape | strings.TrimSpace -}}
+           {{- $headings = $headings | append . -}}
+         {{- end -}}
+       {{- end -}}
+       {{- $index = $index | append (dict "objectID" .File.UniqueID "date" .Date.UTC.Unix "publishdate" .PublishDate "lastmod" .Lastmod.UTC.Unix "expirydate" .ExpiryDate.UTC.Unix "lang" .Lang "permalink" $permalink "relpermalink" $rel_permalink "title" $title "headings" (uniq $headings) "summary" (plainify $desc | htmlUnescape) "content" (partial "functions/plain_content.html" .) "authors" $authors "kind" .Kind "type" .Type "section" $section "tags" .Params.Tags "categories" .Params.Categories) -}}
      {{ end }}
 
   {{- end -}}
