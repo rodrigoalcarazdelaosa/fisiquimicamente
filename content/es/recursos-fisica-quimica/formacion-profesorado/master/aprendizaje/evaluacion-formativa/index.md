@@ -1,5 +1,6 @@
 ---
 title: Evaluación formativa
+description: "Cómo aplicar la evaluación formativa en el aula al inicio, durante y al final del aprendizaje."
 url: "/recursos-fisica-quimica/formacion-profesorado/master/aprendizaje/evaluacion-formativa/"
 
 slides:

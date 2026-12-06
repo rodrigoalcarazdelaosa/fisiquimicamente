@@ -1,5 +1,6 @@
 ---
 title: Sistema periòdic
+translationKey: "/recursos-fisica-quimica/apuntes/4eso/sistema-periodico/slides"
 url: "/recursos-fisica-quimica/apunts/4eso/sistema-periodic/diapositives/"
 summary: "Sistema periòdic i configuració electrònica."
 

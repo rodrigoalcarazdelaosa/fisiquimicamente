@@ -1,5 +1,6 @@
 ---
 title: Fuentes curriculares
+description: "Fuentes sociocultural, psicopedagógica y epistemológica para el diseño del currículo."
 url: "/recursos-fisica-quimica/formacion-profesorado/master/curriculum/fuentes-curriculares/"
 
 slides:

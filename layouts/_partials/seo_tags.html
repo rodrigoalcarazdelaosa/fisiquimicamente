@@ -106,16 +106,6 @@
 {{ end }}
 {{ $title := partial "blox-core/functions/get_page_title" . }}
 
-{{/* Twitter metadata. */}}
-<meta property="twitter:card" content="{{ $twitter_card }}" />
-{{ with site.Params.marketing.seo.twitter }}
-  <meta property="twitter:site" content="@{{ . }}" />
-  <meta property="twitter:creator" content="@{{ . }}" />
-{{ end }}
-{{- with $og_image -}}
-  <meta property="twitter:image" content="{{ . }}" />
-{{- end -}}
-
 {{/* Open Graph metadata. */}}
 {{ $site_type := lower (site.Params.marketing.seo.site_type | default "Person") }}
 {{ $og_type := "website" }}
@@ -132,15 +122,10 @@
 {{ else }}
   {{ $og_type = "website" }}
 {{ end }}
-<meta property="og:type" content="{{ $og_type }}" />
-<meta property="og:site_name" content="{{ site.Title }}" />
-<meta property="og:url" content="{{ $canonical }}" />
-<meta property="og:title" content="{{ $title }}" />
-<meta property="og:description" content="{{ $desc }}" />
-{{- with $og_image -}}
-  <meta property="og:image" content="{{ . }}" />
-{{- end -}}
-<meta property="og:locale" content="{{ site.Language.Locale | default "en-us" }}" />
+{{ partial "social_tags.html" (dict
+  "card" $twitter_card "type" $og_type "url" $canonical
+  "title" $title "description" $desc "image" $og_image
+  "locale" (site.Language.Locale | default "en-us")) }}
 {{ if .IsPage }}
   {{ if not .PublishDate.IsZero }}
     <meta

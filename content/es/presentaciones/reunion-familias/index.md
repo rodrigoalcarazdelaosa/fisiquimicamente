@@ -1,5 +1,6 @@
 ---
 title: Reunión de familias
+description: "Presentación para las familias sobre el horario, la evaluación, las normas de convivencia y la participación en el centro."
 url: "/reunion-familias/"
 
 slides:

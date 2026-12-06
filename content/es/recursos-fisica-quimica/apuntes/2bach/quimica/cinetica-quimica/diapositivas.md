@@ -1,5 +1,6 @@
 ---
 title: Cinética química
+translationKey: "/recursos-fisica-quimica/apuntes/2bach/quimica/cinetica-quimica/slides"
 summary: "Velocidad de reacción. Ecuaciones cinéticas. Orden de reacción. Mecanismos de reacción."
 url: "/recursos-fisica-quimica/apuntes/2bach/quimica/cinetica-quimica/diapositivas/"
 

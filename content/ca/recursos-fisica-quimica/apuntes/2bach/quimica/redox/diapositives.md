@@ -1,5 +1,6 @@
 ---
 title: Rédox
+translationKey: "/recursos-fisica-quimica/apuntes/2bach/quimica/redox/slides"
 summary: "Equilibri redox. Ajust redox. Piles galvàniques. Electròlisi."
 url: "/recursos-fisica-quimica/apunts/2batx/quimica/redox/diapositives/"
 

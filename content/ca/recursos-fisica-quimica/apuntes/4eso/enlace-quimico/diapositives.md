@@ -1,5 +1,6 @@
 ---
 title: Enllaç químic
+translationKey: "/recursos-fisica-quimica/apuntes/4eso/enlace-quimico/slides"
 url: "/recursos-fisica-quimica/apunts/4eso/enllac-quimic/diapositives/"
 summary: "Enllaç iònic, covalent i metàl·lic. Forces intermoleculars."
 

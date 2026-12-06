@@ -1,5 +1,6 @@
 ---
 title: Àcid-base
+translationKey: "/recursos-fisica-quimica/apuntes/2bach/quimica/acido-base/slides"
 url: "/recursos-fisica-quimica/apunts/2batx/quimica/acid-base/diapositives/"
 summary: "Teories àcid-base. Força relativa dels àcids i bases. Equilibri iònic de l'aigua. Concepte de pH. Volumetries de neutralització àcid-base. Indicadors àcid-base. Hidròlisi de sals. Dissolucions reguladores. Àcids i bases rellevants."
 

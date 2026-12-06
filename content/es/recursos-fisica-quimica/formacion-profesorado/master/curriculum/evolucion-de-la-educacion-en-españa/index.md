@@ -1,5 +1,6 @@
 ---
 title: Evolución de la Educación en España
+description: "Recorrido por las leyes educativas españolas, desde la Ley Moyano de 1857 hasta la LOMLOE."
 url: "/recursos-fisica-quimica/formacion-profesorado/master/curriculum/evolucion-de-la-educacion-en-espa\u00f1a/"
 
 slides:

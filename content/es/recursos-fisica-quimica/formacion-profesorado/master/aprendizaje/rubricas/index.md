@@ -1,5 +1,6 @@
 ---
 title: Rúbricas
+description: "Cómo elaborar rúbricas globales y analíticas, con ejemplos y herramientas digitales para la evaluación."
 url: "/recursos-fisica-quimica/formacion-profesorado/master/aprendizaje/rubricas/"
 
 slides:

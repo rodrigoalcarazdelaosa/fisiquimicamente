@@ -1,5 +1,6 @@
 ---
 title: Forces
+translationKey: "/recursos-fisica-quimica/apuntes/4eso/fuerzas/slides"
 url: "/recursos-fisica-quimica/apunts/4eso/forces/diapositives/"
 summary: "Lleis de Newton i forces d'especial interès."
 
