@@ -1,5 +1,6 @@
 ---
 title: PISA
+description: "Qué evalúa PISA, cómo se estructura la prueba y qué dimensiones abarca la competencia científica."
 url: "/recursos-fisica-quimica/formacion-profesorado/master/curriculum/pisa/"
 
 slides:

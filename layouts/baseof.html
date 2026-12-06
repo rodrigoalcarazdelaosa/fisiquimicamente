@@ -4,7 +4,7 @@
 {{- $language_code := site.Language.Locale | default "en-us" -}}
 <html lang="{{$language_code}}"{{ if site.Params.seasonal.christmas }} class="seasonal-christmas"{{ end }} {{ if eq site.Language.Direction "rtl" }}dir="rtl"{{end}}{{ if not (and site.Params.appearance.theme_day site.Params.appearance.theme_night) }} data-theme="{{ if site.Params.appearance.theme_day }}light{{ else }}dark{{ end }}"{{ end }}>
 
-{{ partial "site_head" . }}
+{{ block "head" . }}{{ partial "site_head" (dict "page" .) }}{{ end }}
 
 {{ $show_navbar := ((site.Params.header.navbar.enable | default true) | and (ne .Params.header.navbar.enable false)) | or .Params.header.navbar.enable }}
 {{- $highlight_active_link := site.Params.header.navbar.highlight_active_link | default true -}}

@@ -434,7 +434,8 @@ $$
 
 Causada por la emisión de **óxidos de azufre y nitrógeno** que, en contacto con el agua, forman **ácido sulfúrico** y **ácido nítrico**, entre otros:
 
-<table>
+<div class="table-responsive" tabindex="0" role="group" aria-label="Reacciones que producen lluvia ácida">
+<table class="table">
 <thead>
 <tr>
 <th style="text-align:center">Óxidos de azufre (SO<sub>x</sub>)</th>
@@ -451,6 +452,7 @@ Causada por la emisión de **óxidos de azufre y nitrógeno** que, en contacto c
 </tr>
 </tbody>
 </table>
+</div>
 
 Se considera lluvia ácida si $\mathrm{pH} < 5.5$. Sus principales **efectos** son:
 

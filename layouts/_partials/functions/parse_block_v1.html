@@ -88,8 +88,12 @@
   {{ $style = print $style . }}
 {{ end }}
 
-{{/* Fix Hugo's ContentBaseName returning wrong file base name when page section is within a bundle. */}}
-{{ $hash_id := replace $block.File.ContentBaseName "index" (path.Base .File.Dir) }}
+{{ $hash_id := $block.File.ContentBaseName }}
+{{ if eq $hash_id "index" }}
+  {{ with $block.File.Dir }}
+    {{ $hash_id = path.Base . }}
+  {{ end }}
+{{ end }}
 
 {{ $widget_args := dict "wcPage" $page "wcBlock" $block "wcIdentifier" $hash_id }}
 {{ $css_classes := $block.Params.design.css_class | default $block.Params.advanced.css_class | default "" }}

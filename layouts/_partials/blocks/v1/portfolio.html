@@ -93,7 +93,7 @@
     {{ $query = where $query "Params.tags" "intersect" . }}
   {{ end }}
   {{ with $block.Params.content.filters.exclude_tags }}
-    {{ $query = $query | symdiff (where site.Pages "Params.tags" "intersect" .) }}
+    {{ $query = $query | complement (where $query "Params.tags" "intersect" .) }}
   {{ end }}
   {{ with ($block.Params.content.filters.kinds | default (slice "page")) }}
     {{ $query = where $query "Kind" "in" . }}

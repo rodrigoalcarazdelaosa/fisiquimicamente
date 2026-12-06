@@ -1,5 +1,6 @@
 ---
 title: Sistema periódico
+translationKey: "/recursos-fisica-quimica/apuntes/2bach/quimica/sistema-periodico/slides"
 summary: "Tabla periódica y configuración electrónica. Propiedades periódicas."
 url: "/recursos-fisica-quimica/apuntes/2bach/quimica/sistema-periodico/diapositivas/"
 

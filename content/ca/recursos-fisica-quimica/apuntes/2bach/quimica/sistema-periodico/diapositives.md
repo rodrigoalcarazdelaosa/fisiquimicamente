@@ -1,5 +1,6 @@
 ---
 title: Sistema periòdic
+translationKey: "/recursos-fisica-quimica/apuntes/2bach/quimica/sistema-periodico/slides"
 summary: "Taula periòdica i configuració electrònica. Propietats periòdiques."
 url: "/recursos-fisica-quimica/apunts/2batx/quimica/sistema-periodic/diapositives/"
 

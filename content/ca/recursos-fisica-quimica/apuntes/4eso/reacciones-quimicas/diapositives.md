@@ -1,5 +1,6 @@
 ---
 title: Reaccions químiques
+translationKey: "/recursos-fisica-quimica/apuntes/4eso/reacciones-quimicas/slides"
 url: "/recursos-fisica-quimica/apunts/4eso/reaccions-quimiques/diapositives/"
 summary: "Ajust d'equacions químiques, càlculs massa-massa i càlculs massa-volum."
 

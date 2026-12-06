@@ -1,5 +1,6 @@
 ---
 title: Simulaciones
+description: "Orientaciones para usar simulaciones en Física y Química, con ejemplos de herramientas y situaciones problema."
 url: "/recursos-fisica-quimica/formacion-profesorado/master/proyectos/simulaciones/"
 
 slides:

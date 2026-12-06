@@ -1,5 +1,6 @@
 ---
 title: Evocación
+description: "Estrategias para practicar la evocación, desde cuestionarios y tarjetas hasta mapas conceptuales y autoexplicaciones."
 url: "/recursos-fisica-quimica/formacion-profesorado/master/aprendizaje/evocacion/"
 
 slides:

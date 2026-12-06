@@ -1,5 +1,6 @@
 ---
 title: Enllaç químic
+translationKey: "/recursos-fisica-quimica/apuntes/2bach/quimica/enlace-quimico/slides"
 summary: "Enllaç iònic, covalent i metàl·lic. Geometria molecular. Forces intermoleculars."
 url: "/recursos-fisica-quimica/apunts/2batx/quimica/enllac-quimic/diapositives"
 type: slides

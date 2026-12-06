@@ -1,3 +1,5 @@
+{{ $pager := .pager }}
+{{ with .page }}
 {{ $scr := .Scratch }}
 <head>
   <meta charset="utf-8" />
@@ -17,7 +19,7 @@
   {{ partial "site_styles.html" . }}
 
   {{/* Load SEO module */}}
-  {{ partial "blox_seo" . }}
+  {{ partial "blox_seo" (dict "page" . "pager" $pager) }}
 
   {{/* RSS Feed */}}
   {{ with .OutputFormats.Get "RSS" }}
@@ -34,3 +36,4 @@
   {{ end }}
   {{ partial "blox-core/functions/get_hook" (dict "hook" "head-end" "context" .) }}
 </head>
+{{ end }}

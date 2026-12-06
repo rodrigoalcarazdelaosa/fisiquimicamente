@@ -1,5 +1,6 @@
 ---
 title: Uso educativo de la Inteligencia Artificial Generativa (IAG)
+description: "Usos de la inteligencia artificial generativa en el aula, sus limitaciones y orientaciones para diseñar instrucciones y adaptar la evaluación."
 url: "/recursos-fisica-quimica/formacion-profesorado/master/proyectos/iag/"
 
 slides:

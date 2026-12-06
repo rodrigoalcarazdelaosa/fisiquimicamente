@@ -53,16 +53,8 @@ function prepareContent() {
   document.querySelectorAll('#TableOfContents li').forEach(item => item.classList.add('nav-item'));
   document.querySelectorAll('#TableOfContents li a').forEach(link => link.classList.add('nav-link'));
   document.querySelectorAll('input[type="checkbox"][disabled]').forEach(input => input.closest('ul')?.classList.add('task-list'));
-  for (const table of document.querySelectorAll('table')) {
-    table.classList.add('table');
-    if (!table.closest('.article-style') || table.parentElement.classList.contains('table-responsive')) continue;
-    const wrapper = document.createElement('div');
-    wrapper.className = 'table-responsive';
-    table.before(wrapper);
-    wrapper.append(table);
-  }
-
   for (const code of document.querySelectorAll('pre > code')) {
+    if (code.closest('.lntd')?.querySelector('.lnt')) continue;
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'btn btn-primary btn-copy-code';
@@ -87,7 +79,7 @@ function prepareContent() {
         console.error('Copy failed', error);
       }
     });
-    (code.closest('table') || code.closest('.highlight') || code.parentElement).append(button);
+    (code.closest('.highlight') || code.parentElement).append(button);
   }
 }
 

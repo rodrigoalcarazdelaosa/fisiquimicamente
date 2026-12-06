@@ -1,0 +1,22 @@
+{{- $title := printf "%s · %s" .Title (i18n "slides_meta_label") -}}
+{{- $description := .Description | default .RawSummary | default $title | plainify | strings.TrimSpace -}}
+{{- $imageName := index (dict "en" "sharing-en.png" "ca" "sharing-ca.png") site.Language.Lang | default "sharing.png" -}}
+{{- $image := resources.Get (path.Join "media" $imageName) -}}
+{{- $locale := index (dict "es" "es_ES" "ca" "ca_ES" "en" "en_US") site.Language.Lang -}}
+
+<title>{{ $title }} | {{ site.Title }}</title>
+<meta name="description" content="{{ $description }}" />
+<link rel="canonical" href="{{ .Permalink }}" />
+{{ if .IsTranslated }}
+  {{ range .AllTranslations }}
+    <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}" />
+  {{ end }}
+{{ end }}
+{{ if .Params.private }}
+  <meta name="robots" content="noindex" />
+{{ end }}
+
+{{ partial "social_tags.html" (dict
+  "card" "summary_large_image" "type" "website" "url" .Permalink
+  "title" $title "description" $description
+  "image" (absURL $image.RelPermalink) "locale" $locale) }}

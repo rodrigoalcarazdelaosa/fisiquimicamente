@@ -1,3 +1,7 @@
+{{- define "head" -}}
+  {{ partial "site_head" (dict "page" . "pager" (.Paginate .Data.Pages)) }}
+{{- end -}}
+
 {{- define "main" -}}
 
 {{/* List of all authors. */}}
@@ -10,7 +14,7 @@
   {{ end }}
 
   <ul>
-    {{ $paginator := .Paginate .Data.Pages }}
+    {{ $paginator := .Paginator }}
     {{ range $k, $v := $paginator.Pages }}
       {{ $name := $v.Title }}
       <li><a href="{{$v.Permalink}}">{{$name}}</a></li>

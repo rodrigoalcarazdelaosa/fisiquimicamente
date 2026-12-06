@@ -1,5 +1,6 @@
 ---
 title: Models atòmics
+translationKey: "/recursos-fisica-quimica/apuntes/4eso/modelos-atomicos/slides"
 url: "/recursos-fisica-quimica/apunts/4eso/models-atomics/diapositives/"
 summary: "Models de Thomson, Rutherford i Bohr."
 

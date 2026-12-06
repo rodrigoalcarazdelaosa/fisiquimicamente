@@ -1,5 +1,6 @@
 ---
 title: Física y Química en la LOMLOE
+description: "Competencias específicas, criterios de evaluación y saberes básicos de Física y Química en ESO y Bachillerato."
 url: "/recursos-fisica-quimica/formacion-profesorado/master/curriculum/fisica-y-quimica-en-la-lomloe/"
 
 slides:

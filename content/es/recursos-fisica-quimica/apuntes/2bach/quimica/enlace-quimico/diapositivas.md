@@ -1,5 +1,6 @@
 ---
 title: Enlace químico
+translationKey: "/recursos-fisica-quimica/apuntes/2bach/quimica/enlace-quimico/slides"
 summary: "Enlace iónico, covalente y metálico. Geometría molecular. Fuerzas intermoleculares."
 type: slides
 slide_resources:

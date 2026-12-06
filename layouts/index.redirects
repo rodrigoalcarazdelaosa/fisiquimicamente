@@ -2,6 +2,7 @@
 # Automatically generated
 # Documentation: https://developers.cloudflare.com/pages/configuration/redirects/
 {{- /* Match the former listing, its pagination, and its feed without redirecting attachments. */ -}}
+{{- $rules := newScratch -}}
 {{- $homeFeed := .OutputFormats.Get "RSS" -}}
 {{- range $slug, $section := index hugo.Data.legacy_sections site.Language.Lang -}}
   {{- $root := printf "/%s" $slug -}}
@@ -12,17 +13,64 @@
     {{- end -}}
   {{- end -}}
   {{- range $paths -}}
-    {{- printf "\n%s %s 301\n%s/ %s 301\n%s/index.html %s 301" . $section.target . $section.target . $section.target -}}
+    {{- range slice . (printf "%s/" .) (printf "%s/index.html" .) -}}
+      {{- $rules.Set . $section.target -}}
+      {{- printf "\n%s %s 301" . $section.target -}}
+    {{- end -}}
   {{- end -}}
   {{- with $homeFeed -}}
-    {{- printf "\n%s/index.xml %s 301" $root .RelPermalink -}}
+    {{- $source := printf "%s/index.xml" $root -}}
+    {{- $rules.Set $source .RelPermalink -}}
+    {{- printf "\n%s %s 301" $source .RelPermalink -}}
   {{- end -}}
 {{- end -}}
-{{- /* Note: code purposely un-indented to preserve required spacing in output. */ -}}
-{{- range hugo.Sites -}}
-{{- range $page := where .Pages ".Aliases" "!=" nil -}}
-{{- range $page.Aliases }}
-{{ .|relLangURL }} {{ $page.RelPermalink -}}
-{{- end }}
+
+{{- $aliasedPages := slice -}}
+{{- range site.Pages -}}
+  {{- if .Aliases -}}
+    {{- $aliasedPages = $aliasedPages | append . -}}
+  {{- end -}}
 {{- end -}}
+{{- with $aliasedPages -}}
+  {{- $canonical := newScratch -}}
+  {{- range site.Pages -}}
+    {{- with .OutputFormats.Get "HTML" -}}
+      {{- $key := .RelPermalink | strings.TrimSuffix "/index.html" | strings.TrimSuffix "/" -}}
+      {{- $canonical.Set $key .RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- /* Hugo prefixes aliases with the content language even when each host serves its own root. */ -}}
+  {{- $prefix := printf "^/%s(?:/|$)" site.Language.Lang -}}
+  {{- range $page := . -}}
+    {{- with $page.OutputFormats.Get "HTML" -}}
+      {{- $target := .RelPermalink -}}
+      {{- range $page.Aliases -}}
+        {{- $source := replaceRE $prefix "/" . -}}
+        {{- $key := $source | strings.TrimSuffix "/index.html" | strings.TrimSuffix "/" -}}
+        {{- if findRE `\s` $source -}}
+          {{- errorf "Alias %q for %s contains whitespace" $source $target -}}
+        {{- else if $canonical.Get $key -}}
+          {{- errorf "Alias %q for %s conflicts with published page %s" $source $target ($canonical.Get $key) -}}
+        {{- else -}}
+          {{- $paths := slice $source -}}
+          {{- if or (hasSuffix $source "/index.html") (not (findRE `\.html?$` $source)) -}}
+            {{- $paths = slice $key (printf "%s/" $key) (printf "%s/index.html" $key) -}}
+          {{- end -}}
+          {{- range $path := $paths -}}
+            {{- with $rules.Get $path -}}
+              {{- if ne . $target -}}
+                {{- errorf "Alias %q for %s conflicts with redirect to %s" $path $target . -}}
+              {{- end -}}
+            {{- else -}}
+              {{- $rules.Set $path $target -}}
+              {{- printf "\n%s %s 301" $path $target -}}
+            {{- end -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- else -}}
+      {{- errorf "Cannot emit aliases for %s without an HTML output" $page -}}
+    {{- end -}}
+  {{- end -}}
 {{- end -}}

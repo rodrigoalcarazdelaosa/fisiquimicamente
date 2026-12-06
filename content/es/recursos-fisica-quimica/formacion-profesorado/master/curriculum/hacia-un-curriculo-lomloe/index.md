@@ -1,5 +1,6 @@
 ---
 title: Hacia un currículo LOMLOE
+description: "Orientaciones para implantar el currículo LOMLOE en el centro, con el perfil de salida y la programación didáctica."
 url: "/recursos-fisica-quimica/formacion-profesorado/master/curriculum/hacia-un-curriculo-lomloe/"
 
 slides:

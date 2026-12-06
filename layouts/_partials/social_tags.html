@@ -1,0 +1,18 @@
+<meta property="twitter:card" content="{{ .card }}" />
+{{ with site.Params.marketing.seo.twitter }}
+  <meta property="twitter:site" content="@{{ . }}" />
+  <meta property="twitter:creator" content="@{{ . }}" />
+{{ end }}
+{{ with .image }}
+  <meta property="twitter:image" content="{{ . }}" />
+{{ end }}
+
+<meta property="og:type" content="{{ .type }}" />
+<meta property="og:site_name" content="{{ site.Title }}" />
+<meta property="og:url" content="{{ .url }}" />
+<meta property="og:title" content="{{ .title }}" />
+<meta property="og:description" content="{{ .description }}" />
+{{ with .image }}
+  <meta property="og:image" content="{{ . }}" />
+{{ end }}
+<meta property="og:locale" content="{{ .locale }}" />

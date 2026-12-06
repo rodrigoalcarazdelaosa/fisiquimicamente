@@ -1,5 +1,6 @@
 ---
 title: Estructura de la materia
+translationKey: "/recursos-fisica-quimica/apuntes/2bach/quimica/estructura-materia/slides"
 summary: "Mecánica cuántica, orbitales atómicos, estructura electrónica y partículas subatómicas."
 url: "/recursos-fisica-quimica/apuntes/2bach/quimica/estructura-materia/diapositivas/"
 

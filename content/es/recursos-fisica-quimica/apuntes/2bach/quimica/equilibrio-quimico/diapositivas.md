@@ -1,5 +1,6 @@
 ---
 title: Equilibrio químico
+translationKey: "/recursos-fisica-quimica/apuntes/2bach/quimica/equilibrio-quimico/slides"
 summary: "Ley de acción de masas. Constante de equilibrio. Principio de Le Chatelier. Equilibrios heterogéneos."
 url: "/recursos-fisica-quimica/apuntes/2bach/quimica/equilibrio-quimico/diapositivas/"
 

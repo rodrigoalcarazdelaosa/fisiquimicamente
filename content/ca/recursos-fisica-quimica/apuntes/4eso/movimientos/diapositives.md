@@ -1,5 +1,6 @@
 ---
 title: Moviments
+translationKey: "/recursos-fisica-quimica/apuntes/4eso/movimientos/slides"
 url: "/recursos-fisica-quimica/apunts/4eso/moviments/diapositives/"
 summary: "MRU, MRUA i MCU."
 

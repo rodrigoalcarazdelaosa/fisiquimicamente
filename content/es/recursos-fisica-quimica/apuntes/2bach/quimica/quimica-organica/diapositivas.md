@@ -1,5 +1,6 @@
 ---
 title: Química orgánica
+translationKey: "/recursos-fisica-quimica/apuntes/2bach/quimica/quimica-organica/slides"
 summary: "Isomería, reactividad y polímeros."
 url: "/recursos-fisica-quimica/apuntes/2bach/quimica/quimica-organica/diapositivas/"
 

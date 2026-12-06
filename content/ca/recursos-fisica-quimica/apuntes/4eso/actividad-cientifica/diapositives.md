@@ -1,5 +1,6 @@
 ---
 title: L'activitat científica
+translationKey: "/recursos-fisica-quimica/apuntes/4eso/actividad-cientifica/slides"
 url: "/recursos-fisica-quimica/apunts/4eso/activitat-cientifica/diapositives/"
 summary: "La investigació científica. Magnituds escalars i vectorials. Anàlisi dimensional. Errors en la mesura. Expressió de resultats."
 

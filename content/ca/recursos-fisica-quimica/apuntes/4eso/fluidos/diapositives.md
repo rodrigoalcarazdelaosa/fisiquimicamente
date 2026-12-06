@@ -1,5 +1,6 @@
 ---
 title: Fluids
+translationKey: "/recursos-fisica-quimica/apuntes/4eso/fluidos/slides"
 url: "/recursos-fisica-quimica/apunts/4eso/fluids/diapositives/"
 summary: "Concepte de pressió, principis de la hidrostàtica i física de l'atmosfera."
 

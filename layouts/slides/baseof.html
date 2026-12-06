@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" type="image/png" href="{{(partial "blox-core/functions/get_icon" 192).RelPermalink}}">
   {{ partial "components/favicon.html" . }}
 
-  <link rel="canonical" href="{{ .Permalink }}">
+  {{ partial "slides_seo.html" . }}
 
   {{- range $name, $source := .Params.slide_resources }}
     {{- with $.Parent.Resources.Get $source }}
@@ -29,8 +29,6 @@
       {{- errorf "%s: missing slide resource %q" $.File.Path $source }}
     {{- end }}
   {{- end }}
-
-  <title>{{ .Title }} | {{ site.Title }}</title>
 
   {{/* Load Reveal CSS */}}
   {{ $reveal_style := resources.Get $js.reveal.css_path | fingerprint "sha384" }}

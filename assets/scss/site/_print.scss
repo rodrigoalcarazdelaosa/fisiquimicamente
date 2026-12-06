@@ -40,6 +40,10 @@
 
   .badge { border: 1px solid nord.$nord0; }
 
+  .table-responsive { overflow: visible; }
+
+  .table-responsive > .table { overflow-wrap: anywhere; }
+
   .table td, .table th {
     background-color: nord.$surface-light !important;
   }
