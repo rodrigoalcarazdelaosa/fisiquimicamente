@@ -2,9 +2,9 @@
  * GLOBAL STYLES
  *********************************************/
 :root {
-  --r-background-color: #eceff4;
-  --r-main-color: #2e3440;
-  --r-heading-color: #2e3440;
+  --r-background-color: #fff;
+  --r-main-color: #000;
+  --r-heading-color: #000;
   --r-link-color: #5e81ac;
   --r-link-color-dark: #4c566a;
   --r-link-color-hover: #bf616a;
@@ -15,13 +15,13 @@
 }
 
 body {
-  background: #eceff4;
-  background-color: #eceff4;
+  background: var(--r-background-color);
+  background-color: var(--r-background-color);
 }
 
 .reveal {
   font-family: "EB Garamond", serif;
-  color: #2e3440;
+  color: var(--r-main-color);
 }
 
 ::selection {
@@ -43,7 +43,7 @@ body {
 .reveal h4,
 .reveal h5,
 .reveal h6 {
-  color: #2e3440;
+  color: var(--r-heading-color);
   font-family: "Cabin Sketch", sans-serif;
   text-transform: none;
 }
@@ -64,7 +64,7 @@ body {
 }
 
 .reveal table > thead > tr > th {
-  color: #2e3440;
+  color: var(--r-main-color);
 }
 
 .reveal table th,
