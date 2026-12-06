@@ -1,12 +1,10 @@
 {{ $_hugo_config := `{ "version": 1 }` }}
-{{ if .Page.Params.quizdown_loading }}
-<div class="quizdown" data-quizdown-pending>
-  <div class="quizdown-source">
-  {{ .Inner }}
+<div class="quizdown-block">
+  <div class="quizdown" tabindex="-1" data-quizdown-pending>
+    <div class="quizdown-source">
+    {{ .Inner }}
+    </div>
   </div>
+  <p class="quizdown-status mb-0" role="status"></p>
+  <button type="button" class="quizdown-retry btn btn-primary mt-2" hidden></button>
 </div>
-{{ else }}
-<div class='quizdown'>
-  {{ .Inner }}
-</div>
-{{ end }}

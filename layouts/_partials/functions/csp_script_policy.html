@@ -1,8 +1,7 @@
 {{- $theme := resources.Get "js/theme-init.js" | js.Build (dict "minify" hugo.IsProduction) | fingerprint "sha256" -}}
 {{- $tutor := resources.FromString "js/tutor-math-importmap.json" (partial "functions/tutor_math_importmap.html" .) | fingerprint "sha256" -}}
-{{- $quiz := resources.FromString "js/quizdown-inline-init.js" (partial "functions/quizdown_inline_init.html" .) | fingerprint "sha256" -}}
 {{- $sources := slice "'self'" "'wasm-unsafe-eval'" -}}
-{{- range slice $theme $tutor $quiz -}}
+{{- range slice $theme $tutor -}}
   {{- $sources = $sources | append (printf "'%s'" .Data.Integrity) -}}
 {{- end -}}
 
