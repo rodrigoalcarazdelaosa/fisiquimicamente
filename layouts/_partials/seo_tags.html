@@ -1,3 +1,5 @@
+{{ $pager := .pager }}
+{{ with .page }}
 {{ $scr := .Scratch }}
 
 {{/* Request search engines not to index private pages. */}}
@@ -38,12 +40,18 @@
 {{ end }}
 <meta name="description" content="{{ $desc | plainify }}" />
 
-{{/* Get all URL variations for the page. */}}
-{{ range .Translations }}
+{{ $canonical := .Permalink }}
+{{ $isPaginated := and $pager (gt $pager.PageNumber 1) }}
+{{ if $isPaginated }}
+  {{ $canonical = absURL $pager.URL }}
+{{ else }}
+  {{/* The collection's translations describe its entry page only. */}}
+  {{ range .Translations }}
   <link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}" />
+  {{ end }}
+  <link rel="alternate" hreflang="{{ site.Language.Locale | default "en-us" }}" href="{{ $canonical }}" />
 {{ end }}
-<link rel="alternate" hreflang="{{ site.Language.Locale | default "en-us" }}" href="{{ .Permalink }}" />
-<link rel="canonical" href="{{ .Permalink }}" />
+<link rel="canonical" href="{{ $canonical }}" />
 
 {{/* Progressive Web App (PWA) Manifest */}}
 {{ with site.Home.OutputFormats.Get "WebAppManifest" }}
@@ -126,7 +134,7 @@
 {{ end }}
 <meta property="og:type" content="{{ $og_type }}" />
 <meta property="og:site_name" content="{{ site.Title }}" />
-<meta property="og:url" content="{{ .Permalink }}" />
+<meta property="og:url" content="{{ $canonical }}" />
 <meta property="og:title" content="{{ $title }}" />
 <meta property="og:description" content="{{ $desc }}" />
 {{- with $og_image -}}
@@ -153,3 +161,4 @@
 
 {{/* JSONLD page metadata. */}}
 {{ partial "jsonld/main" (dict "page" . "summary" $desc) }}
+{{ end }}

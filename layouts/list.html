@@ -1,3 +1,7 @@
+{{- define "head" -}}
+  {{ partial "site_head" (dict "page" . "pager" (.Paginate .Pages)) }}
+{{- end -}}
+
 {{- define "main" -}}
 
 {{ partial "page_header.html" . }}
@@ -12,7 +16,7 @@
     {{ partial "functions/render_view" (dict "page" $ "item" . "view" (printf "%s-start" $.Params.view) "index" 0) }}
   {{ end }}
 
-  {{ $paginator := .Paginate .Pages }}
+  {{ $paginator := .Paginator }}
   {{ range $index, $post := $paginator.Pages }}
     {{ partial "functions/render_view" (dict "page" $ "item" . "view" ($.Params.view | default "compact") "index" $index) }}
   {{end}}
