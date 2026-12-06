@@ -6,6 +6,14 @@ $font-body: null !default;
 $font-heading: null !default;
 $font-nav: null !default;
 $font-mono: null !default;
+
+@function serif-stack($family) {
+  @if $family == "EB Garamond" {
+    @return var(--eb-garamond-stack, "EB Garamond", serif);
+  }
+  @return $family, serif;
+}
+
 $primary: null !default;
 $link: null !default;
 $link-hover: null !default;

@@ -7,7 +7,7 @@
  **************************************************/
 
 html {
-  font-family: theme.$font-body, serif;
+  font-family: theme.serif-stack(theme.$font-body);
   font-size: #{theme.$font-size-small}px;
   color: rgba(nord.$nord0, 0.8);
   line-height: 1.65;
@@ -49,15 +49,6 @@ body.no-navbar {
   display: grid;
   grid-template-rows: auto 1fr auto;
   grid-template-columns: 100%;
-}
-
-.page-header,
-.page-footer {
-  flex-shrink: 0;
-}
-
-.page-body {
-  flex-grow: 1;
 }
 
 // UTILITIES

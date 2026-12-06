@@ -26,7 +26,7 @@ body {
 }
 
 .reveal {
-  font-family: "EB Garamond", serif;
+  font-family: var(--eb-garamond-stack, "EB Garamond", serif);
   color: var(--r-main-color);
 }
 
@@ -221,7 +221,7 @@ body {
   max-inline-size: 64rem;
   margin-inline: auto;
   padding-inline: 1rem;
-  font-family: "EB Garamond", serif;
+  font-family: var(--eb-garamond-stack, "EB Garamond", serif);
   color: var(--r-main-color);
   line-height: 1.5;
   overflow-wrap: anywhere;

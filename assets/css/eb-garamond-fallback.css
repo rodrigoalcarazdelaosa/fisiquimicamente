@@ -1,0 +1,48 @@
+/* Match EB Garamond's line metrics and average advances in ES, EN and CA. */
+@font-face {
+  font-family: "EB Garamond Fallback";
+  src: local("Times New Roman"), local("Liberation Serif");
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 93.8%;
+  ascent-override: 107.36%;
+  descent-override: 31.77%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "EB Garamond Fallback";
+  src: local("Times New Roman Bold"), local("Liberation Serif Bold");
+  font-style: normal;
+  font-weight: 700;
+  size-adjust: 96.82%;
+  ascent-override: 104%;
+  descent-override: 30.78%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "EB Garamond Fallback";
+  src: local("Times New Roman Italic"), local("Liberation Serif Italic");
+  font-style: italic;
+  font-weight: 400;
+  size-adjust: 91.81%;
+  ascent-override: 109.69%;
+  descent-override: 32.46%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "EB Garamond Fallback";
+  src: local("Times New Roman Bold Italic"), local("Liberation Serif Bold Italic");
+  font-style: italic;
+  font-weight: 700;
+  size-adjust: 102.34%;
+  ascent-override: 98.4%;
+  descent-override: 29.12%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --eb-garamond-stack: "EB Garamond", "EB Garamond Fallback", serif;
+}
