@@ -21,6 +21,12 @@ const printView = query.get('view') === 'print' || query.has('print-pdf');
 function prepareMedia() {
   for (const frame of presentation.querySelectorAll('iframe[data-slide-embed]')) {
     if (printView) {
+      // Videos in the PDF use links instead of depending on an embedded player.
+      if (frame.dataset.src.startsWith('https://player.vimeo.com/')) {
+        frame.removeAttribute('data-src');
+        continue;
+      }
+
       frame.loading = 'eager';
       frame.src = frame.dataset.src;
       frame.removeAttribute('data-src');
@@ -35,6 +41,50 @@ function prepareMedia() {
       frame.removeEventListener('load', keepLoaded);
     }
     frame.addEventListener('load', keepLoaded);
+  }
+}
+
+function fitPrintSlides() {
+  for (const slide of presentation.querySelectorAll('.pdf-page > section')) {
+    const pageHeight = slide.parentElement.clientHeight;
+    const {offsetWidth, offsetTop, scrollWidth, scrollHeight} = slide;
+    if (scrollWidth <= offsetWidth && offsetTop + scrollHeight <= pageHeight) {
+      slide.style.removeProperty('--print-slide-scale');
+      slide.style.removeProperty('--print-slide-offset');
+      continue;
+    }
+
+    // Measure the unscaled content, including anything that loaded after Reveal's first layout.
+    const scale = Math.min(1, offsetWidth / scrollWidth, pageHeight / scrollHeight);
+    const left = (offsetWidth - scrollWidth * scale) / 2;
+    const top = (pageHeight - scrollHeight * scale) / 2 - offsetTop;
+    slide.style.setProperty('--print-slide-scale', scale);
+    slide.style.setProperty('--print-slide-offset', `${left}px ${top}px`);
+  }
+}
+
+function omitEmptyFragmentPages() {
+  for (const slide of presentation.querySelectorAll('.pdf-page > section:has(.fragment)')) {
+    const page = slide.parentElement;
+    const next = page.nextElementSibling?.querySelector(':scope > section');
+    // Reveal puts each fragment step directly after the initial state of the same slide.
+    if (!next?.querySelector('.current-fragment') || next.textContent !== slide.textContent) continue;
+    if (slide.querySelector('.fragment.visible') ||
+        page.querySelector('.speaker-notes-pdf, .slide-background-content[style], .slide-background-content > *')) continue;
+    if (Object.keys(slide.dataset).some(key => key.startsWith('background'))) continue;
+
+    const fragments = [...slide.querySelectorAll('.fragment')];
+    if (fragments.some(fragment => {
+      const {visibility, opacity} = getComputedStyle(fragment);
+      return visibility === 'visible' && opacity !== '0';
+    })) continue;
+
+    const remainder = slide.cloneNode(true);
+    remainder.querySelectorAll('.fragment').forEach(fragment => fragment.remove());
+    const decoration = remainder.querySelector('[class], [style], :not(h1, h2, h3, h4, h5, h6, p, div, span, ul, ol, li, dl, dt, dd)');
+    if (!remainder.textContent.trim() && !decoration) {
+      page.remove();
+    }
   }
 }
 
@@ -87,6 +137,14 @@ async function initializePresentation() {
   readingHeader.hidden = true;
   prepareMedia();
   try {
+    if (printView) {
+      options.pdfMaxPagesPerSlide ??= 1;
+      deck.on('pdf-ready', omitEmptyFragmentPages);
+      if (options.pdfMaxPagesPerSlide === 1) {
+        deck.on('pdf-ready', fitPrintSlides);
+        window.addEventListener('beforeprint', fitPrintSlides);
+      }
+    }
     await deck.initialize(options);
   } catch (error) {
     console.warn('Could not initialize Reveal', error);
