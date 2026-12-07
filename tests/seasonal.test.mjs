@@ -61,7 +61,7 @@ for (const [language, privacy, snowLabel] of [
     assert.doesNotMatch(garland, /<animate|animation\s*:/);
     readFileSync(join(output, 'true', language, 'media/christmas/garland-wire.svg'));
     const lights = readFileSync(join(output, 'true', language, 'media/christmas/garland-lights.svg'), 'utf8');
-    assert.equal((lights.match(/<animate\b[^>]*dur="1\.4s"/g) || []).length, 12);
+    assert.equal((lights.match(/<animate\b[^>]*dur="1\.4s"/g) || []).length, 10);
   });
 
   test(`${language}: disabling Christmas restores the normal site`, () => {
@@ -75,6 +75,41 @@ for (const [language, privacy, snowLabel] of [
     assert.match(stylesheet(false, language, home), /h1,h2,h3,h4,h5,h6\{font-family:cabin sketch,/i);
   });
 }
+
+test('garland lights hang from the cable in both motion modes', () => {
+  const dir = join(output, 'true', 'es', 'media/christmas');
+  const wire = readFileSync(join(dir, 'garland-wire.svg'), 'utf8');
+  const animated = readFileSync(join(dir, 'garland-lights.svg'), 'utf8');
+  const still = readFileSync(join(dir, 'garland.svg'), 'utf8');
+  const viewBox = /viewBox="([^"]+)"/;
+  assert.equal(wire.match(viewBox)?.[1], animated.match(viewBox)?.[1]);
+  assert.equal(still.match(viewBox)?.[1], animated.match(viewBox)?.[1]);
+  assert.doesNotMatch(wire, /transform=/);
+  assert.match(wire, /d="M0 0C18 12\.5 46 12\.5 64 0"/);
+  assert.match(wire, /<mask id="wire-cutouts"[\s\S]*<use href="#supports" fill="#000"\/>[\s\S]*<\/mask>/);
+  assert.match(wire, /<g mask="url\(#wire-cutouts\)">/);
+  assert.match(wire, /<use href="#supports" fill="none" stroke="#000"/);
+  const supports = [...wire.matchAll(/<rect x="([\d.]+)" y="([\d.]+)"/g)]
+    .map(([, x, y]) => [Number(x), Number(y)]);
+  assert.equal(supports.length, 5);
+  assert.deepEqual(supports.map(position => position.join(' ')),
+    [...animated.matchAll(/<g transform="translate\(([\d.]+ [\d.]+)\)"/g)].map(([, position]) => position));
+  for (const [left, top] of supports) {
+    let low = 0;
+    let high = 1;
+    for (let i = 0; i < 30; i++) {
+      const t = (low + high) / 2;
+      const x = 3 * (1 - t) ** 2 * t * 18 + 3 * (1 - t) * t ** 2 * 46 + t ** 3 * 64;
+      if (x < left + 3) low = t;
+      else high = t;
+    }
+    const t = (low + high) / 2;
+    const cableY = 3 * (1 - t) * t * 12.5;
+    assert.ok(Math.abs(cableY - (top + 1)) < 0.1, 'support must sit on the cable');
+  }
+  assert.doesNotMatch(animated, /<rect\b/);
+  assert.equal(animated.replace(/<animate\b[^>]*\/>/g, '').replace(/><\/circle>/g, '/>'), still);
+});
 
 test('compiled styles provide normal and seasonal dividers in each theme', () => {
   for (const [christmas, selector, suffix] of [

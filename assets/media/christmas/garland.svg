@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="11.5 17 49 24" width="49" height="24">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 29" width="64" height="29">
   <!--
     Adapted from GitHub Christmas Kit, https://github.com/kangchainx/github-christmas-kit
     MIT License
@@ -23,34 +23,26 @@
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE.
   -->
-  <!-- Paint glows in the same order across the repeat boundaries. -->
-  <circle cx="6" cy="33" r="7" fill="#fb7185" opacity=".08"/>
-  <circle cx="17" cy="33" r="7" fill="#ef4444" opacity=".08"/>
-  <circle cx="27" cy="29" r="7" fill="#22c55e" opacity=".08"/>
-  <circle cx="37" cy="27" r="7" fill="#fbbf24" opacity=".08"/>
-  <circle cx="47" cy="29" r="7" fill="#60a5fa" opacity=".08"/>
-  <circle cx="55" cy="33" r="7" fill="#fb7185" opacity=".08"/>
-  <circle cx="66" cy="33" r="7" fill="#ef4444" opacity=".08"/>
   <g stroke="#fff" stroke-width="1.2" stroke-linejoin="round">
-    <g transform="translate(14 24)">
-      <rect width="6" height="4" rx="2" fill="#334155" opacity=".9"/>
+    <g transform="translate(6 3.9)">
       <circle cx="3" cy="9" r="4.6" fill="#ef4444" opacity=".9"/>
+      <circle cx="3" cy="9" r="7" fill="#ef4444" stroke="none" opacity=".08"/>
     </g>
-    <g transform="translate(24 20)">
-      <rect width="6" height="4" rx="2" fill="#334155" opacity=".9"/>
+    <g transform="translate(17 7.2)">
       <circle cx="3" cy="9" r="4.6" fill="#22c55e" opacity=".9"/>
+      <circle cx="3" cy="9" r="7" fill="#22c55e" stroke="none" opacity=".08"/>
     </g>
-    <g transform="translate(34 18)">
-      <rect width="6" height="4" rx="2" fill="#334155" opacity=".9"/>
+    <g transform="translate(29 8.4)">
       <circle cx="3" cy="9" r="4.6" fill="#fbbf24" opacity=".9"/>
+      <circle cx="3" cy="9" r="7" fill="#fbbf24" stroke="none" opacity=".08"/>
     </g>
-    <g transform="translate(44 20)">
-      <rect width="6" height="4" rx="2" fill="#334155" opacity=".9"/>
+    <g transform="translate(41 7.2)">
       <circle cx="3" cy="9" r="4.6" fill="#60a5fa" opacity=".9"/>
+      <circle cx="3" cy="9" r="7" fill="#60a5fa" stroke="none" opacity=".08"/>
     </g>
-    <g transform="translate(52 24)">
-      <rect width="6" height="4" rx="2" fill="#334155" opacity=".9"/>
+    <g transform="translate(52 3.9)">
       <circle cx="3" cy="9" r="4.6" fill="#fb7185" opacity=".9"/>
+      <circle cx="3" cy="9" r="7" fill="#fb7185" stroke="none" opacity=".08"/>
     </g>
   </g>
 </svg>
