@@ -23,6 +23,12 @@
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE.
   -->
+  <defs>
+    <linearGradient id="bellGold" x1="0" y1="10" x2="0" y2="54">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
   <g stroke="#fff" stroke-width="1.2" stroke-linejoin="round">
     <g transform="translate(6 3.9)">
       <circle cx="3" cy="9" r="4.6" fill="#ef4444" opacity=".9"/>
@@ -33,8 +39,15 @@
       <circle cx="3" cy="9" r="7" fill="#22c55e" stroke="none" opacity=".08"/>
     </g>
     <g transform="translate(29 8.4)">
-      <circle cx="3" cy="9" r="4.6" fill="#fbbf24" opacity=".9"/>
-      <circle cx="3" cy="9" r="7" fill="#fbbf24" stroke="none" opacity=".08"/>
+      <g transform="translate(-4.36 2.6) scale(.23)">
+        <g>
+          <path d="M28 10C28 7.8 29.8 6 32 6C34.2 6 36 7.8 36 10V12H28V10Z" fill="#e2e8f0" class="garland-theme-fill" stroke="none" opacity=".9"/>
+          <path d="M20 18C20 10 44 10 44 18V34C44 44 38 50 32 50C26 50 20 44 20 34V18Z" fill="url(#bellGold)" stroke="#fff" class="garland-theme-stroke" stroke-width="1.6"/>
+          <path d="M18 34H46" stroke="#fff" class="garland-theme-stroke" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>
+          <circle cx="32" cy="50" r="5.5" fill="url(#bellGold)" stroke="#fff" class="garland-theme-stroke" stroke-width="1.4"/>
+          <circle cx="32" cy="50" r="1.6" fill="#0f172a" stroke="none" opacity=".5"/>
+        </g>
+      </g>
     </g>
     <g transform="translate(41 7.2)">
       <circle cx="3" cy="9" r="4.6" fill="#60a5fa" opacity=".9"/>

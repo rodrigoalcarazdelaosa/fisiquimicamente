@@ -138,6 +138,12 @@
 </nav>
 
 {{ if site.Params.seasonal.christmas }}
+  {{ range slice "garland" "garland-lights" "garland-bows" }}
+    {{ $source := resources.Get (printf "media/christmas/%s.svg" .) }}
+    {{ $light := replace $source.Content `stroke="#fff" class="garland-theme-stroke"` `stroke="#2e3440" class="garland-theme-stroke"` }}
+    {{ $light = replace $light `fill="#e2e8f0" class="garland-theme-fill"` `fill="#2e3440" class="garland-theme-fill"` }}
+    {{ (resources.FromString (printf "media/christmas/%s-light.svg" .) $light).Publish }}
+  {{ end }}
   <div class="christmas-garland" aria-hidden="true"><div class="christmas-garland-lights"></div></div>
 {{ end }}
 

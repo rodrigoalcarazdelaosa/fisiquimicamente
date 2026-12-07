@@ -40,5 +40,7 @@
   <g mask="url(#wire-cutouts)">
     <use href="#wire"/>
   </g>
+  <circle cx="0" cy="1" r="1.5" fill="#000" opacity=".85"/>
+  <circle cx="64" cy="1" r="1.5" fill="#000" opacity=".85"/>
   <use href="#supports" fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round" opacity=".9"/>
 </svg>
