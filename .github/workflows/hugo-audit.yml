@@ -35,6 +35,18 @@ jobs:
           path: resources
           key: fisiquimicamente-hugo-resources-${{ hashFiles('build-versions.env', '.github/scripts/install-hugo.sh', 'config/_default/hugo.yaml') }}
 
+      - name: Preparar la revisión base con los recursos restaurados
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base="$RUNNER_TEMP/hugo-base-source"
+          git clone --quiet --shared --no-checkout . "$base"
+          git -C "$base" checkout --quiet --detach "$BASE_SHA"
+          if [ -d resources ]; then
+            mkdir -p "$base/resources"
+            cp -a resources/. "$base/resources/"
+          fi
+
       - name: Compilar y auditar los tres idiomas
         shell: bash
         env:
@@ -85,13 +97,9 @@ jobs:
       - name: Compilar la revisión base
         shell: bash
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo-cache
         run: |
-          base="$RUNNER_TEMP/hugo-base-source"
-          git clone --quiet --shared --no-checkout . "$base"
-          git -C "$base" checkout --quiet --detach "$BASE_SHA"
-          cd "$base"
+          cd "$RUNNER_TEMP/hugo-base-source"
           source get_last_commit_hash.sh
           hugo --gc --minify --printPathWarnings --destination "$RUNNER_TEMP/hugo-base" 2>&1 | tee "$RUNNER_TEMP/hugo-base.log"
 
