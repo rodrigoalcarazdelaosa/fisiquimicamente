@@ -49,6 +49,8 @@ async function renderPdf(target) {
       content: {location: {url: pdfUrl}},
       metaData: {fileName: pdfFilename},
     }, {embedMode: pdfMode});
+    const fallback = target.previousElementSibling;
+    if (fallback?.hasAttribute('data-pdf-fallback')) fallback.remove();
   } catch (error) {
     target.replaceChildren();
     target.hidden = true;
