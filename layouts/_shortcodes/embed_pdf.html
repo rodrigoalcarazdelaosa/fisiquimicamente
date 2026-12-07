@@ -14,7 +14,7 @@
   {{ end }}
 {{ end }}
 
-<p{{ if not $clientID }} id="{{ $divId }}"{{ end }}><a class="pdf-download" href="{{ $url }}" download="{{ $filename }}">{{ i18n "btn_download" }} {{ $filename }}</a></p>
+<p{{ if not $clientID }} id="{{ $divId }}"{{ else }} data-pdf-fallback{{ end }}><a class="pdf-download" href="{{ $url }}" download="{{ $filename }}">{{ i18n "btn_download" }} {{ $filename }}</a></p>
 {{ if $clientID }}
   {{ .Page.Store.Set "has_deferred_embeds" true }}
   <div id="{{ $divId }}"{{ with $style }} style="{{ . | safeCSS }}"{{ else }} class="pdf-embed-wide"{{ end }} data-pdf-url="{{ $url }}" data-pdf-client-id="{{ $clientID }}"
