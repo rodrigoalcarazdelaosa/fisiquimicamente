@@ -1,7 +1,8 @@
 const navbar = document.getElementById('navbar-main');
 const pageHeader = navbar?.closest('.page-header') || navbar;
 const garlandLights = pageHeader?.querySelector('.christmas-garland-lights');
-const desktop = matchMedia('(min-width: 1200px)');
+const desktopWidth = getComputedStyle(document.documentElement).getPropertyValue('--breakpoint-xl').trim();
+const desktop = matchMedia(`(min-width: ${desktopWidth})`);
 let breadcrumbHeight = 0;
 const headerHeight = () => {
   const header = pageHeader?.getBoundingClientRect();

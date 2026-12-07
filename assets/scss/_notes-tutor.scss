@@ -1,4 +1,5 @@
 @use "sass:string";
+@use "breakpoints";
 @use "nord";
 
 .notes-tutor-panel {
@@ -187,7 +188,7 @@
   a { text-decoration: underline; }
 }
 
-@media (max-width: 1199.98px) {
+@include breakpoints.down(lg) {
   .notes-tutor[data-keyboard-open="true"] .notes-tutor-panel {
     bottom: 0;
     height: calc(var(--tutor-viewport-height, 100dvh) - 1rem);
@@ -195,7 +196,7 @@
 }
 
 
-@media (min-width: 1200px) {
+@include breakpoints.up(xl) {
   .notes-tutor-panel {
     position: relative;
     bottom: auto;

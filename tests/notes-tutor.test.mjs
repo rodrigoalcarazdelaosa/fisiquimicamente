@@ -50,13 +50,13 @@ function setup(options = {}) {
   const toc = new Element('details');
   const window = new EventTarget();
   const document = new EventTarget();
+  document.documentElement = new Element('html');
   let scroll = 0;
   let selection = null;
   const frames = [];
   const calls = [];
   const typeset = [];
   const mathImports = [];
-  const mobile = { matches: Boolean(options.mobile) };
   const headings = options.headings ?? [
     ['introduccion', 'Introducción', 200, true],
     ['ondas-armonicas', 'Ondas armónicas', 800, true],
@@ -95,7 +95,17 @@ function setup(options = {}) {
       interrupted: 'Respuesta interrumpida; puedes pedir que continúe.', unavailable: 'No disponible' },
   };
   window.getSelection = () => selection;
-  window.matchMedia = () => mobile;
+  window.getComputedStyle = (element) => {
+    assert.equal(element, document.documentElement);
+    return { getPropertyValue: (property) => {
+      assert.equal(property, '--breakpoint-xl');
+      return ' 1240px ';
+    } };
+  };
+  window.matchMedia = (query) => {
+    assert.equal(query, '(min-width: 1240px)');
+    return { matches: !options.mobile };
+  };
   window.requestAnimationFrame = (callback) => frames.push(callback);
   window.innerHeight = 800;
   window.visualViewport = Object.assign(new EventTarget(), { height: 800, offsetTop: 0 });

@@ -82,7 +82,8 @@ export default function initNotesTutor(root, data, environment = globalThis, imp
   const scrollBody = find('.notes-tutor-body');
   const suggestions = Array.from(root.querySelectorAll('[data-tutor-suggestion]'));
   const mobileToc = document.querySelector('.article-mobile-toc');
-  const mobile = window.matchMedia('(max-width: 1199.98px)');
+  const desktopWidth = window.getComputedStyle(document.documentElement).getPropertyValue('--breakpoint-xl').trim();
+  const desktop = window.matchMedia(`(min-width: ${desktopWidth})`);
   const endpoint = data.endpoint;
   let selectedText = '';
   let history = [];
@@ -176,7 +177,7 @@ export default function initNotesTutor(root, data, environment = globalThis, imp
     if (open) {
       if (mobileToc) mobileToc.open = false;
       updateContext();
-      (mobile.matches ? find('.notes-tutor-close') : question).focus({ preventScroll: true });
+      (desktop.matches ? question : find('.notes-tutor-close')).focus({ preventScroll: true });
     } else {
       question.blur();
       toggle.focus({ preventScroll: true });
@@ -400,7 +401,7 @@ export default function initNotesTutor(root, data, environment = globalThis, imp
     });
   }
   mobileToc?.addEventListener('toggle', () => {
-    if (mobileToc.open && mobile.matches && !panel.hidden) {
+    if (mobileToc.open && !desktop.matches && !panel.hidden) {
       question.blur();
       panel.hidden = true;
       toggle.setAttribute('aria-expanded', 'false');
@@ -408,7 +409,7 @@ export default function initNotesTutor(root, data, environment = globalThis, imp
   });
   function updateViewport() {
     const viewport = window.visualViewport;
-    if (!viewport || !mobile.matches) {
+    if (!viewport || desktop.matches) {
       root.style.removeProperty('--tutor-keyboard-offset');
       root.style.removeProperty('--tutor-viewport-height');
       root.setAttribute('data-keyboard-open', 'false');

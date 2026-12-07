@@ -33,12 +33,7 @@
 }
 
 .search-modal > .container {
-  padding-top: 70px; /* Navbar height. */
-}
-@media screen and (max-width: 1200px) {
-  .search-modal > .container {
-    padding-top: 50px; /* Navbar height. */
-  }
+  padding-top: var(--navbar-height);
 }
 
 // Search modal header
