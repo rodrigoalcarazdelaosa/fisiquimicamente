@@ -10,11 +10,12 @@ export function initSearch({search_config, i18n, content_type, libraries}) {
   const input = dialog.querySelector('#search-query');
   const hits = dialog.querySelector('#search-hits');
   const suggestions = dialog.querySelector('#search-common-queries');
-  const status = dialog.querySelector('#search-error');
+  const resultStatus = dialog.querySelector('#search-result-status');
+  const errorStatus = dialog.querySelector('#search-error');
   const retry = dialog.querySelector('#search-retry');
   const more = dialog.querySelector('#search-more');
   const template = document.querySelector('#search-hit-fuse-template');
-  if (!input || !hits || !status || !retry || !more || !template) return;
+  if (!input || !hits || !resultStatus || !errorStatus || !retry || !more || !template) return;
 
   const scriptLoads = new Map();
   let engine;
@@ -129,7 +130,7 @@ export function initSearch({search_config, i18n, content_type, libraries}) {
   }
 
   function clearError() {
-    status.textContent = '';
+    errorStatus.textContent = '';
     retry.hidden = true;
   }
 
@@ -138,6 +139,7 @@ export function initSearch({search_config, i18n, content_type, libraries}) {
     header.className = results.length ? 'mt-0' : 'search-no-results';
     header.textContent = results.length ? results.length + ' ' + i18n.results : i18n.no_results;
     hits.replaceChildren(header);
+    resultStatus.textContent = header.textContent;
     if (!results.length) return;
 
     let rendered = 0;
@@ -187,6 +189,7 @@ export function initSearch({search_config, i18n, content_type, libraries}) {
     else url.searchParams.delete('q');
     history.replaceState(history.state, '', url);
     hits.replaceChildren();
+    resultStatus.textContent = '';
     more.hidden = true;
     showMore = undefined;
     clearError();
@@ -200,7 +203,7 @@ export function initSearch({search_config, i18n, content_type, libraries}) {
     } catch (error) {
       console.error('Search unavailable', error);
       if (!isCurrent()) return;
-      status.textContent = i18n.error;
+      errorStatus.textContent = i18n.error;
       retry.hidden = false;
     }
   }
@@ -230,6 +233,7 @@ export function initSearch({search_config, i18n, content_type, libraries}) {
     if (dialog.open) return;
     ++generation;
     clearTimeout(timer);
+    resultStatus.textContent = '';
     clearError();
   });
 
