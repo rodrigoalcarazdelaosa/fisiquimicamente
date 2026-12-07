@@ -52,10 +52,10 @@ Descarga estas diapositivas en formato PDF [📥](#/PDF)
 <dl>
 <dt>Materia</dt>
 <dd>Todo lo que tiene <strong>masa</strong> y ocupa un <strong>volumen</strong>.</dd>
-{{% fragment %}}<dt>Sistema material</dt>{{% /fragment %}}
-{{% fragment %}}<dd>Porción de materia confinada en una región del espacio.</dd>{{% /fragment %}}
-{{% fragment %}}<dt>Sustancia</dt>{{% /fragment %}}
-{{% fragment %}}<dd>Forma de materia que tiene una composición química y unas propiedades características determinadas.</dd>{{% /fragment %}}
+<dt class="fragment">Sistema material</dt>
+<dd class="fragment">Porción de materia confinada en una región del espacio.</dd>
+<dt class="fragment">Sustancia</dt>
+<dd class="fragment">Forma de materia que tiene una composición química y unas propiedades características determinadas.</dd>
 </dl>
 
 ---
@@ -255,9 +255,9 @@ Las **temperaturas** (o puntos) de **fusión** y **ebullición** (ambas aumentan
 ### Postulados
 
 <ul>
-	{{% fragment %}} <li>La <strong>materia</strong> está <strong>formada</strong> por <strong>partículas</strong> muy pequeñas, entre las que no existe nada (vacío).</li> {{% /fragment %}}
-	{{% fragment %}} <li>Existen <strong>fuerzas</strong> de <strong>atracción</strong> que mantienen unidas a las partículas.</li> {{% /fragment %}}
-	{{% fragment %}} <li>Las partículas están en <strong>continuo movimiento</strong>, siendo la <strong>temperatura</strong> una medida de su <a href="/recursos-fisica-quimica/apuntes/4eso/energia-trabajo-calor/#energía-cinética"><strong>energía cinética</strong></a> <strong>media</strong> (a mayor temperatura mayor velocidad).</li> {{% /fragment %}}
+<li class="fragment">La <strong>materia</strong> está <strong>formada</strong> por <strong>partículas</strong> muy pequeñas, entre las que no existe nada (vacío).</li>
+<li class="fragment">Existen <strong>fuerzas</strong> de <strong>atracción</strong> que mantienen unidas a las partículas.</li>
+<li class="fragment">Las partículas están en <strong>continuo movimiento</strong>, siendo la <strong>temperatura</strong> una medida de su <a href="/recursos-fisica-quimica/apuntes/4eso/energia-trabajo-calor/#energía-cinética"><strong>energía cinética</strong></a> <strong>media</strong> (a mayor temperatura mayor velocidad).</li>
 </ul>
 
 ---

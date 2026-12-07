@@ -63,9 +63,9 @@ Posible explicación del fenómeno.
 <h4>{{% fragment %}} Características {{% /fragment %}}</h4>
 
 <ul>
-{{% fragment %}}<li>Referirse siempre a situaciones reales o realizables.</li>{{% /fragment %}}
-{{% fragment %}}<li>Utilizar un lenguaje claro.</li>{{% /fragment %}}
-{{% fragment %}}<li>Variables a tratar precisas y bien definidas, además de ser observables y medibles.</li>{{% /fragment %}}
+<li class="fragment">Referirse siempre a situaciones reales o realizables.</li>
+<li class="fragment">Utilizar un lenguaje claro.</li>
+<li class="fragment">Variables a tratar precisas y bien definidas, además de ser observables y medibles.</li>
 </ul>
 
 ---
@@ -304,10 +304,10 @@ Se trata de multiplicar por fracciones utilizando la conversión entre unidades.
 
 <ul>
 <li>Llevar ropa adecuada (idealmente bata, guantes y gafas de seguridad).</li>
-{{% fragment %}}<li>Llevar el pelo recogido.</li>{{% /fragment %}}
-{{% fragment %}}<li>Prohibido comer, beber y fumar dentro del laboratorio.</li>{{% /fragment %}}
-{{% fragment %}}<li>No probar ni oler nada.</li>{{% /fragment %}}
-{{% fragment %}}<li>No mezclar productos sin comprobar previamente sus etiquetas.</li>{{% /fragment %}}
+<li class="fragment">Llevar el pelo recogido.</li>
+<li class="fragment">Prohibido comer, beber y fumar dentro del laboratorio.</li>
+<li class="fragment">No probar ni oler nada.</li>
+<li class="fragment">No mezclar productos sin comprobar previamente sus etiquetas.</li>
 </ul>
 
 ---
@@ -319,9 +319,9 @@ Se trata de multiplicar por fracciones utilizando la conversión entre unidades.
 Os recomiendamos echar un vistazo a [esta estupenda **infografía**](https://echa.europa.eu/es/pictograms-infographic) de la [**ECHA**](https://echa.europa.eu/es/home) (Agencia Europea de Sustancias y Mezclas Químicas), donde puedes aprender más sobre:
 
 <ul>
-{{% fragment %}}<li><strong>qué significa</strong> cada pictograma,</li>{{% /fragment %}}
-{{% fragment %}}<li><strong>qué hacer</strong> en caso de tener que manipular productos químicos con una determinada etiqueta y</li>{{% /fragment %}}
-{{% fragment %}}<li><strong>dónde se utiliza</strong> cada pictorgrama.</li>{{% /fragment %}}
+<li class="fragment"><strong>qué significa</strong> cada pictograma,</li>
+<li class="fragment"><strong>qué hacer</strong> en caso de tener que manipular productos químicos con una determinada etiqueta y</li>
+<li class="fragment"><strong>dónde se utiliza</strong> cada pictorgrama.</li>
 </ul>
 
 ---

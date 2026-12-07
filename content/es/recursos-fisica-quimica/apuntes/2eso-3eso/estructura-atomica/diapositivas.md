@@ -57,9 +57,9 @@ En 1808, John Dalton retoma las ideas *atomistas* de Leucipo y su discípulo Dem
 Su **teoría** se basa en:
 
 <ul>
-	{{% fragment %}} <li>La <strong>materia</strong> está <strong>formada</strong> por partículas muy pequeñas e indivisibles, llamadas <strong>átomos</strong>.</li> {{% /fragment %}}
-	{{% fragment %}} <li>Los <strong>átomos</strong> de un <strong>mismo elemento químico</strong> son todos <strong>iguales</strong> entre sí, y distintos de los de otro elemento químico.</li> {{% /fragment %}}
-	{{% fragment %}} <li>Los <strong>compuestos químicos</strong> se forman por la <strong>unión</strong> de dos o más <strong>átomos</strong> según una relación numérica sencilla y constante.</li> {{% /fragment %}}
+<li class="fragment">La <strong>materia</strong> está <strong>formada</strong> por partículas muy pequeñas e indivisibles, llamadas <strong>átomos</strong>.</li>
+<li class="fragment">Los <strong>átomos</strong> de un <strong>mismo elemento químico</strong> son todos <strong>iguales</strong> entre sí, y distintos de los de otro elemento químico.</li>
+<li class="fragment">Los <strong>compuestos químicos</strong> se forman por la <strong>unión</strong> de dos o más <strong>átomos</strong> según una relación numérica sencilla y constante.</li>
 </ul>
 
 {{% /section %}}
@@ -177,9 +177,9 @@ En 1897, [**Thomson descubre** la existencia del **electrón**]({{< relref "/rec
 Postula un modelo que se conoce como el modelo del *pastel de pasas*:
 
 <ul>
-	{{% fragment %}} <li>El átomo está formado por una <em>nube</em> esférica con <strong>carga positiva</strong>.</li> {{% /fragment %}}
-	{{% fragment %}} <li>Los <strong>electrones</strong>, con carga negativa, se encuentran <strong>incrustados</strong> por toda la esfera, como las <strong>pasas</strong> en un pastel.</li> {{% /fragment %}}
-	{{% fragment %}} <li>El número total de electrones es tal que la carga neta del átomo es cero (<strong>átomo neutro</strong>).</li> {{% /fragment %}}
+<li class="fragment">El átomo está formado por una <em>nube</em> esférica con <strong>carga positiva</strong>.</li>
+<li class="fragment">Los <strong>electrones</strong>, con carga negativa, se encuentran <strong>incrustados</strong> por toda la esfera, como las <strong>pasas</strong> en un pastel.</li>
+<li class="fragment">El número total de electrones es tal que la carga neta del átomo es cero (<strong>átomo neutro</strong>).</li>
 </ul>
 
 ---
@@ -207,9 +207,9 @@ En 1911 **Rutherford** lleva a cabo un experimento histórico en el que **descub
 ##### Resultados del experimento
 
 <ul>
-	{{% fragment %}} <li>La <strong>mayoría</strong> de las <strong>partículas atravesaban</strong> la <strong>lámina</strong> de oro sin desviarse.</li> {{% /fragment %}}
-	{{% fragment %}} <li><strong>Muy pocas</strong> (1/10&thinsp;000 aproximadamente) <strong>se desviaban</strong> un ángulo mayor de unos 10&deg;.</li> {{% /fragment %}}
-	{{% fragment %}} <li><strong>Algunas</strong> partículas (poquísimas) <strong>incluso rebotaban</strong>.</li> {{% /fragment %}}
+<li class="fragment">La <strong>mayoría</strong> de las <strong>partículas atravesaban</strong> la <strong>lámina</strong> de oro sin desviarse.</li>
+<li class="fragment"><strong>Muy pocas</strong> (1/10&thinsp;000 aproximadamente) <strong>se desviaban</strong> un ángulo mayor de unos 10&deg;.</li>
+<li class="fragment"><strong>Algunas</strong> partículas (poquísimas) <strong>incluso rebotaban</strong>.</li>
 </ul>
 
 ---
@@ -222,7 +222,7 @@ En 1911 **Rutherford** lleva a cabo un experimento histórico en el que **descub
 
 <ul>
 	<li>Si el modelo propuesto por Thomson fuera cierto no deberían observarse desviaciones ni rebotes de las partículas incidentes.</li>
-	{{% fragment %}} <li>Para que las partículas se desvíen deben encontrar en su trayectoria una zona muy pequeña (<strong>núcleo</strong>) cargada <strong>positivamente</strong> donde se concentra la mayor parte de la masa del átomo.</li> {{% /fragment %}}
+<li class="fragment">Para que las partículas se desvíen deben encontrar en su trayectoria una zona muy pequeña (<strong>núcleo</strong>) cargada <strong>positivamente</strong> donde se concentra la mayor parte de la masa del átomo.</li>
 </ul>
 
 ---
@@ -236,8 +236,8 @@ Puedes entender mejor las **conclusiones** del **experimento** de **Rutherford**
 #### Características del modelo de Rutherford
 
 <ul>
-	{{% fragment %}} <li>El átomo está formado por un <strong>núcleo</strong>, muy pequeño comparado con el tamaño del átomo, con <strong>carga positiva</strong> y donde se concentra casi toda su masa.</li> {{% /fragment %}}
-	{{% fragment %}} <li>Los <strong>electrones</strong>, con carga negativa, <strong>giran alrededor</strong> del <strong>núcleo</strong> como lo hacen los planetas alrededor del Sol.</li> {{% /fragment %}}
+<li class="fragment">El átomo está formado por un <strong>núcleo</strong>, muy pequeño comparado con el tamaño del átomo, con <strong>carga positiva</strong> y donde se concentra casi toda su masa.</li>
+<li class="fragment">Los <strong>electrones</strong>, con carga negativa, <strong>giran alrededor</strong> del <strong>núcleo</strong> como lo hacen los planetas alrededor del Sol.</li>
 </ul>
 
 ---
@@ -269,10 +269,10 @@ Un **ion** es un **átomo cargado** eléctricamente.
 Según su carga eléctrica sea positiva o negativa, distinguimos:
 
 <dl>
-{{% fragment %}}<dt>Catión</dt>
-<dd>Átomo que ha perdido/cedido electrones, adquiriendo <strong>carga</strong> eléctrica <strong>positiva</strong> al tener menos electrones que protones.</dd>{{% /fragment %}}
-{{% fragment %}}<dt>Anión</dt>
-<dd>Átomo que ha ganado/captado electrones, adquiriendo <strong>carga</strong> eléctrica <strong>negativa</strong> al tener más electrones que protones.</dd>{{% /fragment %}}
+<div class="fragment"><dt>Catión</dt>
+<dd>Átomo que ha perdido/cedido electrones, adquiriendo <strong>carga</strong> eléctrica <strong>positiva</strong> al tener menos electrones que protones.</dd></div>
+<div class="fragment"><dt>Anión</dt>
+<dd>Átomo que ha ganado/captado electrones, adquiriendo <strong>carga</strong> eléctrica <strong>negativa</strong> al tener más electrones que protones.</dd></div>
 </dl>
 
 ---
