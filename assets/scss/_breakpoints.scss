@@ -1,11 +1,17 @@
 @use "sass:map";
 
+$desktop-width: 1200px;
+
 @mixin down($size) {
-  $upper: map.get((sm: 767.98px, md: 991.98px, lg: 1199.98px), $size);
-  @media (max-width: $upper) { @content; }
+  @if $size == lg {
+    @media not all and (min-width: $desktop-width) { @content; }
+  } @else {
+    $upper: map.get((sm: 767.98px, md: 991.98px), $size);
+    @media (max-width: $upper) { @content; }
+  }
 }
 
 @mixin up($size) {
-  $lower: map.get((sm: 576px, md: 768px, lg: 992px, xl: 1200px), $size);
+  $lower: map.get((sm: 576px, md: 768px, lg: 992px, xl: $desktop-width), $size);
   @media (min-width: $lower) { @content; }
 }

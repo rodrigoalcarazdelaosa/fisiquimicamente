@@ -245,7 +245,20 @@ article .article-metadata {
   margin: 0 auto;
 }
 
+.pdf-embed-wide {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+}
+
 @include breakpoints.up(xl) {
+  .article-with-toc .pdf-embed-wide {
+    left: auto;
+    width: 100%;
+    margin-left: 0;
+  }
+
   .article-sidebars {
     --article-sidebars-top: calc(var(--navbar-scroll-offset, 0px) + 1rem);
     --article-sidebars-padding: 0.35rem;
