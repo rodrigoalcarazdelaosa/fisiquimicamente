@@ -51,3 +51,13 @@ test('inline text and formula fragments still render', () => {
   assert.match(html, /<span class="fragment[^"]*"[^>]*>\s*Características\s*<\/span>/);
   assert.match(html, /<span class="fragment[^"]*"[^>]*>\s*<span class="katex"><math/);
 });
+
+test('Rocket Loader leaves Reveal and its dependent molecule viewer in script order', () => {
+  const html = readFileSync(join(output, 'es', 'recursos-fisica-quimica', 'apuntes',
+    'formulacion-nomenclatura-quimica', 'organica', 'diapositivas', 'index.html'), 'utf8');
+  const scripts = html.match(/<script\b[^>]*\/(?:reveal\.min|wowchemy-slides|molecule-viewers)\.[^>]*>/g) ?? [];
+  assert.equal(scripts.length, 3);
+  assert.match(scripts[0], /data-cfasync="false"[^>]+src="[^"]+\/reveal\.min\./);
+  assert.match(scripts[1], /data-cfasync="false"[^>]+src="[^"]+\/wowchemy-slides\./);
+  assert.match(scripts[2], /data-cfasync="false"[^>]+src="[^"]+\/molecule-viewers\./);
+});

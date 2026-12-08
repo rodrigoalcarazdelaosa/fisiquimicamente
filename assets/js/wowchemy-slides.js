@@ -44,23 +44,45 @@ function prepareMedia() {
   }
 }
 
-function fitPrintSlides() {
-  for (const slide of presentation.querySelectorAll('.pdf-page > section')) {
-    const pageHeight = slide.parentElement.clientHeight;
-    const {offsetWidth, offsetTop, scrollWidth, scrollHeight} = slide;
-    if (scrollWidth <= offsetWidth && offsetTop + scrollHeight <= pageHeight) {
-      slide.style.removeProperty('--print-slide-scale');
-      slide.style.removeProperty('--print-slide-offset');
-      continue;
-    }
-
-    // Measure the unscaled content, including anything that loaded after Reveal's first layout.
-    const scale = Math.min(1, offsetWidth / scrollWidth, pageHeight / scrollHeight);
-    const left = (offsetWidth - scrollWidth * scale) / 2;
-    const top = (pageHeight - scrollHeight * scale) / 2 - offsetTop;
-    slide.style.setProperty('--print-slide-scale', scale);
-    slide.style.setProperty('--print-slide-offset', `${left}px ${top}px`);
+function loadPrintImages() {
+  const images = [...presentation.querySelectorAll('img')];
+  for (const image of images) {
+    if (image.loading === 'lazy') image.loading = 'eager';
   }
+  // A failed external image must not prevent the rest of the deck from printing.
+  return Promise.allSettled(images.map(image => image.decode()));
+}
+
+function fitPrintSlide(slide) {
+  const pageHeight = slide.parentElement.clientHeight;
+  const {offsetWidth, offsetTop, scrollWidth, scrollHeight} = slide;
+  if (scrollWidth <= offsetWidth && offsetTop + scrollHeight <= pageHeight) {
+    slide.style.removeProperty('--print-slide-scale');
+    slide.style.removeProperty('--print-slide-offset');
+    return;
+  }
+
+  // Measure the unscaled content, including anything that loaded after Reveal's first layout.
+  const scale = Math.min(1, offsetWidth / scrollWidth, pageHeight / scrollHeight);
+  const left = (offsetWidth - scrollWidth * scale) / 2;
+  const top = (pageHeight - scrollHeight * scale) / 2 - offsetTop;
+  slide.style.setProperty('--print-slide-scale', scale);
+  slide.style.setProperty('--print-slide-offset', `${left}px ${top}px`);
+}
+
+function watchPrintLayout(deck) {
+  const slides = () => presentation.querySelectorAll('.pdf-page > section');
+  const resizing = new ResizeObserver(entries => {
+    for (const {target} of entries) fitPrintSlide(target);
+  });
+
+  deck.on('pdf-ready', () => {
+    for (const slide of slides()) {
+      fitPrintSlide(slide);
+      resizing.observe(slide);
+    }
+  });
+  window.addEventListener('beforeprint', () => slides().forEach(fitPrintSlide));
 }
 
 function omitEmptyFragmentPages() {
@@ -139,11 +161,9 @@ async function initializePresentation() {
   try {
     if (printView) {
       options.pdfMaxPagesPerSlide ??= 1;
+      options.plugins = [...(options.plugins ?? []), {id: 'print-images', init: loadPrintImages}];
       deck.on('pdf-ready', omitEmptyFragmentPages);
-      if (options.pdfMaxPagesPerSlide === 1) {
-        deck.on('pdf-ready', fitPrintSlides);
-        window.addEventListener('beforeprint', fitPrintSlides);
-      }
+      if (options.pdfMaxPagesPerSlide === 1) watchPrintLayout(deck);
     }
     await deck.initialize(options);
   } catch (error) {
