@@ -48,9 +48,13 @@ Allotjat en <a href="https://github.com/rodrigoalcarazdelaosa/fisiquimicamente" 
 
 ## Desarrollo local
 
-Las versiones de Hugo y Dart Sass se fijan en [`build-versions.env`](build-versions.env). Al cambiar una versión, actualiza también el SHA-256 del archivo para Linux x86-64 que descarga CI. Para Hugo, consulta el archivo de sumas de la publicación oficial. Para Dart Sass, consulta el digest SHA-256 del archivo `linux-x64.tar.gz` en la publicación oficial de GitHub. Para compilar en local, instala las versiones indicadas y añade `hugo` y `sass` al `PATH`. Puedes comprobar tu instalación con `hugo version` y `sass --embedded --version`.
+Las versiones de Hugo y Dart Sass se fijan en [`build-versions.env`](build-versions.env). Usa `python3 .github/scripts/update-build-versions.py --hugo 0.171.1 --dart-sass 1.108.2` con las versiones que quieras fijar. Puedes indicar una sola opción. El script toma de GitHub los SHA-256 oficiales para Linux x86-64 y guarda cada versión con su hash. CI verifica las descargas contra esos valores antes de instalarlas.
+
+Para compilar en local, instala las versiones indicadas y añade `hugo` y `sass` al `PATH`. Puedes comprobar tu instalación con `hugo version` y `sass --embedded --version`.
 
 Los workflows de [`.github/workflows/`](.github/workflows/) fijan cada acción a un commit completo y anotan su versión. Al actualizar una acción, sustituye el SHA y el comentario por los de la nueva versión del repositorio oficial.
+
+El workflow **Versiones de dependencias** compara las acciones, Hugo, Dart Sass, las bibliotecas versionadas del navegador y las dependencias directas de Quizdown con GitHub Releases o npm. El informe aparece en el resumen de cada ejecución. El control es semanal en la rama predeterminada, también se ejecuta al cambiar las referencias en `dev` o `main` y se puede lanzar manualmente desde GitHub Actions. En local, ejecuta `python3 .github/scripts/check-dependency-versions.py` con Python 3.11 o posterior. Los scripts que sirve cada proveedor sin una versión comparable aparecen al final del informe.
 
 Si usas otra versión de Hugo en otros proyectos, puedes guardar el ejecutable de este sitio en `.local/bin/hugo` y ejecutar `PATH="$PWD/.local/bin:$PATH" bash view.sh` desde la raíz.
 

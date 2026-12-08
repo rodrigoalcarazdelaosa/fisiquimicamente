@@ -96,13 +96,13 @@
 
   {{ block "main" . }}{{ end }}
 
-  {{/* Load Reveal. */}}
-  <script src="{{ $reveal.RelPermalink }}" integrity="{{ $reveal.Data.Integrity }}" crossorigin="anonymous"></script>
+  {{/* The slide modules need Reveal to be ready before they run. */}}
+  <script data-cfasync="false" src="{{ $reveal.RelPermalink }}" integrity="{{ $reveal.Data.Integrity }}" crossorigin="anonymous"></script>
 
   {{/* Initialize slides. */}}
   {{ $params := dict "slides" $.Params.slides }}
   {{ $slidejs := resources.Get "js/wowchemy-slides.js" | js.Build (dict "params" $params "minify" hugo.IsProduction) | fingerprint }}
-  <script src="{{ $slidejs.RelPermalink }}"></script>
+  <script data-cfasync="false" src="{{ $slidejs.RelPermalink }}"></script>
   {{ if $hasPlayers }}
     {{ $players := partial "functions/animation_script.html" . }}
     <script data-cfasync="false" defer src="{{ $players.RelPermalink }}"></script>

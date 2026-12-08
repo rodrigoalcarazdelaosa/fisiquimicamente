@@ -1,0 +1,31 @@
+name: Versiones de dependencias
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 8 * * 1'
+  push:
+    branches: [dev, main]
+    paths:
+      - '.github/scripts/check-dependency-versions.py'
+      - '.github/workflows/**'
+      - 'build-versions.env'
+      - 'data/assets.toml'
+      - 'tools/quizdown/package*.json'
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Comparar las versiones publicadas
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/check-dependency-versions.py | tee -a "$GITHUB_STEP_SUMMARY"

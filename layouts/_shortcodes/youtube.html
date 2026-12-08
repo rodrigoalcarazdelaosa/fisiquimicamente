@@ -6,3 +6,6 @@
     <img slot="image" src="https://i.ytimg.com/vi/LNsSS6Id6bM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
   {{- end -}}
 </lite-youtube>
+{{- if eq .Page.Type "slides" }}
+  <a class="slide-media-link" href="https://www.youtube.com/watch?v={{ $id }}">{{ i18n "slides_open_media" }}</a>
+{{- end }}

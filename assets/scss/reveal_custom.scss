@@ -214,6 +214,12 @@ body {
   .molecule-print-status { display: none; }
 }
 
+html.reveal-print .reveal .pdf-page > section {
+  scale: var(--print-slide-scale, none);
+  translate: var(--print-slide-offset, none);
+  transform-origin: top left;
+}
+
 /* The document remains readable until Reveal is ready to lay out the slides. */
 .slides-reading-header,
 .slides-deck:not(.reveal) {
@@ -261,11 +267,17 @@ body {
 }
 
 .slides-deck:not(.reveal) iframe[data-slide-embed],
-.reveal .slide-media-link {
+.reveal .slide-media-link,
+html.reveal-print .reveal iframe[data-slide-embed]:not([src]) {
   display: none;
 }
 
-.slides-deck:not(.reveal) :has(> iframe[data-slide-embed]) {
+.slides-deck:not(.reveal) :has(> iframe[data-slide-embed]),
+html.reveal-print .reveal :has(> iframe[data-slide-embed]:not([src])) {
   height: auto !important;
   padding-block-end: 0 !important;
+}
+
+html.reveal-print .reveal :is(iframe[data-slide-embed]:not([src]), lite-youtube) + .slide-media-link {
+  display: block;
 }
