@@ -54,6 +54,8 @@ Para compilar en local, instala las versiones indicadas y añade `hugo` y `sass`
 
 Los workflows de [`.github/workflows/`](.github/workflows/) fijan cada acción a un commit completo y anotan su versión. Al actualizar una acción, sustituye el SHA y el comentario por los de la nueva versión del repositorio oficial.
 
+El workflow **Versiones de dependencias** compara las acciones, Hugo, Dart Sass, las bibliotecas versionadas del navegador y las dependencias directas de Quizdown con GitHub Releases o npm. El informe aparece en el resumen de cada ejecución. El control es semanal en la rama predeterminada, también se ejecuta al cambiar las referencias en `dev` o `main` y se puede lanzar manualmente desde GitHub Actions. En local, ejecuta `python3 .github/scripts/check-dependency-versions.py` con Python 3.11 o posterior. Los scripts que sirve cada proveedor sin una versión comparable aparecen al final del informe.
+
 Si usas otra versión de Hugo en otros proyectos, puedes guardar el ejecutable de este sitio en `.local/bin/hugo` y ejecutar `PATH="$PWD/.local/bin:$PATH" bash view.sh` desde la raíz.
 
 Las plantillas y los *shortcodes* derivados de Hugo Blox se mantienen en `layouts/`, y sus estilos y scripts en `assets/`. Hugo puede compilar las tres ediciones desde un clon limpio. Las bibliotecas especializadas, como Reveal.js, se cargan desde sus CDN.
