@@ -48,7 +48,9 @@ Allotjat en <a href="https://github.com/rodrigoalcarazdelaosa/fisiquimicamente" 
 
 ## Desarrollo local
 
-Las versiones de Hugo y Dart Sass se fijan en [`build-versions.env`](build-versions.env). Al cambiar una versión, actualiza también el SHA-256 del archivo para Linux x86-64 que descarga CI. Para Hugo, consulta el archivo de sumas de la publicación oficial. Para Dart Sass, consulta el digest SHA-256 del archivo `linux-x64.tar.gz` en la publicación oficial de GitHub. Para compilar en local, instala las versiones indicadas y añade `hugo` y `sass` al `PATH`. Puedes comprobar tu instalación con `hugo version` y `sass --embedded --version`.
+Las versiones de Hugo y Dart Sass se fijan en [`build-versions.env`](build-versions.env). Usa `python3 .github/scripts/update-build-versions.py --hugo 0.171.1 --dart-sass 1.108.2` con las versiones que quieras fijar. Puedes indicar una sola opción. El script toma de GitHub los SHA-256 oficiales para Linux x86-64 y guarda cada versión con su hash. CI verifica las descargas contra esos valores antes de instalarlas.
+
+Para compilar en local, instala las versiones indicadas y añade `hugo` y `sass` al `PATH`. Puedes comprobar tu instalación con `hugo version` y `sass --embedded --version`.
 
 Los workflows de [`.github/workflows/`](.github/workflows/) fijan cada acción a un commit completo y anotan su versión. Al actualizar una acción, sustituye el SHA y el comentario por los de la nueva versión del repositorio oficial.
 
