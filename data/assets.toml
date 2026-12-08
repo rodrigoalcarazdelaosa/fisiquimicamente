@@ -34,14 +34,14 @@
   url = "https://cdn.jsdelivr.net/npm/3dmol@%s/build/3Dmol-min.js"
   sri = "sha256-qIbiSUQxDOqBEZFSCe+ywSRuMnhYqJitVqyQ/MwxQFM="
 [js.chartJs]
-  version = "4.6.2"
+  version = "4.6.3"
   url = "https://cdn.jsdelivr.net/npm/chart.js@%s/dist/chart.umd.min.js"
-  sri = "sha384-wFIO1nJgUOP2XDesMi2Xqyej8+jLnzOfBrJbdvz7Pp+UI88xOiL08fKFupi2KqR0"
+  sri = "sha384-15+MaZPOQzB6LgzespevqKOM2SRE6r5627BhWsFOtm0OQQS0adbw35Gsmt3mxPVE"
 [js.chartAnnotation]
   version = "3.1.0"
   path = "js/vendor/chartjs-plugin-annotation.min.js"
 [js.chartSankey]
-  version = "0.24.1"
+  version = "0.25.0"
   path = "js/vendor/chartjs-chart-sankey.min.js"
 [js.modelViewer]
   version = "4.4.0"

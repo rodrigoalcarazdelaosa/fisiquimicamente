@@ -6,20 +6,20 @@
     "build": "node build.mjs"
   },
   "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "1.2.35",
-    "@fortawesome/free-regular-svg-icons": "5.15.3",
-    "@fortawesome/free-solid-svg-icons": "5.15.3",
-    "auto-bind": "4.0.0",
+    "@fortawesome/fontawesome-svg-core": "7.3.1",
+    "@fortawesome/free-regular-svg-icons": "7.3.1",
+    "@fortawesome/free-solid-svg-icons": "7.3.1",
+    "auto-bind": "5.0.1",
     "dompurify": "3.5.1",
-    "marked": "18.4.0",
+    "marked": "18.4.1",
     "strip-indent": "4.1.1",
-    "svelte": "5.60.0",
+    "svelte": "5.60.2",
     "svelte-i18n": "4.0.1",
     "yaml": "2.9.1"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
-    "highlight.js": "10.7.3",
+    "highlight.js": "11.12.0",
     "katex": "0.19.1",
     "postcss": "8.5.34",
     "sass": "1.108.2",
