@@ -8,9 +8,9 @@ title = "🧪 Prácticas de laboratorio de Física y Química"
 subtitle = "Propuestas de laboratorio con actividades y experimentos"
 
 # Showcase personal skills or business features.
-# 
+#
 # Add/remove as many `[[feature]]` blocks below as you like.
-# 
+#
 # For available icons, see: https://sourcethemes.com/academic/docs/page-builder/#icons
 
 [build]
@@ -22,25 +22,25 @@ subtitle = "Propuestas de laboratorio con actividades y experimentos"
   icon_pack = "emoji"
   name = "[2.º ESO](2eso)"
   description = ""
-  
+
 [[feature]]
   icon = "[📘](3eso)"
   icon_pack = "emoji"
   name = "[3.º ESO](3eso)"
   description = ""
-  
+
 [[feature]]
   icon = "[📙](4eso)"
   icon_pack = "emoji"
   name = "[4.º ESO](4eso)"
   description = ""
-  
+
 [[feature]]
   icon = "[📕](1bach)"
   icon_pack = "emoji"
   name = "[1.º Bach](1bach)"
   description = ""
-      
+
 [[feature]]
   icon = "[📓](2bach)"
   icon_pack = "emoji"
@@ -58,14 +58,14 @@ subtitle = "Propuestas de laboratorio con actividades y experimentos"
   #   Uncomment (by removing `#`) an option to apply it.
   #   Choose a light or dark text color by setting `text_color_light`.
   #   Any HTML color name or Hex value is valid.
-  
+
   # Background color.
   color = "FFFFF8"
-  
+
   # Background gradient.
   # gradient_start = "#BBCCEE"
   # gradient_end = "#FFFFF8"
-  
+
   # Background image.
   # image = "ebau.jpg"  # Name of image in `static/media/`.
   image_darken = 0.0  # Darken the image? Range 0-1 where 0 is transparent and 1 is opaque.
@@ -74,17 +74,19 @@ subtitle = "Propuestas de laboratorio con actividades y experimentos"
   image_parallax = true  # Use a fun parallax-like fixed background effect? true/false
 
   # Text color (true=light or false=dark).
-  # text_color_light = true    
+  # text_color_light = true
 
 [advanced]
- # Custom CSS. 
+ # Custom CSS.
  css_style = "padding-bottom: 0px;"
- 
+
  # CSS class.
  css_class = ""
 
 +++
 
 {{% callout note %}}
-También te recomendamos echar un vistazo a las [**prácticas virtuales**](http://www.fqsaja.com/?page_id=7430) del **Departamento de Física y Química del IES Valle del Saja**.
+También te recomendamos echar un vistazo a la recopilación [**Prácticas de química sin riesgos**](https://practicasdequimicasinriesgo.es) y a las [**prácticas virtuales**](http://www.fqsaja.com/?page_id=7430) del **Departamento de Física y Química del IES Valle del Saja**.
+
+[Aquí](https://www.ejemplode.com/escritura/informe-de-un-experimento/) puedes ver y descargar **ejemplos** completos de **informes** de **experimentos**.
 {{% /callout %}}
