@@ -86,7 +86,8 @@ security:
       https://fisiquimicamente-notes-tutor.fisiquimicamente.workers.dev https://cdn.jsdelivr.net
       https://www.gstatic.com https://documentcloud.adobe.com https://*.adobe.io;
       frame-src 'self' https://phet.colorado.edu https://player.vimeo.com https://giphy.com
-      https://tenor.com https://view.genial.ly https://www.ivoox.com https://open.spotify.com
+      https://tenor.com https://view.genially.com https://www.ivoox.com
+      https://open.spotify.com
       https://www.youtube.com https://www.youtube-nocookie.com https://cedec.intef.es
       https://tabla-periodica-colabora-8dea0.web.app https://*.twitter.com https://*.x.com
       https://codepen.io https://imgur.com https://www.imgur.com https://documentcloud.adobe.com

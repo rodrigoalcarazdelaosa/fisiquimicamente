@@ -32,13 +32,13 @@ image:
 # - icon_pack: fas
 #   icon:
 #   name: Genially
-#   url: https://view.genial.ly/5cc9479edecf900f57f5a6ea/interactive-content-jumanji-fisica-y-quimica
+#   url: https://view.genially.com/5cc9479edecf900f57f5a6ea/interactive-content-jumanji-fisica-y-quimica
 type: juegos-cuarto-eso
 commentable: true
 show_related: true
 ---
 
-<div style="width: 100%;"><div style="position: relative; padding-bottom: 56.25%; padding-top: 0; height: 0;"><iframe title="Jumanji de Física y Química interactivo" frameborder="0" width="2133.3333333333335px" height="1200px" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://view.genial.ly/5cc9479edecf900f57f5a6ea" type="text/html" allowscriptaccess="always" allowfullscreen="true" scrolling="yes" allownetworking="all"></iframe> </div> </div>
+<div style="width: 100%;"><div style="position: relative; padding-bottom: 56.25%; padding-top: 0; height: 0;"><iframe title="Jumanji de Física y Química interactivo" frameborder="0" width="2133.3333333333335px" height="1200px" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://view.genially.com/5cc9479edecf900f57f5a6ea" type="text/html" allowscriptaccess="always" allowfullscreen="true" scrolling="yes" allownetworking="all"></iframe> </div> </div>
 
 ## 🎯 Objetivo
 
