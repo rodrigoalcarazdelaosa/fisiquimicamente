@@ -116,7 +116,7 @@ $$
 {{% /callout %}}
 
 ### Prácticas virtuales
-También puedes ver estos excelentes vídeos del [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) donde nos enseñan cómo realizar **prácticas virtuales** relacionadas con el **MRU**:
+También puedes ver estos excelentes vídeos del [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com) donde nos enseñan cómo realizar **prácticas virtuales** relacionadas con el **MRU**:
 
 {{< youtube C-1iJRD-u_I >}}
 
@@ -193,7 +193,7 @@ $$
 {{% /callout %}}
 
 ### Práctica virtual
-También puedes ver este excelente vídeo del [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) donde nos enseñan cómo realizar una **práctica virtual** relacionada con el **MRUA**:
+También puedes ver este excelente vídeo del [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com) donde nos enseñan cómo realizar una **práctica virtual** relacionada con el **MRUA**:
 
 {{< youtube PhfYb7y8cXY >}}
 
@@ -298,7 +298,7 @@ $$
 
 {{% /callout %}}
 
-{{< figure library="true" src="movimientos-4ESO/bola-billar-fqsaja.jpg" title="Fotografía de una bola de billar cayendo. Tomada por el [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com). Más información [aquí](https://twitter.com/fqsaja1/status/1334197067279966208)." lightbox="true" >}}
+{{< figure library="true" src="movimientos-4ESO/bola-billar-fqsaja.jpg" title="Fotografía de una bola de billar cayendo. Tomada por el [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com). Más información [aquí](https://twitter.com/fqsaja1/status/1334197067279966208)." lightbox="true" >}}
 
 ## Encuentros
 Se trata de situaciones en las que dos cuerpos, típicamente moviéndose con un MRU o un MRUA, comienzan en posiciones distintas y acaban encontrándose al cabo de un cierto tiempo.

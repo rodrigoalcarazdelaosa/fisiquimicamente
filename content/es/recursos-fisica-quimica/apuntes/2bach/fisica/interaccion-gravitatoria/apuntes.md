@@ -456,7 +456,7 @@ $$
 [^5]: La realidad es un poco más complicada. A día de hoy tenemos el llamado [Modelo de Referencia Preliminar](https://es.wikipedia.org/wiki/Modelo_de_referencia_preliminar_de_la_Tierra) (PREM por sus siglás en inglés):
     {{< figure library="true" src="interaccion-gravitatoria-2Bach-fisica/g-tierra.svg" title="Se incluyen dos modelos para una Tierra esféricamente simétrica para comparación. La línea recta verde oscura es para una densidad constante igual a la densidad promedio de la Tierra. La línea curva de color verde claro es para una densidad que disminuye linealmente desde el centro a la superficie. La densidad en el centro es la misma que en el PREM, pero la densidad de la superficie se elige de modo que la masa de la esfera sea igual a la masa de la Tierra real. Traducida y adaptada de https://commons.wikimedia.org/wiki/File:EarthGravityPREM.svg." width="100%" lightbox="false" >}}
 
-En esta **práctica virtual** diseñada para 1.º de Bachillerato, el [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) nos propone dos métodos bien diferentes pero igual de eficaces para **determinar** el valor de la **aceleración** de la **gravedad terrestre**:
+En esta **práctica virtual** diseñada para 1.º de Bachillerato, el [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com) nos propone dos métodos bien diferentes pero igual de eficaces para **determinar** el valor de la **aceleración** de la **gravedad terrestre**:
 
 {{< youtube WZRkV4pMB1Q >}}
 

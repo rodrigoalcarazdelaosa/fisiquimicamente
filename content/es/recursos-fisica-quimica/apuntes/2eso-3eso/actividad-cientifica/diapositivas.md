@@ -91,7 +91,7 @@ Estudia los **factores** que **influyen** en el **periodo** de un **péndulo** c
 
 ---
 
-o con estas excelentes **prácticas virtuales** del [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com):
+o con estas excelentes **prácticas virtuales** del [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com):
 
 {{< youtube 2GDKNIyOCSc >}}
 

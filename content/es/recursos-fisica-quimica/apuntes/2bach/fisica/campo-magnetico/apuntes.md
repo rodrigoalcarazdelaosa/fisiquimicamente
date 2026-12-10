@@ -113,7 +113,7 @@ El campo magnético terrestre interacciona con el [viento solar](https://es.wiki
         allowfullscreen>
 </iframe>
 
-También te recomendamos echar un vistazo a este **vídeo** del [**Departamento de Física y Química del IES Valle del Saja**](http://www.fqsaja.com) sobre **magnetismo inducido**:
+También te recomendamos echar un vistazo a este **vídeo** del [**Departamento de Física y Química del IES Valle del Saja**](https://www.fqsaja.com) sobre **magnetismo inducido**:
 
 {{< youtube XGKyOQv2A-g >}}
 
@@ -143,7 +143,7 @@ Posteriormente, [**Ampère**](https://es.wikipedia.org/wiki/André-Marie_Ampère
 Hoy sabemos que el magnetismo de los imanes es debido principalmente al [**momento magnético de espín**](https://es.wikipedia.org/wiki/Momento_magnético#Momento_magnético_de_espín) de los electrones, además de su propio movimiento como postuló Ampère.
 {{% /callout %}}
 
-El [**diamagnetismo**](https://es.wikipedia.org/wiki/Diamagnetismo) da lugar a un fenómeno conocido como [**levitación magnética**](https://es.wikipedia.org/wiki/Levitación_magnética), demostrado en estos **vídeos** del [**Departamento de Física y Química del IES Valle del Saja**](http://www.fqsaja.com):
+El [**diamagnetismo**](https://es.wikipedia.org/wiki/Diamagnetismo) da lugar a un fenómeno conocido como [**levitación magnética**](https://es.wikipedia.org/wiki/Levitación_magnética), demostrado en estos **vídeos** del [**Departamento de Física y Química del IES Valle del Saja**](https://www.fqsaja.com):
 
 {{< youtube lCDcoy3pKxs >}}
 

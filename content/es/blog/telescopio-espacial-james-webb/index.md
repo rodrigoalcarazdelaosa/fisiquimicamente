@@ -271,7 +271,7 @@ Todos los sistemas de Webb están diseñados para sobrevivir a los impactos de *
 Hemos probado los discos de **berilio** en relación con los micrometeoritos utilizando instalaciones de prueba en los Estados Unidos y hemos demostrado que los micrometeoritos tienen efectos insignificantes en el berilio. Los espejos criogénicos de berilio han volado en el espacio expuestos a micrometeoroides sin problemas. El [**Telescopio Espacial Spitzer**](https://es.wikipedia.org/wiki/Telescopio_espacial_Spitzer), lanzado en 2003, tiene un espejo primario de berilio.
 
 {{% callout note %}}
-Aprende más sobre los **elementos químicos** del **Telescopio Espacial James Webb** en [esta **magnífica entrada** del Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com/?p=10088).
+Aprende más sobre los **elementos químicos** del **Telescopio Espacial James Webb** en [esta **magnífica entrada** del Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com/?p=10088).
 {{% /callout %}}
 
 #### ¿Por qué está segmentado el espejo?

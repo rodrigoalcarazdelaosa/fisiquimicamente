@@ -62,7 +62,7 @@ También **ley de Lomonósov-Lavoisier**, ya que fue enunciada independientement
 {{< figure library="true" src="reacciones-quimicas-2ESO-3ESO/combustion-metano.svg" title="Reacción de **combustión** del **metano**, donde cuatro átomos de hidrógeno, cuatro átomos de oxígeno y uno de carbono están presentes antes y después de la reacción. La masa total después de la reacción es la misma que antes de la reacción. Adaptada de https://commons.wikimedia.org/wiki/File:Methane-combustion.svg." lightbox="false" width="100%" >}}
 
 ### Práctica virtual
-Te recomendamos ver este excelente vídeo del [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) donde nos proponen una **práctica virtual** para **determinar** la **fórmula** de un **carbonato alcalino**:
+Te recomendamos ver este excelente vídeo del [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com) donde nos proponen una **práctica virtual** para **determinar** la **fórmula** de un **carbonato alcalino**:
 
 {{< youtube A9D4ARMV0WM >}}
 
@@ -79,7 +79,7 @@ Enunciada por Louis Proust en 1799:
 {{< figure library="true" src="leyes-fundamentales-quimica-1Bach/ley-proporciones-definidas.svg" title="**Ley de las proporciones definidas** basada en la combustión de hidrógeno en oxígeno (reacción del oxihidrógeno). El hidrógeno y el oxígeno siempre reaccionan en una proporción 2:1. Se producen tantas moléculas de agua como moléculas de hidrógeno reaccionan. Traducida y adaptada de https://commons.wikimedia.org/wiki/File:Gesetz_der_multiplen_Proportionen.svg." lightbox="false" width="100%" >}}
 
 ### Práctica virtual
-Te recomendamos ver este excelente vídeo del [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) donde nos proponen una **práctica virtual** relacionada con la **ley de Proust**:
+Te recomendamos ver este excelente vídeo del [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com) donde nos proponen una **práctica virtual** relacionada con la **ley de Proust**:
 
 {{< youtube fPAMzYfUUds >}}
 
@@ -129,7 +129,7 @@ $$
 donde $M$ es la masa molar del gas.
 
 #### Práctica virtual
-Te recomendamos ver este excelente vídeo del [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) donde nos proponen una **práctica virtual** para **determinar** la **masa molar** del **oxígeno**:
+Te recomendamos ver este excelente vídeo del [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com) donde nos proponen una **práctica virtual** para **determinar** la **masa molar** del **oxígeno**:
 
 {{< youtube 9LApku_r5eg >}}
 

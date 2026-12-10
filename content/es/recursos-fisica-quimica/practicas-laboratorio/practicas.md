@@ -86,7 +86,7 @@ subtitle = "Propuestas de laboratorio con actividades y experimentos"
 +++
 
 {{% callout note %}}
-También te recomendamos echar un vistazo a la recopilación [**Prácticas de química sin riesgos**](https://practicasdequimicasinriesgo.es) y a las [**prácticas virtuales**](http://www.fqsaja.com/?page_id=7430) del **Departamento de Física y Química del IES Valle del Saja**.
+También te recomendamos echar un vistazo a la recopilación [**Prácticas de química sin riesgos**](https://practicasdequimicasinriesgo.es) y a las [**prácticas virtuales**](https://www.fqsaja.com/?page_id=7430) del **Departamento de Física y Química del IES Valle del Saja**.
 
 [Aquí](https://www.ejemplode.com/escritura/informe-de-un-experimento/) puedes ver y descargar **ejemplos** completos de **informes** de **experimentos**.
 {{% /callout %}}

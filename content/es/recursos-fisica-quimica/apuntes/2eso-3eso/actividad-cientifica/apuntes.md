@@ -104,7 +104,7 @@ Puedes poner en práctica el **método científico** estudiando los **factores**
 
 <iframe src="https://phet.colorado.edu/sims/html/pendulum-lab/latest/pendulum-lab_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
-o con estas excelentes **prácticas virtuales** del [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com):
+o con estas excelentes **prácticas virtuales** del [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com):
 
 {{< youtube 2GDKNIyOCSc >}}
 

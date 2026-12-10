@@ -101,7 +101,7 @@ $$
 {{% /callout %}}
 
 ### Pràctiques virtuals
-També pots veure aquests excel·lents vídeos del [Departament de Física i Química de l'IES Valle del Saja](http://www.fqsaja.com) on ens ensenyen com realitzar **pràctiques virtuals** relacionades amb el **MRU**:
+També pots veure aquests excel·lents vídeos del [Departament de Física i Química de l'IES Valle del Saja](https://www.fqsaja.com) on ens ensenyen com realitzar **pràctiques virtuals** relacionades amb el **MRU**:
 
 {{< youtube C-1iJRD-u_I >}}
 
@@ -173,7 +173,7 @@ $$
 {{% /callout %}}
 
 ### Pràctica virtual
-També podeu veure aquest excel·lent vídeo del [Departament de Física i Química de l'IES Valle del Saja](http://www.fqsaja.com) on ens ensenyen com realitzar una **pràctica virtual** relacionada amb el **MRUA** :
+També podeu veure aquest excel·lent vídeo del [Departament de Física i Química de l'IES Valle del Saja](https://www.fqsaja.com) on ens ensenyen com realitzar una **pràctica virtual** relacionada amb el **MRUA** :
 
 {{< youtube PhfYb7y8cXY >}}
 
@@ -266,7 +266,7 @@ Utilitzant l'equació (3)
 
 {{% /callout %}}
 
-{{< figure library="true" src="movimientos-4ESO/bola-billar-fqsaja.jpg" title="Fotografia d'una bola de billar caient. Presa pel [Departament de Física i Química de l'IES Valle del Saja](http://www.fqsaja.com). Més informació [aquí](https://twitter.com/fqsaja1/status/1334197067279966208)." lightbox="true" >}}
+{{< figure library="true" src="movimientos-4ESO/bola-billar-fqsaja.jpg" title="Fotografia d'una bola de billar caient. Presa pel [Departament de Física i Química de l'IES Valle del Saja](https://www.fqsaja.com). Més informació [aquí](https://twitter.com/fqsaja1/status/1334197067279966208)." lightbox="true" >}}
 
 ## Trobades
 Es tracta de situacions en les quals dos cossos, típicament movent-se amb un MRU o un MRUA, comencen en posicions distintes i acaben trobant-se al cap d'un cert temps.

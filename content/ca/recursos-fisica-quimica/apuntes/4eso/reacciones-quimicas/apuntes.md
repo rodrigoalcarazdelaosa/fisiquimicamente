@@ -297,7 +297,7 @@ $$
 {{% /callout %}}
 
 ## Pràctica virtual
-Et recomanem veure aquest preciós vídeo/curt-documental del [Departament de Física i Química de l'IES Valle del Saja](http://www.fqsaja.com) on es planteja, de manera qualitativa, una seqüència de cinc reaccions químiques que partint de coure, entre altres metalls, desemboca de nou en aquest metall:
+Et recomanem veure aquest preciós vídeo/curt-documental del [Departament de Física i Química de l'IES Valle del Saja](https://www.fqsaja.com) on es planteja, de manera qualitativa, una seqüència de cinc reaccions químiques que partint de coure, entre altres metalls, desemboca de nou en aquest metall:
 
 {{< youtube KFcRVAjuxAM >}}
 

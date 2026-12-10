@@ -77,7 +77,7 @@ Us recomanem passar-vos per la secció d'[**Història de la Ciència**](https://
 ### 1a llei (llei de la inèrcia)
 > Tot cos preserva el seu estat de repòs o moviment rectilini uniforme llevat que hi actuï una força.
 
-Al següent vídeo del [Departament de Física i Química de l'IES Valle del Saja](http://www.fqsaja.com) pots veure un exemple de com els objectes tendeixen a mantenir el seu estat de repòs, utilitzant un polsador de bolígraf i una càmera d'alta velocitat:
+Al següent vídeo del [Departament de Física i Química de l'IES Valle del Saja](https://www.fqsaja.com) pots veure un exemple de com els objectes tendeixen a mantenir el seu estat de repòs, utilitzant un polsador de bolígraf i una càmera d'alta velocitat:
 
 {{< youtube 1-FP1_oD-zI >}}
 
@@ -131,7 +131,7 @@ Pots aprendre més sobre la naturalesa del fregament amb aquesta **simulació**:
 
 <iframe src="https://phet.colorado.edu/sims/html/friction/latest/friction_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
-També podeu veure aquest excel·lent vídeo del [Departament de Física i Química de l'IES Valle del Saja](http://www.fqsaja.com) on ens ensenyen com realitzar una **pràctica virtual per determinar coeficients de fregament**:
+També podeu veure aquest excel·lent vídeo del [Departament de Física i Química de l'IES Valle del Saja](https://www.fqsaja.com) on ens ensenyen com realitzar una **pràctica virtual per determinar coeficients de fregament**:
 
 {{< youtube x2vUbOPB1W8 >}}
 

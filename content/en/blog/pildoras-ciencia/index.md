@@ -16,7 +16,7 @@ image:
   caption: "https://twitter.com/fqsaja1/status/1268079331424731136"
 ---
 
-The [Department of Physics and Chemistry of IES Valle del Saja](http://www.fqsaja.com) recently delighted us with [an excellent thread 🧵 about "*10 things you can do, study or reflect on in the classroom*"](https://twitter.com/fqsaja1/status/1280438568318574592).
+The [Department of Physics and Chemistry of IES Valle del Saja](https://www.fqsaja.com) recently delighted us with [an excellent thread 🧵 about "*10 things you can do, study or reflect on in the classroom*"](https://twitter.com/fqsaja1/status/1280438568318574592).
 
 {{% toc %}}
 

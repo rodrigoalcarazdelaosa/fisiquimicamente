@@ -212,7 +212,7 @@ La materia puede **cambiar** de **estado** al **variar** la **presión** o **tem
 {{< figure library="true" src="materia-2ESO-3ESO/cambios-estado.svg" lightbox="false" width="100%" >}}
 
 {{% callout note %}}
-Si quieres **aprender más** sobre la **naturaleza** de los **cambios** de **estado**, te recomendamos leer [esta **entrada** del **blog** del **IES Valle del Saja**](http://www.fqsaja.com/?p=10513).
+Si quieres **aprender más** sobre la **naturaleza** de los **cambios** de **estado**, te recomendamos leer [esta **entrada** del **blog** del **IES Valle del Saja**](https://www.fqsaja.com/?p=10513).
 {{% /callout %}}
 
 Además, **durante** un **cambio** de **estado** la **temperatura** permanece **constante**, como se muestra en la siguiente curva de calentamiento (temperatura$-$tiempo) de una sustancia pura:
@@ -221,7 +221,7 @@ Además, **durante** un **cambio** de **estado** la **temperatura** permanece **
 
 Las **temperaturas** (o puntos) de **fusión** y **ebullición** (ambas aumentan con la presión) son, al igual que la densidad, **propiedades características** de la materia.
 
-También puedes ver esta excelente **práctica virtual** del [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) donde nos enseñan cómo realizar una **gráfica** de **enfriamiento** del **naftaleno**:
+También puedes ver esta excelente **práctica virtual** del [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com) donde nos enseñan cómo realizar una **gráfica** de **enfriamiento** del **naftaleno**:
 
 {{< youtube j1N81E1ys34 >}}
 

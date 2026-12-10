@@ -86,5 +86,5 @@ donde $E$ es la energía del fotón, $h$ la constante de Planck y $\nu$ la frecu
 {{< youtube gaXWdHFg1dE >}}
 
 {{% callout note %}}
-El [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) nos mostraba también los **espectros** a la **llama** de varios elementos químicos en [esta **píldora** de **ciencia**]({{< relref "/blog/pildoras-ciencia#2-espectros-a-la-llama" >}}).
+El [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com) nos mostraba también los **espectros** a la **llama** de varios elementos químicos en [esta **píldora** de **ciencia**]({{< relref "/blog/pildoras-ciencia#2-espectros-a-la-llama" >}}).
 {{% /callout %}}

@@ -133,7 +133,7 @@ El campo magnético terrestre interacciona con el [viento solar](https://es.wiki
 
 ---
 
-También te recomendamos echar un vistazo a este **vídeo** del [**Departamento de Física y Química del IES Valle del Saja**](http://www.fqsaja.com) sobre **magnetismo inducido**:
+También te recomendamos echar un vistazo a este **vídeo** del [**Departamento de Física y Química del IES Valle del Saja**](https://www.fqsaja.com) sobre **magnetismo inducido**:
 
 {{< youtube XGKyOQv2A-g >}}
 
@@ -185,7 +185,7 @@ Estas corrientes están orientadas de forma que sus efectos se suman ([ferromagn
 
 ---
 
-El [**diamagnetismo**](https://es.wikipedia.org/wiki/Diamagnetismo) da lugar a un fenómeno conocido como [**levitación magnética**](https://es.wikipedia.org/wiki/Levitación_magnética), demostrado en estos **vídeos** del [**Departamento de Física y Química del IES Valle del Saja**](http://www.fqsaja.com):
+El [**diamagnetismo**](https://es.wikipedia.org/wiki/Diamagnetismo) da lugar a un fenómeno conocido como [**levitación magnética**](https://es.wikipedia.org/wiki/Levitación_magnética), demostrado en estos **vídeos** del [**Departamento de Física y Química del IES Valle del Saja**](https://www.fqsaja.com):
 
 ---
 

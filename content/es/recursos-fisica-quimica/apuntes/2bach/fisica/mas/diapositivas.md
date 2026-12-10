@@ -52,7 +52,7 @@ Son **ejemplos** de **MAS** el [movimiento de una masa unida a un muelle](#/8/1)
 
 ---
 
-Aquí el [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) nos lo demuestra con esta máquina que dibuja ondas:
+Aquí el [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com) nos lo demuestra con esta máquina que dibuja ondas:
 
 {{< youtube W1qVW-Gvj7U >}}
 

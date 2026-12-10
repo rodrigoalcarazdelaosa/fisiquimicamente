@@ -32,7 +32,7 @@ show_related: true
 ---
 
 {{% callout note %}}
-Actividad adaptada del [blog de Física y Química *EL GATO DE SCHRÖDINGER*](https://www3.gobiernodecanarias.org/medusa/ecoblog/mramrodp/?p=3306) de [María D. Ramírez](https://twitter.com/Maria_fyq2000) por parte de [**Soraya Blanco**](https://twitter.com/BlancoSoraya) del [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com).
+Actividad adaptada del [blog de Física y Química *EL GATO DE SCHRÖDINGER*](https://www3.gobiernodecanarias.org/medusa/ecoblog/mramrodp/?p=3306) de [María D. Ramírez](https://twitter.com/Maria_fyq2000) por parte de [**Soraya Blanco**](https://twitter.com/BlancoSoraya) del [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com).
 {{% /callout %}}
 
 De acuerdo con el [**Artículo 54** del **Reglamento General** de **Circulación**](https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514&p=20211221&tn=1#a54), es obligatorio dejar una **distancia** de **seguridad** entre los vehículos que circulan en una vía.
