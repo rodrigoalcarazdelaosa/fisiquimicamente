@@ -69,6 +69,7 @@ export default function initNotesTutor(root, data, environment = globalThis, imp
   const find = (selector) => root.querySelector(selector);
   const toggle = find('.notes-tutor-toggle');
   const panel = find('.notes-tutor-panel');
+  const fullscreen = find('.notes-tutor-fullscreen');
   const question = find('textarea');
   const send = find('.notes-tutor-send');
   const status = find('.notes-tutor-status');
@@ -167,6 +168,14 @@ export default function initNotesTutor(root, data, environment = globalThis, imp
     });
   }
 
+  function setFullscreen(enabled) {
+    panel.setAttribute('data-fullscreen', String(enabled));
+    fullscreen.setAttribute('aria-pressed', String(enabled));
+    const label = enabled ? strings.exit_fullscreen : strings.fullscreen;
+    fullscreen.setAttribute('aria-label', label);
+    fullscreen.setAttribute('title', label);
+  }
+
   function setOpen(open, savedSelection) {
     if (open) {
       if (savedSelection) captureRange(savedSelection.range, savedSelection.text);
@@ -179,6 +188,7 @@ export default function initNotesTutor(root, data, environment = globalThis, imp
       updateContext();
       (desktop.matches ? question : find('.notes-tutor-close')).focus({ preventScroll: true });
     } else {
+      setFullscreen(false);
       question.blur();
       toggle.focus({ preventScroll: true });
     }
@@ -379,10 +389,12 @@ export default function initNotesTutor(root, data, environment = globalThis, imp
   }
 
   find('.notes-tutor-close').addEventListener('click', () => setOpen(false));
+  fullscreen.addEventListener('click', () => setFullscreen(fullscreen.getAttribute('aria-pressed') !== 'true'));
   root.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !panel.hidden) {
       event.preventDefault();
-      setOpen(false);
+      if (fullscreen.getAttribute('aria-pressed') === 'true') setFullscreen(false);
+      else setOpen(false);
     }
   });
   document.addEventListener('selectionchange', captureSelection);
@@ -405,6 +417,7 @@ export default function initNotesTutor(root, data, environment = globalThis, imp
       question.blur();
       panel.hidden = true;
       toggle.setAttribute('aria-expanded', 'false');
+      setFullscreen(false);
     }
   });
   function updateViewport() {
@@ -412,6 +425,7 @@ export default function initNotesTutor(root, data, environment = globalThis, imp
     if (!viewport || desktop.matches) {
       root.style.removeProperty('--tutor-keyboard-offset');
       root.style.removeProperty('--tutor-viewport-height');
+      root.style.removeProperty('--tutor-viewport-top');
       root.setAttribute('data-keyboard-open', 'false');
       return;
     }
@@ -419,6 +433,7 @@ export default function initNotesTutor(root, data, environment = globalThis, imp
     root.setAttribute('data-keyboard-open', String(keyboardOffset > 100));
     root.style.setProperty('--tutor-keyboard-offset', keyboardOffset + 'px');
     root.style.setProperty('--tutor-viewport-height', viewport.height + 'px');
+    root.style.setProperty('--tutor-viewport-top', viewport.offsetTop + 'px');
   }
   window.visualViewport?.addEventListener('resize', updateViewport);
   window.visualViewport?.addEventListener('scroll', updateViewport);
