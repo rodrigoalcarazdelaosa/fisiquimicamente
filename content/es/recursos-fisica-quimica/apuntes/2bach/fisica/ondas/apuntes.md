@@ -438,7 +438,7 @@ $$
 
 <iframe loading=lazy src="https://phet.colorado.edu/sims/html/sound-waves/latest/sound-waves_all.html?locale=es" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
-En este **vídeo-demostración**, el [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) recupera un instrumento clásico como es el [**tubo** de **Kundt**](https://es.wikipedia.org/wiki/Tubo_de_Kundt) para **determinar** la **velocidad** del **sonido** (unos 343&thinsp;m/s a 20&thinsp;&deg;C):
+En este **vídeo-demostración**, el [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com) recupera un instrumento clásico como es el [**tubo** de **Kundt**](https://es.wikipedia.org/wiki/Tubo_de_Kundt) para **determinar** la **velocidad** del **sonido** (unos 343&thinsp;m/s a 20&thinsp;&deg;C):
 
 {{< youtube JD7vWX6y0zk >}}
 
@@ -778,7 +778,7 @@ $$
 
 <iframe loading=lazy src="https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_all.html?locale=es" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
-o este **vídeo** del [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com):
+o este **vídeo** del [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com):
 
 {{< youtube LmMu5m6Rb2c >}}
 
@@ -788,7 +788,7 @@ El [***rolling shutter***](https://es.wikipedia.org/wiki/Rolling_shutter) nos pe
 
 ##### Fenómenos de resonancia
 
-Os dejamos aquí unos cuantos **vídeos** del [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com):
+Os dejamos aquí unos cuantos **vídeos** del [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com):
 
 - [**Tubo** de **Rubens**](https://es.wikipedia.org/wiki/Tubo_de_Rubens):
 

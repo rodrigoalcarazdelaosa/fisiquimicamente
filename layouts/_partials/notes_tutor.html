@@ -1,6 +1,6 @@
 {{ $page := .page }}
 {{ $strings := dict }}
-{{ range slice "title" "close" "intro" "reading" "selected" "clear_selection" "conversation" "question" "placeholder" "send" "reset" "pending" "thinking" "error" "unavailable" "rate_limit" "timeout" "truncated" "interrupted" "you" "assistant" "pin" "unpin" "suggest_simple" "suggest_example" }}
+{{ range slice "title" "close" "fullscreen" "exit_fullscreen" "intro" "reading" "selected" "clear_selection" "conversation" "question" "placeholder" "send" "reset" "pending" "thinking" "error" "unavailable" "rate_limit" "timeout" "truncated" "interrupted" "you" "assistant" "pin" "unpin" "suggest_simple" "suggest_example" }}
   {{ $strings = merge $strings (dict . (i18n (printf "notes_tutor_%s" .))) }}
 {{ end }}
 {{ $endpoint := site.Params.notes_tutor.endpoint | default "" }}
@@ -19,7 +19,15 @@
   <section class="notes-tutor-panel" id="notes-tutor-panel" aria-labelledby="notes-tutor-title" hidden>
     <div class="notes-tutor-header">
       <h2 id="notes-tutor-title">{{ $strings.title }}</h2>
-      <button class="notes-tutor-close" type="button" aria-label="{{ $strings.close }}">×</button>
+      <div class="notes-tutor-header-actions">
+        <button class="notes-tutor-fullscreen" type="button" aria-label="{{ $strings.fullscreen }}" title="{{ $strings.fullscreen }}" aria-pressed="false">
+          <svg class="notes-tutor-expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+          <svg class="notes-tutor-collapse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h5V4M15 4v5h5M20 15h-5v5M9 20v-5H4"/></svg>
+        </button>
+        <button class="notes-tutor-close" type="button" aria-label="{{ $strings.close }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      </div>
     </div>
     <div class="notes-tutor-body">
       <p class="notes-tutor-intro">{{ $strings.intro }}</p>

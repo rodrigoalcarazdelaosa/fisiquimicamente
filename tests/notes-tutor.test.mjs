@@ -33,6 +33,7 @@ function setup(options = {}) {
       this.parentNode = null; this.connected = false;
     }
     setAttribute(name, value) { this.attributes[name] = value; }
+    getAttribute(name) { return this.attributes[name] ?? null; }
     querySelectorAll() { return []; }
     focus() { activeElement = this; }
     blur() { activeElement = null; }
@@ -41,7 +42,7 @@ function setup(options = {}) {
     '.notes-tutor-toggle', '.notes-tutor-panel', 'textarea', '.notes-tutor-send',
     '.notes-tutor-status', '.notes-tutor-messages', '.notes-tutor-reset',
     '.notes-tutor-selection', '.notes-tutor-clear-selection', '.notes-tutor-section',
-    '.notes-tutor-close', 'form', '.notes-tutor-pin', '.notes-tutor-selection-details',
+    '.notes-tutor-close', '.notes-tutor-fullscreen', 'form', '.notes-tutor-pin', '.notes-tutor-selection-details',
     '.notes-tutor-body',
   ];
   const elements = Object.fromEntries(selectors.map((name) => [name, new Element()]));
@@ -89,7 +90,8 @@ function setup(options = {}) {
   const data = {
     title: 'Ondas', sections,
     endpoint: options.endpoint || '', language: 'es', url: 'https://fisiquimicamente.com/recursos-fisica-quimica/apuntes/ondas/', tags: ['2º Bach'],
-    strings: { selected: 'Fragmento seleccionado', pending: 'Próximamente', pin: 'Fijar apartado', unpin: 'Seguir lectura',
+    strings: { fullscreen: 'Pantalla completa', exit_fullscreen: 'Salir de pantalla completa',
+      selected: 'Fragmento seleccionado', pending: 'Próximamente', pin: 'Fijar apartado', unpin: 'Seguir lectura',
       suggest_simple: 'Explícalo más fácil', suggest_example: 'Ponme un ejemplo', you: 'Tú', assistant: 'Tutor',
       rate_limit: 'Espera un minuto', thinking: 'Pensando', error: 'Error', truncated: 'Puedes pedir al tutor que continúe.',
       interrupted: 'Respuesta interrumpida; puedes pedir que continúe.', unavailable: 'No disponible' },
@@ -213,12 +215,47 @@ test('on mobile opening the tutor closes the TOC and opening the TOC closes the 
   assert.equal(ui.elements['.notes-tutor-toggle'].attributes['aria-expanded'], 'false');
 });
 
+test('fullscreen toggles without losing the draft and Escape restores before closing', () => {
+  const ui = setup(); ui.open();
+  const button = ui.elements['.notes-tutor-fullscreen'];
+  const panel = ui.elements['.notes-tutor-panel'];
+  ui.elements.textarea.value = 'Mi pregunta';
+  button.dispatchEvent(new Event('click'));
+  assert.equal(panel.attributes['data-fullscreen'], 'true');
+  assert.equal(button.attributes['aria-pressed'], 'true');
+  assert.equal(button.attributes['aria-label'], 'Salir de pantalla completa');
+  const escape = new Event('keydown', { cancelable: true });
+  Object.defineProperty(escape, 'key', { value: 'Escape' });
+  ui.root.dispatchEvent(escape);
+  assert.equal(panel.attributes['data-fullscreen'], 'false');
+  assert.equal(button.attributes['aria-label'], 'Pantalla completa');
+  assert.equal(panel.hidden, false);
+  assert.equal(ui.elements.textarea.value, 'Mi pregunta');
+  ui.root.dispatchEvent(escape);
+  assert.equal(panel.hidden, true);
+});
+
+test('closing fullscreen resets it for the next opening, including when opening the mobile TOC', () => {
+  const ui = setup({ mobile: true }); ui.open();
+  const button = ui.elements['.notes-tutor-fullscreen'];
+  button.dispatchEvent(new Event('click'));
+  ui.elements['.notes-tutor-close'].dispatchEvent(new Event('click'));
+  ui.open();
+  assert.equal(button.attributes['aria-pressed'], 'false');
+  button.dispatchEvent(new Event('click'));
+  ui.toc.open = true; ui.toc.dispatchEvent(new Event('toggle'));
+  ui.open();
+  assert.equal(button.attributes['aria-pressed'], 'false');
+});
+
 test('mobile viewport changes account for the on-screen keyboard', () => {
   const ui = setup({ mobile: true });
   ui.window.visualViewport.height = 430;
+  ui.window.visualViewport.offsetTop = 20;
   ui.window.visualViewport.dispatchEvent(new Event('resize'));
-  assert.equal(ui.root.style.values['--tutor-keyboard-offset'], '370px');
+  assert.equal(ui.root.style.values['--tutor-keyboard-offset'], '350px');
   assert.equal(ui.root.style.values['--tutor-viewport-height'], '430px');
+  assert.equal(ui.root.style.values['--tutor-viewport-top'], '20px');
   assert.equal(ui.root.attributes['data-keyboard-open'], 'true');
 });
 

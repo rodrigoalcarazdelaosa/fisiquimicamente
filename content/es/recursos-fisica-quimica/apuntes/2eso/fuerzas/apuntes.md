@@ -52,7 +52,7 @@ Os recomendamos pasaros por la sección de [**Historia de la Ciencia**](https://
 #### 1. Ley de la inercia
 > Todo cuerpo preserva su estado de reposo o movimiento rectilíneo uniforme salvo que actúe una fuerza sobre él.
 
-En el siguiente vídeo del [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) puedes ver un ejemplo de cómo los objetos tienden a mantener su estado de reposo, utilizando un pulsador de bolígrafo y una cámara de alata velocidad:
+En el siguiente vídeo del [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com) puedes ver un ejemplo de cómo los objetos tienden a mantener su estado de reposo, utilizando un pulsador de bolígrafo y una cámara de alata velocidad:
 
 {{< youtube 1-FP1_oD-zI >}}
 
@@ -93,7 +93,7 @@ Puedes aprender más sobre **masas**, **resortes** y la **ley** de **Hooke** con
 <iframe src="https://phet.colorado.edu/sims/html/hookes-law/latest/hookes-law_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
 #### Práctica virtual
-También puedes ver este excelente vídeo del [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) donde nos enseñan cómo realizar una **práctica virtual** relacionada con la **ley** de **Hooke**:
+También puedes ver este excelente vídeo del [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com) donde nos enseñan cómo realizar una **práctica virtual** relacionada con la **ley** de **Hooke**:
 
 {{< youtube YQCM7ayoOr4 >}}
 

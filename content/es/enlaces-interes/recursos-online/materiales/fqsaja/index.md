@@ -11,10 +11,10 @@ build:
   render: never
 
 # Optional external URL for project (replaces project detail page).
-external_link: http://www.fqsaja.com
+external_link: https://www.fqsaja.com
 
 image:
-  caption: http://www.fqsaja.com
+  caption: https://www.fqsaja.com
   focal_point: Smart
 url: "/enlaces-recursos-online/fqsaja/"
 type: enlaces-recursos-online

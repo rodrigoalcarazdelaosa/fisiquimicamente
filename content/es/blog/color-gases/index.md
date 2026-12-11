@@ -86,7 +86,7 @@ No solo tenemos tubos de descarga de hidrógeno; también de muchos otros gases,
 {{< figure src="espectros-gases.png" title="Tubos de descarga y espectros de emisión visible del helio (similar al hidrógeno, pero con dos electrones en el nivel 1s en el estado fundamental en vez de uno) el neón y el oxígeno. Al tener más electrones, hay más líneas de emisión en el rango visible. Fuente: http://rsefalicante.umh.es/TemasColor/color04.htm." lightbox="true" >}}
 
 {{% callout note %}}
-El [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) nos regala [esta preciosa 💊 **píldora**]({{< relref "/blog/pildoras-ciencia#5-espectros-en-tubos-de-descarga" >}}) dedicada a los **espectros** en **tubos** de **descarga**.
+El [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com) nos regala [esta preciosa 💊 **píldora**]({{< relref "/blog/pildoras-ciencia#5-espectros-en-tubos-de-descarga" >}}) dedicada a los **espectros** en **tubos** de **descarga**.
 {{% /callout %}}
 
 Esta es la base de las [**lámparas de descarga**](https://es.wikipedia.org/wiki/Lámpara_de_descarga), como las naranjas que aún hay en muchas ciudades, donde la especie atómica usada para lograr esa emisión es el [sodio](https://es.wikipedia.org/wiki/Lámpara_de_vapor_de_sodio).

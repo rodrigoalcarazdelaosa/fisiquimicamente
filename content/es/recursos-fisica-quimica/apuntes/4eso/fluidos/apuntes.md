@@ -68,7 +68,7 @@ En el SI la presión se mide en $\mathrm{N/m^2}$, que recibe el nombre de **pasc
 
 > Todo cambio de presión en un punto de un fluido incompresible encerrado en un recipiente de paredes indeformables se transmite con igual intensidad en todas las direcciones y en todos los puntos del fluido.
 
-En el siguiente vídeo del [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) puedes ver una demostración muy extendida del **principio de Pascal**, que "*consiste en rellenar con agua un recipiente esférico hueco al que se le han practicado diversos orificios. Mediante una jeringuilla acoplada al dispositivo, se le aplica una sobrepresión al fluido que contiene. Dado que la presión se transmite por igual a todos los puntos, el agua saldrá con la misma velocidad por todos los agujeros de la esfera*":
+En el siguiente vídeo del [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com) puedes ver una demostración muy extendida del **principio de Pascal**, que "*consiste en rellenar con agua un recipiente esférico hueco al que se le han practicado diversos orificios. Mediante una jeringuilla acoplada al dispositivo, se le aplica una sobrepresión al fluido que contiene. Dado que la presión se transmite por igual a todos los puntos, el agua saldrá con la misma velocidad por todos los agujeros de la esfera*":
 
 {{< youtube iPQ3WORwUYQ >}}
 
@@ -121,7 +121,7 @@ $$
 
 {{% /callout %}}
 
-En el siguiente vídeo el [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) logra reproducir a pequeña escala el funcionamiento de un elevador hidráulico mediante un esquemático modelo con dos jeringuillas:
+En el siguiente vídeo el [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com) logra reproducir a pequeña escala el funcionamiento de un elevador hidráulico mediante un esquemático modelo con dos jeringuillas:
 
 {{< vimeo id=209053495 title="Elevador hidráulico con dos jeringuillas" >}}
 
@@ -255,7 +255,7 @@ $$
 {{% /callout %}}
 
 #### Práctica virtual
-También puedes ver este excelente vídeo del [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) donde nos enseñan cómo realizar una **práctica virtual para determinar densidades y fuerzas de empuje**:
+También puedes ver este excelente vídeo del [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com) donde nos enseñan cómo realizar una **práctica virtual para determinar densidades y fuerzas de empuje**:
 
 {{< youtube o7v9Kbs6e8Y >}}
 
@@ -285,7 +285,7 @@ p_\text{atm} = d_\text{Hg}\cdot g\cdot h &= 13\thinspace595.1\thinspace\mathrm{k
 \end{align*}
 $$
 
-El [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) nos muestra esta célebre experiencia en el siguiente vídeo:
+El [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com) nos muestra esta célebre experiencia en el siguiente vídeo:
 
 {{< vimeo id=110619312 title="Experimento de Torricelli" >}}
 
@@ -302,11 +302,11 @@ En 1654, el científico alemán y burgomaestre de Magdeburgo **Otto von Guericke
 
 {{< figure library="true" src="fluidos-4ESO/hemisferios-Magdeburgo.jpg" title="Versión coloreada del grabado de [Gaspar Schott](https://www.gabinetedelgrabado.com/galer%C3%ADa/la-revolución-de-las-ciencias-s-xvii/schott-1608-1666/) del experimento de Otto von Guericke de los hemisferios de Magdeburgo. Crédito: [Science Source](https://www.sciencesource.com/archive/Magdeburg-Hemispheres--17th-Century-SS2636797.html)." lightbox="true" >}}
 
-En este vídeo del [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) puedes ser testigo de *la verdadera lucha de los caballos contra la presión atmosférica*:
+En este vídeo del [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com) puedes ser testigo de *la verdadera lucha de los caballos contra la presión atmosférica*:
 
 {{< vimeo id=33482842 title="Hemisferios de Magdeburgo con caballos" >}}
 
-En este otro vídeo, también el [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) reproduce otras extraordinarias demostraciones que el propio Otto Von Guericke recoge en su libro:
+En este otro vídeo, también el [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com) reproduce otras extraordinarias demostraciones que el propio Otto Von Guericke recoge en su libro:
 
 {{< vimeo id=67896094 title="Demostraciones de la presión atmosférica de Otto von Guericke" >}}
 
@@ -329,6 +329,6 @@ Un **anticiclón** es una zona atmosférica de **alta presión**, en la cual la 
 {{< figure library="true" src="fluidos-4ESO/borrasca-anticiclon.jpg" lightbox="true" >}}
 
 ## Cortometraje-documental
-En este cortometraje-documental del [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) "*se somete a diversas revisiones el controvertido experimento conocido como tonel de Pascal*", ideado por el propio Pascal para demostrar de forma definitiva el principio que lleva su nombre:
+En este cortometraje-documental del [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com) "*se somete a diversas revisiones el controvertido experimento conocido como tonel de Pascal*", ideado por el propio Pascal para demostrar de forma definitiva el principio que lleva su nombre:
 
 {{< youtube GuCGcOkoK5E >}}

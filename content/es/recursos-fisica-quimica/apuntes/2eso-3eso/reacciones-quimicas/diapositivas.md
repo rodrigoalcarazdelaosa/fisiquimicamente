@@ -59,7 +59,7 @@ Cualquier cambio en el que la **naturaleza** de la **sustancia no** se **modific
 #### Ejemplos
 Cambios de posición (movimientos), deformaciones, variaciones de temperatura, cambios de estado.
 
-> Si quieres **aprender más** sobre la **naturaleza** de los **cambios** de **estado**, te recomendamos leer [esta **entrada** del **blog** del **IES Valle del Saja**](http://www.fqsaja.com/?p=10513).
+> Si quieres **aprender más** sobre la **naturaleza** de los **cambios** de **estado**, te recomendamos leer [esta **entrada** del **blog** del **IES Valle del Saja**](https://www.fqsaja.com/?p=10513).
 
 ---
 
@@ -271,7 +271,7 @@ y la **reacción** queda **ajustada**.
 
 ---
 
-> [El Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) nos comparte [este **guion**](https://docs.google.com/document/d/1K9RQooOrRDsAOyb4tpj8vatrLBP3fLLE/edit) para dirigir una **actividad** sobre **ajuste** de **reacciones químicas**.
+> [El Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com) nos comparte [este **guion**](https://docs.google.com/document/d/1K9RQooOrRDsAOyb4tpj8vatrLBP3fLLE/edit) para dirigir una **actividad** sobre **ajuste** de **reacciones químicas**.
 
 {{% /section %}}
 

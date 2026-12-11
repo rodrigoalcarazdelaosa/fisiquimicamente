@@ -78,7 +78,7 @@ Os recomendamos pasaros por la sección de [**Historia de la Ciencia**](https://
 ### 1ª ley (ley de la inercia)
 > Todo cuerpo preserva su estado de reposo o movimiento rectilíneo uniforme salvo que actúe una fuerza sobre él.
 
-En el siguiente vídeo del [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) puedes ver un ejemplo de cómo los objetos tienden a mantener su estado de reposo, utilizando un pulsador de bolígrafo y una cámara de alata velocidad:
+En el siguiente vídeo del [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com) puedes ver un ejemplo de cómo los objetos tienden a mantener su estado de reposo, utilizando un pulsador de bolígrafo y una cámara de alata velocidad:
 
 {{< youtube 1-FP1_oD-zI >}}
 
@@ -137,7 +137,7 @@ Puedes aprender más sobre la naturaleza del rozamiento con esta **simulación**
 
 <iframe src="https://phet.colorado.edu/sims/html/friction/latest/friction_es.html" width="100%" height="600" scrolling="no" allowfullscreen></iframe>
 
-También puedes ver este excelente vídeo del [Departamento de Física y Química del IES Valle del Saja](http://www.fqsaja.com) donde nos enseñan cómo realizar una **práctica virtual para determinar coeficientes de rozamiento**:
+También puedes ver este excelente vídeo del [Departamento de Física y Química del IES Valle del Saja](https://www.fqsaja.com) donde nos enseñan cómo realizar una **práctica virtual para determinar coeficientes de rozamiento**:
 
 {{< youtube x2vUbOPB1W8 >}}
 
