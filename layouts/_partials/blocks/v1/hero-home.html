@@ -6,7 +6,7 @@
 {{ $page := .wcPage }}
 {{ $block := .wcBlock }}
 {{ $bg := $block.Params.design.background }}
-{{ $christmas := and $page.IsHome (site.Params.seasonal.christmas | default false) }}
+{{ $christmas := and $page.IsHome (eq (partial "functions/seasonal_theme.html" site) "christmas") }}
 
 {{ if $block.Params.hero_media }}
 <div class="hero-layout justify-content-center">

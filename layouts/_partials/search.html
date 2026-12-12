@@ -1,6 +1,9 @@
 {{/* Local search dialog. */}}
-{{ $search_provider := lower site.Params.features.search.provider }}
-{{ if eq $search_provider "wowchemy" }}
+{{ $lang := .Lang }}
+{{ with site.SearchClient }}
+{{ $client := . }}
+{{ if hugo.IsProduction }}{{ $client = $client | minify }}{{ end }}
+{{ $client = $client | fingerprint }}
 <dialog class="search-modal" id="search" aria-labelledby="search-title">
   <div class="container">
     <section class="search-header">
@@ -17,10 +20,11 @@
       <div id="search-box">
         <input name="q" id="search-query" placeholder="{{i18n "search_placeholder"}}" autocapitalize="off"
         autocomplete="off" autocorrect="off" spellcheck="false" type="search" class="form-control" autofocus
-        aria-label="{{i18n "search_placeholder"}}">
+        aria-label="{{i18n "search_placeholder"}}" aria-controls="search-hits"
+        data-search-client="{{ $client.RelPermalink }}" data-search-integrity="{{ $client.Data.Integrity }}">
       </div>
 
-      {{ $search_queries := index hugo.Data.search_queries .Lang }}
+      {{ $search_queries := index hugo.Data.search_queries $lang }}
 
       {{ if $search_queries }}
       <div id="search-common-queries" class="pt-3">
@@ -42,6 +46,17 @@
       <div id="search-hits">
         <!-- Search results will appear here -->
       </div>
+      <template id="search-hit-template">
+        <div class="search-hit">
+          <div class="search-hit-content">
+            <div class="search-hit-name">
+              <a></a>
+              <div class="article-metadata search-hit-type"></div>
+              <p class="search-hit-description"></p>
+            </div>
+          </div>
+        </div>
+      </template>
       <button type="button" id="search-more" class="btn btn-primary my-3" hidden>{{ i18n "search_more" }}</button>
       <p id="search-error" class="mb-0" role="status"></p>
       <button type="button" id="search-retry" class="btn btn-primary mt-2" hidden>{{ i18n "search_retry" }}</button>

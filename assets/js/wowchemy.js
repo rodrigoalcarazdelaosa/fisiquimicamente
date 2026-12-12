@@ -9,11 +9,12 @@ import {initSearch} from './wowchemy-search';
 function initSearchDialog(onOpen) {
   const dialog = document.querySelector('#search');
   if (!dialog) return;
+  const input = dialog.querySelector('#search-query');
   let opener;
 
-  function toggle(trigger = document.activeElement) {
+  function open(trigger = document.activeElement) {
     if (dialog.open) {
-      dialog.close();
+      input.focus();
       return;
     }
     opener = trigger;
@@ -25,6 +26,11 @@ function initSearchDialog(onOpen) {
   }
 
   dialog.querySelector('.search-dismiss').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing) return;
+    event.preventDefault();
+    dialog.close();
+  });
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
     document.body.classList.remove('searching');
@@ -36,16 +42,15 @@ function initSearchDialog(onOpen) {
   });
   document.querySelectorAll('.js-search').forEach(link => link.addEventListener('click', event => {
     event.preventDefault();
-    toggle(link);
+    open(link);
   }));
   document.addEventListener('keydown', event => {
-    if (event.key === '/' && !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.altKey
-      && !event.target.closest('input, textarea, [contenteditable="true"]')) {
-      event.preventDefault();
-      toggle();
-    }
+    if (event.key.toLowerCase() !== 'k' || event.defaultPrevented || event.isComposing
+      || event.ctrlKey === event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    open();
   });
-  if (new URLSearchParams(location.search).get('q')) toggle();
+  if (new URLSearchParams(location.search).get('q')) open();
 }
 
 function prepareContent() {
@@ -156,7 +161,7 @@ function initPage() {
   initNavigation();
   const setTooltipLabel = initTooltips();
   initCarousels();
-  if (search.search_config) {
+  if (search) {
     initSearchDialog(initSearch(search));
   }
   document.querySelectorAll('.projects-container:is(.js-layout-row, .js-layout-masonry)').forEach(initPortfolio);

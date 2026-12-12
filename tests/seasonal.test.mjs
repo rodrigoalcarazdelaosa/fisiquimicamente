@@ -11,10 +11,18 @@ let output;
 
 before(() => {
   output = mkdtempSync(join(tmpdir(), 'fisiquimicamente-seasonal-'));
-  for (const christmas of [true, false]) {
-    execFileSync('hugo', ['--minify', '--destination', join(output, String(christmas))], {
+  for (const [mode, christmas, halloween] of [
+    ['true', true, false],
+    ['false', false, false],
+    ['halloween', true, true],
+  ]) {
+    execFileSync('hugo', ['--minify', '--destination', join(output, mode)], {
       cwd: root,
-      env: { ...process.env, HUGOxPARAMSxSEASONALxCHRISTMAS: String(christmas) },
+      env: {
+        ...process.env,
+        HUGOxPARAMSxSEASONALxCHRISTMAS: String(christmas),
+        HUGOxPARAMSxSEASONALxHALLOWEEN: String(halloween),
+      },
       stdio: 'pipe',
     });
   }
@@ -24,14 +32,14 @@ after(() => {
   if (output) rmSync(output, { recursive: true, force: true });
 });
 
-function page(christmas, language, path = 'index.html') {
-  return readFileSync(join(output, String(christmas), language, path), 'utf8');
+function page(mode, language, path = 'index.html') {
+  return readFileSync(join(output, String(mode), language, path), 'utf8');
 }
 
-function stylesheet(christmas, language, html) {
+function stylesheet(mode, language, html) {
   const href = html.match(/href="([^"]*\/css\/site\.min\.[^"]+\.css)"/)?.[1];
   assert.ok(href, 'site stylesheet must be present');
-  return readFileSync(join(output, String(christmas), language, href), 'utf8');
+  return readFileSync(join(output, String(mode), language, href), 'utf8');
 }
 
 for (const [language, privacy, snowLabel] of [
@@ -48,6 +56,7 @@ for (const [language, privacy, snowLabel] of [
       assert.match(html, /id="christmas-snow-toggle"/);
       assert.ok(html.includes(`aria-label="${snowLabel}"`));
       assert.match(html, /src="\/js\/christmas-snow\.[^"]+\.js"/);
+      assert.doesNotMatch(html, /seasonal-halloween|\/js\/jsbat\./);
     }
     assert.match(home, /data-src="\/media\/lottie\/home-navidad\.tgs"/);
     assert.match(home, /family=Mountains\+of\+Christmas/);
@@ -83,12 +92,24 @@ for (const [language, privacy, snowLabel] of [
   test(`${language}: disabling Christmas restores the normal site`, () => {
     const home = page(false, language);
     for (const html of [home, page(false, language, `${privacy}/index.html`)]) {
-      assert.doesNotMatch(html, /seasonal-christmas|christmas-garland|christmas-snow/);
+      assert.doesNotMatch(html, /seasonal-christmas|christmas-garland|christmas-snow|seasonal-halloween|\/js\/jsbat\./);
     }
     assert.match(home, /data-src="\/media\/lottie\/home\.tgs"/);
     assert.match(home, /data-src-dark="\/media\/lottie\/home-dark\.tgs"/);
     assert.doesNotMatch(home, /home-navidad|Mountains\+of\+Christmas/);
     assert.match(stylesheet(false, language, home), /h1,h2,h3,h4,h5,h6\{font-family:cabin sketch,/i);
+  });
+
+  test(`${language}: Halloween takes precedence when both seasonal themes are enabled`, () => {
+    const home = page('halloween', language);
+    for (const html of [home, page('halloween', language, `${privacy}/index.html`)]) {
+      assert.match(html, /<html\b[^>]*class="seasonal-halloween"/);
+      assert.match(html, /family=Eater/);
+      assert.equal([...html.matchAll(/src="\/js\/jsbat\.min\.[^"]+\.js"/g)].length, 1);
+      assert.doesNotMatch(html, /seasonal-christmas|christmas-garland|christmas-snow|Mountains\+of\+Christmas/);
+    }
+    assert.match(home, /data-src="\/media\/lottie\/home\.tgs"/);
+    assert.match(stylesheet('halloween', language, home), /h1,h2,h3,h4,h5,h6\{font-family:eater,/i);
   });
 }
 

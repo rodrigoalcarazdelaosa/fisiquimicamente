@@ -24,7 +24,6 @@ NPM_CDN = re.compile(r"https://(?:cdn\.jsdelivr\.net/npm/|unpkg\.com/)(@[^/@]+/[
 VENDORED_NPM = {
     "chartAnnotation": "chartjs-plugin-annotation",
     "chartSankey": "chartjs-chart-sankey",
-    "fuse": "fuse.js",
     "mark": "mark.js",
     "mediumZoom": "medium-zoom",
     "quizdown": "quizdown",

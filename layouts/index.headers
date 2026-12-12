@@ -54,6 +54,8 @@
   Content-Type: application/manifest+json
 /index.xml
   Content-Type: application/rss+xml
+/_search/meta.json
+  Cache-Control: no-cache
 {{ if hugo.IsProduction }}
 # These bundles include a content fingerprint in the published URL.
 {{ range slice
@@ -70,8 +72,9 @@
   "/js/gallery.*.js" "/js/jsbat.min.*.js" "/js/lazy-phet.min.*.js" "/js/model-viewer.*.js" "/js/molecule-viewers.*.js"
   "/css/quizdown.min.*.css" "/js/lazy-quizdown.*.js" "/js/vendor/quizdown.min.*.js"
   "/js/notes-tutor.min.*.mjs" "/js/notes-tutor-loader.min.*.mjs" "/js/wowchemy-slides.*.js"
-  "/js/vendor/fuse.min.*.mjs" "/js/vendor/mark.min.*.js" "/js/vendor/medium-zoom.esm.*.js"
+  "/js/vendor/mark.min.*.js" "/js/vendor/medium-zoom.esm.*.js"
   "/js/vendor/reveal.min.*.js" "/tutor/*.json" "/media/immutable/*"
+  "/_search/client.min.*.js" "/_search/c_*.json" "/_search/r_*.json" "/_search/f_*.json"
 }}
 {{ . }}
   Cache-Control: public, max-age=31536000, immutable

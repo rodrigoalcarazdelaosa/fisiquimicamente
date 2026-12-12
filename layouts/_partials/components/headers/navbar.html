@@ -78,9 +78,9 @@
        {{ end }}
 
       {{ $show_search := site.Params.header.navbar.show_search | default true }}
-      {{ if and (eq (lower site.Params.features.search.provider) "wowchemy") $show_search }}
+      {{ if and $show_search site.SearchClient }}
       <li class="nav-item navbar-search">
-        <a class="nav-link js-search" href="#" aria-label="{{ i18n "search" }}"><span data-toggle="tooltip" data-placement="bottom" data-original-title="{{ i18n "search" }}">🔍</span></a>
+        <a class="nav-link js-search" href="#" aria-label="{{ i18n "search" }}" aria-keyshortcuts="Control+K Meta+K"><span data-toggle="tooltip" data-placement="bottom" data-original-title="{{ i18n "search" }}">🔍</span></a>
       </li>
       {{ end }}
 
@@ -137,7 +137,7 @@
   </div><!-- /.container -->
 </nav>
 
-{{ if site.Params.seasonal.christmas }}
+{{ if eq (partial "functions/seasonal_theme.html" site) "christmas" }}
   {{ range slice "garland" "garland-lights" "garland-bows" }}
     {{ $source := resources.Get (printf "media/christmas/%s.svg" .) }}
     {{ $light := replace $source.Content `stroke="#fff" class="garland-theme-stroke"` `stroke="#2e3440" class="garland-theme-stroke"` }}

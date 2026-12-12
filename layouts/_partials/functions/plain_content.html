@@ -1,2 +1,0 @@
-{{- $restored := partial "functions/restore_tex.html" (dict "html" .Content) -}}
-{{- return ($restored.html | plainify | htmlUnescape) -}}

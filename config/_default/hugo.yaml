@@ -37,7 +37,27 @@ permalinks:
   blog: "/blog/:year/:month/:day/:slug"
 disableAliases: true
 outputs:
-  home: [HTML, RSS, JSON, WebAppManifest, headers, redirects]
+  home: [HTML, RSS, WebAppManifest, headers, redirects]
+search:
+  enable: true
+  fragments: true
+  includes:
+    - kind: "{home,page,section}"
+    - kind: term
+      path: "/authors/*"
+  excludes:
+    # These cards share the history landing page's public URL.
+    - path: "/recursos-fisica-quimica/historia-ciencia/biografias/**"
+  fields:
+    content: 1
+    description: 2
+    headings: 3
+    keywords: 3
+    summary: 2
+    title: 5
+    tags: 3
+    categories: 2
+    authors: 2
 mediaTypes:
   text/netlify:
     delimiter: ''

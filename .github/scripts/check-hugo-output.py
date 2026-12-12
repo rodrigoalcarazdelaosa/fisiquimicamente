@@ -20,13 +20,13 @@ HOSTS = {
     "ca": "fisiquimicament.com",
 }
 LANGUAGES = {host: lang for lang, host in HOSTS.items()}
-ROOT_FILES = ("_headers", "_redirects", "index.json", "index.xml",
+ROOT_FILES = ("_headers", "_redirects", "index.xml",
               "manifest.webmanifest", "robots.txt", "sitemap.xml")
 META = {"description", "robots", "og:title", "og:description", "og:url", "og:image",
         "twitter:card", "twitter:title", "twitter:description", "twitter:image"}
 RESOURCE_ATTRS = {
     "audio": ("src",), "embed": ("src",), "iframe": ("src", "data-phet-src"),
-    "img": ("src",), "object": ("data",), "script": ("src",),
+    "img": ("src",), "input": ("data-search-client",), "object": ("data",), "script": ("src",),
     "source": ("src",), "track": ("src",), "video": ("src", "poster"),
 }
 
@@ -116,10 +116,7 @@ class Build:
             if not self.sitemaps[lang]:
                 raise ValueError(f"{lang}/sitemap.xml no contiene URL en {output.name}")
             self.report_duplicates("URL de sitemap duplicada", f"{lang}/sitemap.xml", self.sitemaps[lang])
-            search = json.loads((root / "index.json").read_text(encoding="utf-8"))
-            self.report_duplicates("ID de búsqueda duplicado", f"{lang}/index.json",
-                                   [item["objectID"] for item in search])
-            self.search_links[lang] = {item["relpermalink"] for item in search if item["relpermalink"]}
+            self.search_links[lang] = self.read_search(lang, root)
         for line in log.read_text(encoding="utf-8").splitlines():
             if "Duplicate target paths:" in line:
                 paths = line.split("Duplicate target paths:", 1)[1].strip()
@@ -132,6 +129,27 @@ class Build:
         for value, count in Counter(values).items():
             if count > 1:
                 self.issues[(kind, source, value)] += count - 1
+
+    def read_search(self, lang, root):
+        native = "_search/meta.json"
+        # The base of the migration can still publish the previous JSON index.
+        name = native if (root / native).is_file() else "index.json"
+        data = (root / name).read_bytes()
+        self.artifacts[lang][name] = sha256(data).hexdigest()
+        index = json.loads(data)
+        if name != native:
+            self.report_duplicates("ID de búsqueda duplicado", f"{lang}/{name}",
+                                   [item["objectID"] for item in index])
+            return name, {item["relpermalink"] for item in index if item["relpermalink"]}
+
+        if index["lang"] != lang or not index["pages"] or not index["lens"]:
+            raise ValueError(f"Índice de búsqueda de Hugo vacío o con idioma incorrecto: {lang}/{name}")
+        links = [url for url, _ in index["pages"]]
+        self.report_duplicates("URL de búsqueda duplicada", f"{lang}/{name}", links)
+        files = [chunk[2] for chunk in index.get("chunks", [])] + index.get("recordBuckets", [])
+        if index.get("facetsFile"):
+            files.append(index["facetsFile"])
+        return name, set(links) | {f"/_search/{file}" for file in files}
 
     def read_redirects(self, lang, file):
         redirects = {}
@@ -182,7 +200,8 @@ class Build:
             self.check_links(lang, source, public_url(lang, file), page.links | ({page.refresh} - {""}))
         origin = f"https://{HOSTS[lang]}/"
         self.check_links(lang, f"{lang}/sitemap.xml", origin, self.sitemaps[lang])
-        self.check_links(lang, f"{lang}/index.json", origin, self.search_links[lang])
+        index_name, links = self.search_links[lang]
+        self.check_links(lang, f"{lang}/{index_name}", origin, links)
         for source, target in self.redirects[lang].items():
             self.check_links(lang, f"{lang}/_redirects:{source}", urljoin(origin, source), [target])
 
@@ -245,8 +264,8 @@ def main(work):
         removed = sorted(set(left["files"]) - set(right["files"]))
         metadata_changes = sorted(file for file in left["metadata"].keys() | right["metadata"].keys()
                                   if left["metadata"].get(file) != right["metadata"].get(file))
-        root_changes = [name for name in left["root_sha256"]
-                        if left["root_sha256"][name] != right["root_sha256"][name]]
+        root_changes = sorted(name for name in left["root_sha256"].keys() | right["root_sha256"].keys()
+                              if left["root_sha256"].get(name) != right["root_sha256"].get(name))
         report["editions"][lang] = {"base": left, "candidate": right, "added": added, "removed": removed,
                                     "metadata_changes": metadata_changes, "root_changes": root_changes}
         summary.append(f"| {lang} | {len(left['files'])} → {len(right['files'])} | {len(added)} | "

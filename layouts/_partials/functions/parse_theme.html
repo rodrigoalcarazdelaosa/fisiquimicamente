@@ -32,7 +32,10 @@
 
 {{/* Get name of site's Font Set. Precedence: Params.yaml > Inherit from Color Theme > Default (Minimal) */}}
 {{- $font_index := (site.Params.appearance.font | lower | replaceRE "\\s" "_") | default ((index hugo.Data.themes $theme_day_index).font | lower | replaceRE "\\s" "_") | default $theme_day_index -}}
-{{- if site.Params.seasonal.christmas -}}
+{{- $seasonal_theme := partial "functions/seasonal_theme.html" site -}}
+{{- if eq $seasonal_theme "halloween" -}}
+  {{- $font_index = "halloween" -}}
+{{- else if eq $seasonal_theme "christmas" -}}
   {{- $font_index = "navidad" -}}
 {{- end -}}
 {{- $font_index := cond (isset hugo.Data.fonts $font_index) $font_index "minimal" -}}

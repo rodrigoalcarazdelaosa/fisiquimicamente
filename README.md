@@ -48,7 +48,7 @@ Allotjat en <a href="https://github.com/rodrigoalcarazdelaosa/fisiquimicamente" 
 
 ## Desarrollo local
 
-Las versiones de Hugo y Dart Sass se fijan en [`build-versions.env`](build-versions.env). Usa `python3 .github/scripts/update-build-versions.py --hugo 0.171.1 --dart-sass 1.108.2` con las versiones que quieras fijar. Puedes indicar una sola opción. El script toma de GitHub los SHA-256 oficiales para Linux x86-64 y guarda cada versión con su hash. CI verifica las descargas contra esos valores antes de instalarlas.
+Las versiones de Hugo y Dart Sass se fijan en [`build-versions.env`](build-versions.env). Usa `python3 .github/scripts/update-build-versions.py --hugo 0.172.1 --dart-sass 1.108.2` con las versiones que quieras fijar. Puedes indicar una sola opción. El script toma de GitHub los SHA-256 oficiales para Linux x86-64 y guarda cada versión con su hash. CI verifica las descargas contra esos valores antes de instalarlas.
 
 Para compilar en local, instala las versiones indicadas y añade `hugo` y `sass` al `PATH`. Puedes comprobar tu instalación con `hugo version` y `sass --embedded --version`.
 
@@ -59,6 +59,10 @@ El workflow **Versiones de dependencias** compara las acciones, Hugo, Dart Sass,
 Si usas otra versión de Hugo en otros proyectos, puedes guardar el ejecutable de este sitio en `.local/bin/hugo` y ejecutar `PATH="$PWD/.local/bin:$PATH" bash view.sh` desde la raíz.
 
 Las plantillas y los *shortcodes* derivados de Hugo Blox se mantienen en `layouts/`, y sus estilos y scripts en `assets/`. Hugo puede compilar las tres ediciones desde un clon limpio. Las bibliotecas especializadas, como Reveal.js, se cargan desde sus CDN.
+
+El buscador nativo de Hugo genera un índice por edición en `/_search/`. La configuración `search` de `config/_default/hugo.yaml` controla qué páginas se indexan. Las fichas con `build.render: never` siguen disponibles en sus listados. Para excluir una página publicada del índice, añade su ruta lógica a `search.excludes`.
+
+En `config/_default/params.yaml`, `seasonal.halloween: true` activa la tipografía Eater para los encabezados y los murciélagos. `seasonal.christmas: true` activa la versión navideña. Si ambos parámetros están activos, se muestra Halloween. Con ambos desactivados se usa el tema habitual.
 
 Goldmark reconoce las fórmulas delimitadas y Hugo las convierte a MathML durante la compilación con KaTeX y `transform.ToMath`. Si una expresión es incompatible, Hugo indica su ubicación. El Tutor IA usa KaTeX en el navegador al recibir fórmulas.
 
