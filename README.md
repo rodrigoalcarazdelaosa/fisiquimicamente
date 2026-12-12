@@ -62,6 +62,8 @@ Las plantillas y los *shortcodes* derivados de Hugo Blox se mantienen en `layout
 
 El buscador nativo de Hugo genera un índice por edición en `/_search/`. La configuración `search` de `config/_default/hugo.yaml` controla qué páginas se indexan. Las fichas con `build.render: never` siguen disponibles en sus listados. Para excluir una página publicada del índice, añade su ruta lógica a `search.excludes`.
 
+En `config/_default/params.yaml`, `seasonal.halloween: true` activa la tipografía Eater para los encabezados y los murciélagos. `seasonal.christmas: true` activa la versión navideña. Si ambos parámetros están activos, se muestra Halloween. Con ambos desactivados se usa el tema habitual.
+
 Goldmark reconoce las fórmulas delimitadas y Hugo las convierte a MathML durante la compilación con KaTeX y `transform.ToMath`. Si una expresión es incompatible, Hugo indica su ubicación. El Tutor IA usa KaTeX en el navegador al recibir fórmulas.
 
 ```sh

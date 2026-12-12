@@ -42,7 +42,7 @@ locale:
 # Site features
 
 seasonal:
-  bats: false
+  halloween: false
   christmas: true
 
 features:

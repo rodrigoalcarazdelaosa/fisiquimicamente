@@ -137,7 +137,7 @@
   </div><!-- /.container -->
 </nav>
 
-{{ if site.Params.seasonal.christmas }}
+{{ if eq (partial "functions/seasonal_theme.html" site) "christmas" }}
   {{ range slice "garland" "garland-lights" "garland-bows" }}
     {{ $source := resources.Get (printf "media/christmas/%s.svg" .) }}
     {{ $light := replace $source.Content `stroke="#fff" class="garland-theme-stroke"` `stroke="#2e3440" class="garland-theme-stroke"` }}

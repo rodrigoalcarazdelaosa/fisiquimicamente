@@ -1,0 +1,7 @@
+{{- $theme := "" -}}
+{{- if .Params.seasonal.halloween -}}
+  {{- $theme = "halloween" -}}
+{{- else if .Params.seasonal.christmas -}}
+  {{- $theme = "christmas" -}}
+{{- end -}}
+{{- return $theme -}}

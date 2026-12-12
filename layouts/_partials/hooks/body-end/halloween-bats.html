@@ -1,6 +1,4 @@
-{{ if site.Params.seasonal.bats }}
+{{ if eq (partial "functions/seasonal_theme.html" site) "halloween" }}
   {{ $bats := resources.Get hugo.Data.assets.js.jsBat.path | minify | fingerprint }}
-  {{ range seq 5 }}
-    <script async src="{{ $bats.RelPermalink }}"></script>
-  {{ end }}
+  <script defer src="{{ $bats.RelPermalink }}"></script>
 {{ end }}
