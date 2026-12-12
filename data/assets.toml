@@ -53,9 +53,6 @@
 [js.quizdown]
   version = "0.6.0"
   path = "js/vendor/quizdown.min.js"
-[js.fuse]
-  version = "7.5.0"
-  path = "js/vendor/fuse.min.mjs"
 [js.mark]
   version = "8.11.1"
   path = "js/vendor/mark.min.js"

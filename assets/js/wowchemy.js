@@ -161,7 +161,7 @@ function initPage() {
   initNavigation();
   const setTooltipLabel = initTooltips();
   initCarousels();
-  if (search.search_config) {
+  if (search) {
     initSearchDialog(initSearch(search));
   }
   document.querySelectorAll('.projects-container:is(.js-layout-row, .js-layout-masonry)').forEach(initPortfolio);

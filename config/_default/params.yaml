@@ -50,8 +50,6 @@ features:
     url: "https://github.com/rodrigoalcarazdelaosa/fisiquimicamente"
   comment:
     provider: "discord"
-  search:
-    provider: wowchemy
 
 pdf_embed_api_key:
 # The preview can serve PDFs from the matching production origin itself.
