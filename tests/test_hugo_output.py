@@ -1,4 +1,5 @@
 from hashlib import sha256
+import json
 from pathlib import Path
 import runpy
 from tempfile import TemporaryDirectory
@@ -79,6 +80,87 @@ class MarkupTests(unittest.TestCase):
             {"source": source, "post": unavailable, "reason": "not-found", "count": 1},
         ]})
         self.assertEqual(report["removed"], [{"source": source, "post": removed, "count": 1}])
+
+    def test_related_links_distinguish_reordering_from_changed_destinations(self):
+        before = '''
+            <div class="article-widget content-widget-hr">
+              <h3>Relacionado</h3><ul><li><a href="/a/">A</a></li><li><a href="/b/">B</a></li></ul>
+            </div>
+            <div class="article-widget content-widget-hr">
+              <h3>Latest</h3><ul><li><a href="/author/">Author</a></li></ul>
+            </div>
+        '''
+        after = '''
+            <div class="article-widget content-widget-hr" data-related-links>
+              <h3>See also</h3><ul><li><a href="/b/">B</a></li><li><a href="/a/">A</a></li></ul>
+            </div>
+        '''
+        with TemporaryDirectory() as work:
+            path = Path(work) / "index.html"
+            pages = []
+            for markup in (before, after, after.replace('href="/a/"', 'href="/c/"')):
+                path.write_text(markup, encoding="utf-8")
+                pages.append(checker["Page"](path))
+        original, reordered, changed = ({"index.html": page} for page in pages)
+        self.assertEqual(checker["related_changes"](original, reordered), [{
+            "page": "index.html", "kind": "order", "base": ["/a/", "/b/"], "candidate": ["/b/", "/a/"],
+        }])
+        self.assertEqual(checker["related_changes"](original, changed), [{
+            "page": "index.html", "kind": "destinations", "base": ["/a/", "/b/"], "candidate": ["/b/", "/c/"],
+        }])
+
+
+class SearchIndexTests(unittest.TestCase):
+    def test_maps_embedded_and_bucketed_fragments_with_the_same_offsets(self):
+        records = [[""], ["catal%C3%A0"], ["seccio"], ["final"]]
+        pages = ["/primera/", "/segona/"]
+        structure = {"lens": [1] * 4, "pageOffsets": [0, 3]}
+        with TemporaryDirectory() as work:
+            directory = Path(work)
+            names = ["r_0.json", "r_1.json"]
+            for name, bucket in zip(names, (records[:2], records[2:])):
+                (directory / name).write_text(json.dumps(bucket), encoding="utf-8")
+            for storage, fields in [
+                ("embedded", {"records": records}),
+                ("buckets", {"recordBucketSize": 2, "recordBuckets": names}),
+            ]:
+                with self.subTest(storage=storage):
+                    destinations, inventory = checker["search_destinations"](structure | fields, pages, directory)
+                    self.assertEqual(destinations, {
+                        "/primera/", "/primera/#catal%C3%A0", "/primera/#seccio", "/segona/", "/segona/#final",
+                    })
+                    self.assertEqual(inventory, {"storage": storage, "pages": 2, "records": 4, "fragments": 3})
+
+    def test_rejects_a_short_bucket_that_would_shift_later_records(self):
+        with TemporaryDirectory() as work:
+            directory = Path(work)
+            (directory / "r_0.json").write_text(json.dumps([[""]]), encoding="utf-8")
+            (directory / "r_1.json").write_text(json.dumps([["uno"], ["dos"], ["tres"]]), encoding="utf-8")
+            index = {"recordBucketSize": 2, "recordBuckets": ["r_0.json", "r_1.json"],
+                     "lens": [1] * 4, "pageOffsets": [0]}
+            with self.assertRaisesRegex(ValueError, "Número inválido de registros en r_0.json"):
+                checker["search_destinations"](index, ["/pagina/"], directory)
+
+    def test_rejects_offsets_that_leave_records_without_a_page(self):
+        with TemporaryDirectory() as work:
+            index = {"records": [[""], ["seccion"]], "lens": [1, 1], "pageOffsets": [1]}
+            with self.assertRaisesRegex(ValueError, "desplazamientos de página"):
+                checker["search_destinations"](index, ["/pagina/"], Path(work))
+
+    def test_requires_an_html_anchor_in_the_same_edition_after_a_redirect(self):
+        build = checker["Build"].__new__(checker["Build"])
+        build.files = {"es": {"pagina/index.html": None}}
+        build.redirects = {"es": {"/antigua/": "/pagina/", "/externa/": "https://example.com/"}}
+        with TemporaryDirectory() as work:
+            path = Path(work) / "index.html"
+            path.write_text('<h2 id="seccion">Sección</h2><a name="anterior"></a>', encoding="utf-8")
+            build.pages = {"es": {"pagina/index.html": checker["Page"](path)}}
+        self.assertEqual(build.link_error(("es", "/antigua/", "seccion"), search=True), "")
+        self.assertEqual(build.link_error(("es", "/antigua/", "anterior"), search=True), "")
+        self.assertEqual(build.link_error(("es", "/antigua/", "top")), "")
+        self.assertEqual(build.link_error(("es", "/antigua/", "top"), search=True), "Ancla interna ausente")
+        self.assertEqual(build.link_error(("es", "/externa/", "seccion"), search=True),
+                         "Destino del índice fuera de la edición")
 
 
 class FeaturedImageTests(unittest.TestCase):

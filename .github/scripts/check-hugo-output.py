@@ -41,6 +41,7 @@ RESOURCE_ATTRS = {
 X_POST = re.compile(r"https://x\.com/([A-Za-z0-9_]{1,15})/status/[0-9]+")
 X_WARNING = re.compile(r"^WARN\s+Unable to retrieve the X post at ")
 X_OEMBED = re.compile(r'https://publish\.x\.com/oembed\?[^"\s]+')
+LEGACY_RELATED_TITLES = {"Relacionado", "Related", "Relacionat"}
 
 
 class Page(HTMLParser):
@@ -50,6 +51,10 @@ class Page(HTMLParser):
         self.duplicate_attributes = Counter()
         self.anchors = set()
         self.links = set()
+        self.related_links = []
+        self.related_depth = 0
+        self.in_related = False
+        self.related_heading = None
         self.x_posts = Counter()
         self.x_quote_depth = 0
         self.legacy_x_link = None
@@ -75,6 +80,17 @@ class Page(HTMLParser):
         if tag in {"a", "area", "link"}:
             keys = ("href",)
         self.links.update(values[key] for key in (*keys, "data-pdf-url") if values.get(key))
+        if tag == "div":
+            if self.related_depth:
+                self.related_depth += 1
+            elif "data-related-links" in values or {"article-widget", "content-widget-hr"} <= set(values.get("class", "").split()):
+                self.related_depth = 1
+                self.in_related = "data-related-links" in values
+        if self.related_depth:
+            if tag == "h3" and not self.in_related:
+                self.related_heading = []
+            if tag == "a" and self.in_related and values.get("href"):
+                self.related_links.append(values["href"])
         if tag == "blockquote" and (self.x_quote_depth or "data-x-post" in values or "data-x-quote" in values):
             self.x_quote_depth += 1
         if tag == "a" and (post := X_POST.fullmatch(values.get("href", ""))):
@@ -103,10 +119,20 @@ class Page(HTMLParser):
                     self.refresh = match[1].strip().strip("\"'")
 
     def handle_data(self, data):
+        if self.related_heading is not None:
+            self.related_heading.append(data)
         if self.legacy_x_link:
             self.legacy_x_text += data
 
     def handle_endtag(self, tag):
+        if tag == "h3" and self.related_heading is not None:
+            self.in_related = "".join(self.related_heading).strip() in LEGACY_RELATED_TITLES
+            self.related_heading = None
+        if tag == "div" and self.related_depth:
+            self.related_depth -= 1
+            if not self.related_depth:
+                self.in_related = False
+                self.related_heading = None
         if tag == "blockquote" and self.x_quote_depth:
             self.x_quote_depth -= 1
         if tag == "a" and self.legacy_x_link:
@@ -129,6 +155,56 @@ def internal_url(source, href):
     return LANGUAGES[url.hostname], normalize("NFC", unquote(url.path or "/")), fragment
 
 
+def search_records(index, directory):
+    if index.get("records") is not None:
+        return "embedded", index["records"]
+
+    buckets = index.get("recordBuckets")
+    size = index.get("recordBucketSize")
+    total = len(index["lens"])
+    if type(size) is not int or size < 1 or not isinstance(buckets, list) or len(buckets) != (total + size - 1) // size:
+        raise ValueError("Número o tamaño inválido de bloques de registros")
+    records = []
+    for name in buckets:
+        if not isinstance(name, str) or not re.fullmatch(r"[a-zA-Z0-9_.-]+\.json", name):
+            raise ValueError("Nombre inválido de bloque de registros")
+        try:
+            chunk = json.loads((directory / name).read_bytes())
+        except (OSError, ValueError) as error:
+            raise ValueError(f"No se pudo leer el bloque {name}") from error
+        if not isinstance(chunk, list) or len(chunk) != min(size, total - len(records)):
+            raise ValueError(f"Número inválido de registros en {name}")
+        records.extend(chunk)
+    return "buckets", records
+
+
+def search_destinations(index, links, directory):
+    storage, records = search_records(index, directory)
+    if not isinstance(records, list) or len(records) != len(index["lens"]):
+        raise ValueError("El número de registros no coincide con lens")
+    offsets = index.get("pageOffsets")
+    if offsets is None and len(records) == len(links):
+        offsets = list(range(len(links)))
+    if (not isinstance(offsets, list) or len(offsets) != len(links)
+            or any(type(offset) is not int for offset in offsets)
+            or offsets[0] != 0 or offsets[-1] >= len(records)
+            or any(a >= b for a, b in zip(offsets, offsets[1:]))):
+        raise ValueError("Los desplazamientos de página no corresponden a los registros")
+
+    destinations = set(links)
+    fragments = 0
+    for url, start, end in zip(links, offsets, [*offsets[1:], len(records)]):
+        for number in range(start, end):
+            record = records[number]
+            if not isinstance(record, list) or not record or not isinstance(record[0], str):
+                raise ValueError(f"Ancla inválida en el registro {number}")
+            anchor = record[0]
+            if anchor:
+                destinations.add(f"{url}#{anchor}")
+                fragments += 1
+    return destinations, {"storage": storage, "pages": len(links), "records": len(records), "fragments": fragments}
+
+
 class Build:
     def __init__(self, output, log):
         self.issues = Counter()
@@ -138,6 +214,7 @@ class Build:
         self.artifacts = {}
         self.sitemaps = {}
         self.search_links = {}
+        self.search_index = {}
         self.edges = Counter()
         self.x_warnings = 0
         self.x_warning_urls = set()
@@ -193,16 +270,22 @@ class Build:
         if name != native:
             self.report_duplicates("ID de búsqueda duplicado", f"{lang}/{name}",
                                    [item["objectID"] for item in index])
-            return name, {item["relpermalink"] for item in index if item["relpermalink"]}
+            return name, {item["relpermalink"] for item in index if item["relpermalink"]}, set()
 
         if index["lang"] != lang or not index["pages"] or not index["lens"]:
             raise ValueError(f"Índice de búsqueda de Hugo vacío o con idioma incorrecto: {lang}/{name}")
         links = [url for url, _ in index["pages"]]
         self.report_duplicates("URL de búsqueda duplicada", f"{lang}/{name}", links)
-        files = [chunk[2] for chunk in index.get("chunks", [])] + index.get("recordBuckets", [])
+        try:
+            destinations, inventory = search_destinations(index, links, root / "_search")
+        except ValueError as error:
+            raise ValueError(f"{lang}/{name}: {error}") from error
+        chunks = [chunk[2] for chunk in index.get("chunks") or []]
+        self.search_index[lang] = dict(inventory, chunks=sorted(chunks))
+        files = chunks + (index.get("recordBuckets") or [])
         if index.get("facetsFile"):
             files.append(index["facetsFile"])
-        return name, set(links) | {f"/_search/{file}" for file in files}
+        return name, destinations, {f"/_search/{file}" for file in files}
 
     def read_redirects(self, lang, file):
         redirects = {}
@@ -221,7 +304,7 @@ class Build:
             redirects[source] = target
         return redirects
 
-    def link_error(self, target):
+    def link_error(self, target, *, search=False):
         visited = set()
         while target:
             lang, path, fragment = target
@@ -236,13 +319,19 @@ class Build:
             redirect = self.redirects[lang].get(path) or (page and page.refresh)
             if redirect:
                 target = internal_url(f"https://{HOSTS[lang]}{quote(path)}", redirect)
+                if search and (not target or target[0] != lang):
+                    return "Destino del índice fuera de la edición"
                 if target and fragment and not target[2]:
                     target = (*target[:2], fragment)
                 continue
             if not file:
                 return "Ruta interna ausente"
-            if fragment and page and not valid_fragment(page, fragment):
-                return "Ancla interna ausente"
+            if search and not page:
+                return "Destino del índice sin HTML"
+            if fragment and page:
+                valid = (fragment in page.ids or fragment in page.anchors) if search else valid_fragment(page, fragment)
+                if not valid:
+                    return "Ancla interna ausente"
             return ""
         return ""
 
@@ -255,19 +344,23 @@ class Build:
             self.check_links(lang, source, public_url(lang, file), page.links | ({page.refresh} - {""}))
         origin = f"https://{HOSTS[lang]}/"
         self.check_links(lang, f"{lang}/sitemap.xml", origin, self.sitemaps[lang])
-        index_name, links = self.search_links[lang]
-        self.check_links(lang, f"{lang}/{index_name}", origin, links)
+        index_name, links, assets = self.search_links[lang]
+        self.check_links(lang, f"{lang}/{index_name}", origin, links, search=index_name == "_search/meta.json")
+        self.check_links(lang, f"{lang}/{index_name}", origin, assets)
         for source, target in self.redirects[lang].items():
             self.check_links(lang, f"{lang}/_redirects:{source}", urljoin(origin, source), [target])
 
-    def check_links(self, lang, label, base, links):
+    def check_links(self, lang, label, base, links, *, search=False):
         for href in links:
             try:
                 target = internal_url(base, href)
+                if search and (not target or target[0] != lang):
+                    self.issues["Destino del índice fuera de la edición", label, href] += 1
+                    continue
                 if not target:
                     continue
                 self.edges[lang] += 1
-                error = self.link_error(target)
+                error = self.link_error(target, search=search)
                 if error:
                     edition, route, fragment = target
                     destination = edition + route + ("#" + fragment if fragment else "")
@@ -283,12 +376,24 @@ class Build:
                          if page.metadata},
             "sitemap": sorted(self.sitemaps[lang]),
             "internal_references": self.edges[lang],
+            "search_index": self.search_index.get(lang),
         }
 
 
 def issue_list(issues):
     return [{"kind": kind, "source": source, "target": target, "count": count}
             for (kind, source, target), count in sorted(issues.items())]
+
+
+def related_changes(before, after):
+    changes = []
+    for file in sorted(before.keys() | after.keys()):
+        left = before[file].related_links if file in before else []
+        right = after[file].related_links if file in after else []
+        if left != right:
+            kind = "order" if Counter(left) == Counter(right) else "destinations"
+            changes.append({"page": file, "kind": kind, "base": left, "candidate": right})
+    return changes
 
 
 def x_post_inventory(build):
@@ -412,6 +517,9 @@ def main(work):
     summary = ["### Salida de Hugo", "",
                "| Edición | Archivos base → PR | Añadidos | Retirados | Páginas con cambios de metadatos | Enlaces internos revisados en la PR |",
                "| --- | ---: | ---: | ---: | ---: | ---: |"]
+    search_summary = ["", "### Índice nativo y enlaces relacionados", "",
+                      "| Edición | Registros | Fragmentos | Chunks añadidos | Chunks retirados | Destinos relacionados distintos | Solo cambia el orden |",
+                      "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for lang in HOSTS:
         left, right = before.manifest(lang), after.manifest(lang)
         added = sorted(set(right["files"]) - set(left["files"]))
@@ -420,10 +528,22 @@ def main(work):
                                   if left["metadata"].get(file) != right["metadata"].get(file))
         root_changes = sorted(name for name in left["root_sha256"].keys() | right["root_sha256"].keys()
                               if left["root_sha256"].get(name) != right["root_sha256"].get(name))
+        base_search, candidate_search = left["search_index"] or {}, right["search_index"] or {}
+        base_chunks = set(base_search.get("chunks", ()))
+        candidate_chunks = set(candidate_search.get("chunks", ()))
+        chunk_changes = {"added": sorted(candidate_chunks - base_chunks),
+                         "removed": sorted(base_chunks - candidate_chunks)}
+        related = related_changes(before.pages[lang], after.pages[lang])
+        related_counts = Counter(item["kind"] for item in related)
         report["editions"][lang] = {"base": left, "candidate": right, "added": added, "removed": removed,
-                                    "metadata_changes": metadata_changes, "root_changes": root_changes}
+                                    "metadata_changes": metadata_changes, "root_changes": root_changes,
+                                    "search_chunk_changes": chunk_changes, "related_changes": related}
         summary.append(f"| {lang} | {len(left['files'])} → {len(right['files'])} | {len(added)} | "
                        f"{len(removed)} | {len(metadata_changes)} | {right['internal_references']} |")
+        search_summary.append(f"| {lang} | {candidate_search.get('records', '—')} | "
+                              f"{candidate_search.get('fragments', '—')} | {len(chunk_changes['added'])} | "
+                              f"{len(chunk_changes['removed'])} | {related_counts['destinations']} | "
+                              f"{related_counts['order']} |")
     output = work / "hugo-output-comparison.json.gz"
     with gzip.open(output, "wt", encoding="utf-8") as file:
         json.dump(report, file, ensure_ascii=False, sort_keys=True)
@@ -432,7 +552,7 @@ def main(work):
     x_summary, x_details = x_post_summary(x_posts)
     summary += ["", f"Hallazgos nuevos: {sum(new_issues.values())}. Resueltos: {sum(removed_issues.values())}.",
                 "", f"Controles de portadas ES, EN y CA: {len(featured_images)}. Errores: {len(cover_errors)}.",
-                *cover_errors, *x_summary]
+                *cover_errors, *search_summary, *x_summary]
     timing = ["", f"Comparación e informe: {perf_counter() - started:.2f} s."]
     print("\n".join(summary + timing), flush=True)
     if path := os.environ.get("GITHUB_STEP_SUMMARY"):
