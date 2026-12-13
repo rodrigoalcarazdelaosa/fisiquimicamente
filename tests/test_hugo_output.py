@@ -9,16 +9,20 @@ SCRIPT = Path(__file__).resolve().parents[1] / ".github/scripts/check-hugo-outpu
 check_featured_images = runpy.run_path(str(SCRIPT))["check_featured_images"]
 
 SOURCES = (
-    "content/es/blog/tabla-periodica-elementos/featured.jpg",
-    "content/en/blog/tabla-periodica-elementos/featured.jpg",
-    "content/es/blog/hola-mundo/featured.webp",
-    "content/en/blog/hola-mundo/featured.webp",
+    "content/es/blog/tabla-periodica-elementos/featured-es.jpg",
+    "content/en/blog/tabla-periodica-elementos/featured-en.jpg",
+    "content/en/blog/tabla-periodica-elementos/featured-en.jpg",
+    "content/es/blog/hola-mundo/featured-es.webp",
+    "content/en/blog/hola-mundo/featured-en.webp",
+    "content/en/blog/hola-mundo/featured-en.webp",
 )
 ARTIFACTS = (
     "es/blog/2020/08/23/tabla-periodica-de-los-elementos/featured.jpg",
     "en/blog/2020/08/23/periodic-table-of-elements/featured.jpg",
+    "ca/blog/2020/08/23/taula-periodica-dels-elements/featured.jpg",
     "es/blog/2020/04/28/hola-mundo/featured.webp",
     "en/blog/2020/04/28/hello-world/featured.webp",
+    "ca/blog/2020/04/28/hola-mon/featured.webp",
 )
 
 
@@ -38,40 +42,43 @@ class FeaturedImageTests(unittest.TestCase):
     def checks(self):
         return {check["artifact"]: check for check in check_featured_images(self.source, self.output)}
 
-    def test_records_both_editions_and_their_hashes(self):
+    def test_records_three_editions_and_their_source_hashes(self):
         checks = self.checks()
         self.assertEqual(set(checks), set(ARTIFACTS))
         for source, artifact in zip(SOURCES, ARTIFACTS):
             with self.subTest(artifact=artifact):
                 expected = sha256(source.encode()).hexdigest()
                 self.assertEqual(checks[artifact]["source"], source)
+                self.assertEqual(checks[artifact]["source_language"], source.split("/")[1])
                 self.assertEqual(checks[artifact]["source_sha256"], expected)
                 self.assertEqual(checks[artifact]["artifact_sha256"], expected)
-                self.assertIsNone(checks[artifact]["warning"])
+                self.assertIsNone(checks[artifact]["error"])
 
-    def test_warns_when_the_english_covers_contain_the_spanish_images(self):
-        for spanish, english in ((0, 1), (2, 3)):
-            (self.output / ARTIFACTS[english]).write_bytes((self.source / SOURCES[spanish]).read_bytes())
-        warnings = {path: check["warning"] for path, check in self.checks().items() if check["warning"]}
-        self.assertEqual(set(warnings), {ARTIFACTS[1], ARTIFACTS[3]})
-        self.assertIn(f"fuente ES `{SOURCES[0]}`", warnings[ARTIFACTS[1]])
-        self.assertIn(f"fuente ES `{SOURCES[2]}`", warnings[ARTIFACTS[3]])
+    def test_rejects_spanish_images_on_english_and_catalan_cover_routes(self):
+        substitutions = ((0, 1), (0, 2), (3, 4), (3, 5))
+        for spanish, target in substitutions:
+            (self.output / ARTIFACTS[target]).write_bytes((self.source / SOURCES[spanish]).read_bytes())
+        errors = {path: check["error"] for path, check in self.checks().items() if check["error"]}
+        self.assertEqual(set(errors), {ARTIFACTS[target] for _, target in substitutions})
+        for spanish, target in substitutions:
+            self.assertIn(f"fuente ES `{SOURCES[spanish]}`", errors[ARTIFACTS[target]])
 
     def test_accepts_a_new_source_and_an_intentionally_shared_cover(self):
-        for path in (self.source / SOURCES[1], self.output / ARTIFACTS[1]):
+        paths = (self.source / SOURCES[1], self.output / ARTIFACTS[1], self.output / ARTIFACTS[2])
+        for path in paths:
             path.write_bytes(b"new cover for this revision")
-        self.assertIsNone(self.checks()[ARTIFACTS[1]]["warning"])
-        for path in (self.source / SOURCES[1], self.output / ARTIFACTS[1]):
+        self.assertTrue(all(check["error"] is None for check in self.checks().values()))
+        for path in paths:
             path.write_bytes((self.source / SOURCES[0]).read_bytes())
-        self.assertIsNone(self.checks()[ARTIFACTS[1]]["warning"])
+        self.assertTrue(all(check["error"] is None for check in self.checks().values()))
 
     def test_reports_missing_files_and_an_unidentified_image(self):
         (self.source / SOURCES[0]).unlink()
         (self.output / ARTIFACTS[1]).unlink()
-        (self.output / ARTIFACTS[2]).write_bytes(b"unidentified cover")
+        (self.output / ARTIFACTS[3]).write_bytes(b"unidentified cover")
         checks = self.checks()
         self.assertIsNone(checks[ARTIFACTS[0]]["source_sha256"])
-        self.assertIn("Falta la fuente", checks[ARTIFACTS[0]]["warning"])
+        self.assertIn("Falta la fuente", checks[ARTIFACTS[0]]["error"])
         self.assertIsNone(checks[ARTIFACTS[1]]["artifact_sha256"])
-        self.assertIn("Falta la portada", checks[ARTIFACTS[1]]["warning"])
-        self.assertIn("No coincide con su fuente", checks[ARTIFACTS[2]]["warning"])
+        self.assertIn("Falta la portada", checks[ARTIFACTS[1]]["error"])
+        self.assertIn("No coincide con su fuente", checks[ARTIFACTS[3]]["error"])

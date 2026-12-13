@@ -2,23 +2,25 @@
 {{/* Inputs: page context */}}
 {{/* Output: image resource, or nil if not found */}}
 
-{{/*
-    Featured image is searched in this order:
-      1. Search for a file `*featured*` in the post directory
-      2. Search for a file `.Params.image.filename` in the post directory
-      3. Search for a file `.Params.image.filename` in the `assets/media/` directory
-*/}}
-
-{{/* Search for an image "*featured*" in post folder */}}
+{{/* Try the named image before selecting a featured file from the bundle. */}}
 {{ $images := (partial "functions/page_resources.html" .).ByType "image" }}
-{{ $resource := $images.GetMatch "*featured*" }}
-{{ if eq $resource nil }}
-  {{/* Otherwise fall back the image file specified in front matter */}}
-  {{ $filename := .Params.image.filename }}
-  {{/* Search in post folder */}}
-  {{ $resource = $images.GetMatch $filename }}
-  {{/* Otherwise in `assets/media/` folder */}}
-  {{ if eq $resource nil }} {{ $resource = resources.GetMatch (path.Join "media" $filename) }} {{ end }}
+{{ $resource := false }}
+{{ $filename := .Params.image.filename }}
+{{ with $filename }}
+  {{ $resource = or ($images.Get .) (resources.Get (path.Join "media" .)) }}
+{{ end }}
+
+{{ $public_name := .Params.image.publish_as }}
+{{ if $public_name }}
+  {{ if not $resource }}
+    {{ errorf "Featured image %q for %s needs a valid image.filename (got %q)" $public_name .RelPermalink $filename }}
+  {{ else }}
+    {{/* Keep the public name and explicitly publish the copied page resource. */}}
+    {{ $resource = resources.Copy (path.Join .RelPermalink $public_name) $resource }}
+    {{ $resource.Publish }}
+  {{ end }}
+{{ else if not $resource }}
+  {{ $resource = $images.GetMatch "*featured*" }}
 {{ end }}
 
 {{ return $resource }}
