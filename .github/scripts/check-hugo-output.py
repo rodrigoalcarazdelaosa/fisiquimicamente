@@ -22,6 +22,14 @@ HOSTS = {
 LANGUAGES = {host: lang for lang, host in HOSTS.items()}
 ROOT_FILES = ("_headers", "_redirects", "index.xml",
               "manifest.webmanifest", "robots.txt", "sitemap.xml")
+FEATURED_IMAGES = {
+    "tabla-periodica-elementos": ("featured.jpg", "2020/08/23", {
+        "es": "tabla-periodica-de-los-elementos", "en": "periodic-table-of-elements",
+    }),
+    "hola-mundo": ("featured.webp", "2020/04/28", {
+        "es": "hola-mundo", "en": "hello-world",
+    }),
+}
 META = {"description", "robots", "og:title", "og:description", "og:url", "og:image",
         "twitter:card", "twitter:title", "twitter:description", "twitter:image"}
 RESOURCE_ATTRS = {
@@ -245,16 +253,51 @@ def valid_fragment(page, fragment):
     return fragment.lower() == "top" or fragment in page.ids or fragment in page.anchors
 
 
+def sha256_if_file(path):
+    return sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+
+
+def check_featured_images(source, output):
+    checks = []
+    for bundle, (filename, date, slugs) in FEATURED_IMAGES.items():
+        sources = {lang: Path("content", lang, "blog", bundle, filename) for lang in slugs}
+        expected = {lang: sha256_if_file(source / path) for lang, path in sources.items()}
+        for lang, slug in slugs.items():
+            artifact = Path(lang, "blog", date, slug, filename)
+            actual = sha256_if_file(output / artifact)
+            other_lang = "es" if lang == "en" else "en"
+            warning = None
+            if expected[lang] is None:
+                warning = f"Falta la fuente `{sources[lang].as_posix()}`."
+            elif actual is None:
+                warning = "Falta la portada en los archivos generados."
+            elif actual != expected[lang]:
+                if actual == expected[other_lang]:
+                    warning = f"Coincide con la fuente {other_lang.upper()} `{sources[other_lang].as_posix()}`."
+                else:
+                    warning = f"No coincide con su fuente `{sources[lang].as_posix()}`."
+            checks.append({
+                "language": lang,
+                "source": sources[lang].as_posix(),
+                "source_sha256": expected[lang],
+                "artifact": artifact.as_posix(),
+                "artifact_sha256": actual,
+                "warning": warning,
+            })
+    return checks
+
+
 def main(work):
     started = perf_counter()
     before = Build(work / "hugo-base", work / "hugo-base.log")
     after = Build(work / "hugo-audit", work / "hugo-audit.log")
     new_issues = after.issues - before.issues
     removed_issues = before.issues - after.issues
+    featured_images = check_featured_images(Path(__file__).resolve().parents[2], work / "hugo-audit")
     report = {"base_sha": os.environ.get("BASE_SHA"), "candidate_sha": os.environ.get("GITHUB_SHA"),
               "editions": {}, "base_issues": issue_list(before.issues),
               "candidate_issues": issue_list(after.issues), "regressions": issue_list(new_issues),
-              "resolved": issue_list(removed_issues)}
+              "resolved": issue_list(removed_issues), "featured_images": featured_images}
     summary = ["### Salida de Hugo", "",
                "| Edición | Archivos base → PR | Añadidos | Retirados | Páginas con cambios de metadatos | Enlaces internos revisados en la PR |",
                "| --- | ---: | ---: | ---: | ---: | ---: |"]
@@ -273,7 +316,12 @@ def main(work):
     output = work / "hugo-output-comparison.json.gz"
     with gzip.open(output, "wt", encoding="utf-8") as file:
         json.dump(report, file, ensure_ascii=False, sort_keys=True)
+    # Keep cover identity warnings visible while the multihost publishing issue is investigated.
+    cover_warnings = [f"- Aviso de portada en `{check['artifact']}`. {check['warning']}"
+                      for check in featured_images if check["warning"]]
     summary += ["", f"Hallazgos nuevos: {sum(new_issues.values())}. Resueltos: {sum(removed_issues.values())}.",
+                "", f"Controles de portadas ES y EN: {len(featured_images)}. Avisos: {len(cover_warnings)}.",
+                *cover_warnings, "",
                 f"Comparación e informe: {perf_counter() - started:.2f} s."]
     print("\n".join(summary), flush=True)
     if path := os.environ.get("GITHUB_STEP_SUMMARY"):
