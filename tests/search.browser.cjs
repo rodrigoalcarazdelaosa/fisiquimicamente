@@ -15,6 +15,28 @@ const editions = {
   ca: ['https://fisiquimicament.com', 'efecte fotoelèctric', 'química'],
 };
 
+const missingTerm = 'zxqxsinresultados1234567';
+const countCases = {
+  es: [
+    [missingTerm, 0, 'No se encontraron resultados'],
+    ['sagitario', 1, '1 resultado encontrado'],
+    ['antimateria', 2, '2 resultados encontrados'],
+    ['cobre', 21, '21 resultados encontrados'],
+  ],
+  en: [
+    [missingTerm, 0, 'No results found'],
+    ['Newton', 1, '1 result found'],
+    ['projectile motion', 2, '2 results found'],
+    ['to', 21, '21 results found'],
+  ],
+  ca: [
+    [missingTerm, 0, 'No es van trobar resultats'],
+    ['galàxia', 1, '1 resultat trobat'],
+    ['efecte fotoelèctric', 2, '2 resultats trobats'],
+    ['experiment', 21, '21 resultats trobats'],
+  ],
+};
+
 async function openSite(browser, lang) {
   const [origin, term, broadTerm] = editions[lang];
   const directory = resolve(output, lang);
@@ -39,7 +61,7 @@ async function openSite(browser, lang) {
     return route.fulfill({ path, headers: path.endsWith('.html') && csp ? { 'content-security-policy': csp } : {} });
   });
   return {
-    page, origin, term, broadTerm, directory, errors,
+    page, lang, origin, term, broadTerm, directory, errors,
     intercept(handler) { intercept = handler; },
     goto(path = '/') { return page.goto(origin + path, { waitUntil: 'domcontentloaded' }); },
   };
@@ -53,6 +75,17 @@ const announcedResults = page => page.waitForFunction(() => {
   const status = document.querySelector('#search-result-status');
   return status.textContent && status.textContent === document.querySelector('#search-hits > :first-child')?.textContent;
 });
+
+async function observeAnnouncements(page) {
+  await page.evaluate(() => {
+    const status = document.querySelector('#search-result-status');
+    window.searchAnnouncements = [];
+    new MutationObserver(() => {
+      if (status.textContent) window.searchAnnouncements.push(status.textContent);
+    }).observe(status, { childList: true });
+  });
+  return () => page.evaluate(() => window.searchAnnouncements);
+}
 
 async function submit(page, query) {
   const input = page.locator('#search-query');
@@ -174,7 +207,7 @@ async function pagination(site) {
   const { page, broadTerm, origin } = site;
   await site.goto();
   await page.locator('.js-search:visible').first().click();
-  await submit(page, 'zxqxsinresultados1234567');
+  await submit(page, missingTerm);
   assert.equal(await resultLinks(page).count(), 0);
   assert.ok(await page.locator('.search-no-results').isVisible());
   if (origin === editions.es[0]) {
@@ -200,6 +233,33 @@ async function pagination(site) {
     });
     assert.ok(visibleFocus, `Result ${index + 1} must be focused below the sticky header`);
   }
+}
+
+async function resultCounts({ page, lang, goto }) {
+  await goto();
+  await page.locator('.js-search:visible').first().click();
+  const announcements = await observeAnnouncements(page);
+  const header = page.locator('#search-hits > :first-child');
+  const status = page.locator('#search-result-status');
+  const more = page.locator('#search-more');
+  const expected = [];
+
+  for (const [query, total, message] of countCases[lang]) {
+    await submit(page, query);
+    expected.push(message);
+    assert.equal(await header.textContent(), message, query);
+    assert.equal(await status.textContent(), message, query);
+    assert.equal(await resultLinks(page).count(), Math.min(total, 20), query);
+    assert.deepEqual(await announcements(), expected);
+    assert.equal(await more.isVisible(), total > 20, query);
+  }
+
+  await more.press('Enter');
+  await page.waitForFunction(() => document.querySelectorAll('#search-hits a').length === 21);
+  assert.ok(await more.isHidden());
+  assert.equal(await header.textContent(), expected.at(-1));
+  assert.equal(await status.textContent(), expected.at(-1));
+  assert.deepEqual(await announcements(), expected);
 }
 
 async function recovery(site) {
@@ -253,13 +313,7 @@ async function delayedSearch(site) {
   });
   try {
     await site.goto('/?q=fotoel');
-    await page.evaluate(() => {
-      const status = document.querySelector('#search-result-status');
-      window.searchAnnouncements = [];
-      new MutationObserver(() => {
-        if (status.textContent) window.searchAnnouncements.push(status.textContent);
-      }).observe(status, { childList: true });
-    });
+    const announcements = await observeAnnouncements(page);
     const oldResponse = page.waitForResponse(response => response.url().endsWith('/' + chunk));
     await arrived.promise;
     await submit(page, 'Newton');
@@ -271,7 +325,7 @@ async function delayedSearch(site) {
     assert.equal(await urlQuery(page), 'Newton');
     assert.deepEqual(await links(page), currentLinks);
     assert.equal(await page.locator('#search-result-status').textContent(), currentAnnouncement);
-    assert.deepEqual(await page.evaluate(() => window.searchAnnouncements), [currentAnnouncement]);
+    assert.deepEqual(await announcements(), [currentAnnouncement]);
   } finally {
     release.resolve();
   }
@@ -316,8 +370,9 @@ for (const [name, type] of Object.entries({ chromium, firefox, webkit })) {
       ? { channel: process.env.SEARCH_CHROMIUM_CHANNEL } : {});
     t.after(() => browser.close());
     for (const lang of Object.keys(editions)) {
-      for (const scenario of lang === 'es'
-        ? [keyboard, pagination, recovery, delayedSearch, composition, rapidTyping] : [keyboard, pagination]) {
+      const scenarios = [keyboard, pagination, resultCounts];
+      if (lang === 'es') scenarios.push(recovery, delayedSearch, composition, rapidTyping);
+      for (const scenario of scenarios) {
         await t.test(`${lang} ${scenario.name}`, { timeout: 20_000 }, async () => {
           const site = await openSite(browser, lang);
           try {

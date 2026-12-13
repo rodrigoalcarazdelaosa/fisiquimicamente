@@ -107,7 +107,8 @@ export function initSearch({i18n, highlighter}) {
   function renderResults({total, results}, query, isCurrent) {
     const header = document.createElement(total ? 'h3' : 'div');
     header.className = total ? 'mt-0' : 'search-no-results';
-    header.textContent = total ? total + ' ' + i18n.results : i18n.no_results;
+    const resultLabel = total === 1 ? i18n.result : i18n.results;
+    header.textContent = total ? total + ' ' + resultLabel : i18n.no_results;
     hits.replaceChildren(header);
     resultStatus.textContent = header.textContent;
     if (!total) return;

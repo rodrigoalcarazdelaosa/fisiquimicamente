@@ -20,7 +20,11 @@
 
 {{ $search_params := false }}
 {{ if site.SearchClient }}
-  {{ $search_i18n := dict "results" (i18n "search_results") "no_results" (i18n "search_no_results") "error" (i18n "search_error") }}
+  {{ $search_i18n := dict
+    "result" (i18n "search_result")
+    "results" (i18n "search_results")
+    "no_results" (i18n "search_no_results")
+    "error" (i18n "search_error") }}
   {{ $mark := resources.Get $js.mark.path | fingerprint }}
   {{ $search_params = dict "i18n" $search_i18n "highlighter" (dict "url" $mark.RelPermalink "integrity" $mark.Data.Integrity) }}
 {{ end }}
