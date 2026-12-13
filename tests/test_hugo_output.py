@@ -6,7 +6,8 @@ import unittest
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / ".github/scripts/check-hugo-output.py"
-check_featured_images = runpy.run_path(str(SCRIPT))["check_featured_images"]
+checker = runpy.run_path(str(SCRIPT))
+check_featured_images = checker["check_featured_images"]
 
 SOURCES = (
     "content/es/blog/tabla-periodica-elementos/featured-es.jpg",
@@ -24,6 +25,22 @@ ARTIFACTS = (
     "en/blog/2020/04/28/hello-world/featured.webp",
     "ca/blog/2020/04/28/hola-mon/featured.webp",
 )
+
+
+class MarkupTests(unittest.TestCase):
+    def test_counts_repeated_attributes_in_the_source_start_tag(self):
+        with TemporaryDirectory() as work:
+            path = Path(work) / "index.html"
+            path.write_text('''
+                <!-- <a title="ignored" title="ignored"> -->
+                <a aria-label="Email" ARIA-LABEL="Icon" aria-label="Another">Email</a>
+                <a aria-label="Facebook">Facebook</a>
+                <img alt="A caption with aria-label in it" loading="lazy" LOADING="eager" />
+                <input disabled DISABLED>
+            ''', encoding="utf-8")
+            self.assertEqual(checker["Page"](path).duplicate_attributes, {
+                ("a", "aria-label"): 2, ("img", "loading"): 1, ("input", "disabled"): 1,
+            })
 
 
 class FeaturedImageTests(unittest.TestCase):

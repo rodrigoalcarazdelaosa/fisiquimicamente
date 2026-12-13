@@ -44,6 +44,7 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.ids = Counter()
+        self.duplicate_attributes = Counter()
         self.anchors = set()
         self.links = set()
         self.metadata = {}
@@ -53,7 +54,11 @@ class Page(HTMLParser):
         self.close()
 
     def handle_starttag(self, tag, attrs):
-        values = {key: value or "" for key, value in attrs}
+        values = {}
+        for key, value in attrs:
+            if key in values:
+                self.duplicate_attributes[tag, key] += 1
+            values[key] = value or ""
         if element_id := values.get("id"):
             self.ids[element_id] += 1
         if tag == "a" and (name := values.get("name")):
@@ -206,6 +211,8 @@ class Build:
         for file, page in self.pages[lang].items():
             source = f"{lang}/{file}"
             self.report_duplicates("ID HTML duplicado", source, page.ids.elements())
+            for (tag, attribute), count in page.duplicate_attributes.items():
+                self.issues["Atributo HTML duplicado", source, f"{tag}[{attribute}]"] += count
             self.check_links(lang, source, public_url(lang, file), page.links | ({page.refresh} - {""}))
         origin = f"https://{HOSTS[lang]}/"
         self.check_links(lang, f"{lang}/sitemap.xml", origin, self.sitemaps[lang])
