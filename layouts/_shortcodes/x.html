@@ -9,9 +9,15 @@
     {{- $request := printf "https://publish.x.com/oembed?%s" (querify "url" $url "dnt" $privacy.EnableDNT "omit_script" true) -}}
     {{- $result := try (resources.GetRemote $request) -}}
     {{- $quote := "" -}}
-    {{- with $result.Value -}}
+    {{- $reason := "not-found" -}}
+    {{- with $result.Err -}}
+      {{- $reason = "request-error" -}}
+    {{- else with $result.Value -}}
+      {{- $reason = "missing-quote" -}}
       {{- $payload := try (transform.Unmarshal .) -}}
-      {{- with $payload.Value -}}
+      {{- with $payload.Err -}}
+        {{- $reason = "invalid-response" -}}
+      {{- else with $payload.Value -}}
         {{- if reflect.IsMap . -}}
           {{- with .html -}}
             {{/* Read the post text. Template escaping applies after decoding entities. */}}
@@ -21,19 +27,22 @@
           {{- end -}}
         {{- end -}}
       {{- end -}}
-    {{- else -}}
-      {{- warnidf "shortcode-x-getremote" "Unable to retrieve the X post at %s: %v" .Position $result.Err -}}
     {{- end -}}
     {{- if $quote -}}
       {{- if not $privacy.Simple -}}
         {{- .Page.Store.Set "has_deferred_embeds" true -}}
       {{- end -}}
-      <blockquote{{ if not $privacy.Simple }} data-x-post data-dnt="{{ $privacy.EnableDNT }}"{{ end }}>
+      <blockquote data-x-quote{{ if not $privacy.Simple }} data-x-post data-dnt="{{ $privacy.EnableDNT }}"{{ end }}>
         <p dir="auto">{{ $quote }}</p>
         <a href="{{ $url }}">@{{ $user }}</a>
       </blockquote>
     {{- else -}}
-      <a href="{{ $url }}">@{{ $user }}</a>
+      {{- $message := printf "Unable to retrieve the X post at %s (%s, %s)" .Position $url $reason -}}
+      {{- with $result.Err -}}
+        {{- $message = printf "%s: %v" $message . -}}
+      {{- end -}}
+      {{- warnidf "shortcode-x-getremote" "%s" $message -}}
+      <a href="{{ $url }}" data-x-fallback="{{ $reason }}">@{{ $user }}</a>
     {{- end -}}
   {{- end -}}
 {{- end -}}

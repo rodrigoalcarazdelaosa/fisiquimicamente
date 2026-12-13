@@ -11,7 +11,7 @@ import re
 import sys
 from time import perf_counter
 from unicodedata import normalize
-from urllib.parse import quote, unquote, urljoin, urlsplit
+from urllib.parse import parse_qs, quote, unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
 HOSTS = {
@@ -38,6 +38,9 @@ RESOURCE_ATTRS = {
     "img": ("src",), "input": ("data-search-client",), "object": ("data",), "script": ("src",),
     "source": ("src",), "track": ("src",), "video": ("src", "poster"),
 }
+X_POST = re.compile(r"https://x\.com/([A-Za-z0-9_]{1,15})/status/[0-9]+")
+X_WARNING = re.compile(r"^WARN\s+Unable to retrieve the X post at ")
+X_OEMBED = re.compile(r'https://publish\.x\.com/oembed\?[^"\s]+')
 
 
 class Page(HTMLParser):
@@ -47,6 +50,10 @@ class Page(HTMLParser):
         self.duplicate_attributes = Counter()
         self.anchors = set()
         self.links = set()
+        self.x_posts = Counter()
+        self.x_quote_depth = 0
+        self.legacy_x_link = None
+        self.legacy_x_text = ""
         self.metadata = {}
         self.refresh = ""
         self.reveal = False
@@ -54,6 +61,7 @@ class Page(HTMLParser):
         self.close()
 
     def handle_starttag(self, tag, attrs):
+        self.legacy_x_link = None
         values = {}
         for key, value in attrs:
             if key in values:
@@ -67,6 +75,18 @@ class Page(HTMLParser):
         if tag in {"a", "area", "link"}:
             keys = ("href",)
         self.links.update(values[key] for key in (*keys, "data-pdf-url") if values.get(key))
+        if tag == "blockquote" and (self.x_quote_depth or "data-x-post" in values or "data-x-quote" in values):
+            self.x_quote_depth += 1
+        if tag == "a" and (post := X_POST.fullmatch(values.get("href", ""))):
+            url = post[0]
+            if "data-x-fallback" in values:
+                self.x_posts[url, values["data-x-fallback"]] += 1
+            elif self.x_quote_depth:
+                self.x_posts[url, "quote"] += 1
+            elif len(attrs) == 1:
+                # The earlier shortcode used a bare link with the account name.
+                self.legacy_x_link = (url, "@" + post[1])
+                self.legacy_x_text = ""
         if tag == "link" and values.get("href"):
             self.reveal |= "data-reveal-style" in values
             if values.get("rel") == "canonical":
@@ -81,6 +101,19 @@ class Page(HTMLParser):
                 match = re.search(r";\s*url\s*=\s*(.+)", values.get("content", ""), re.I)
                 if match:
                     self.refresh = match[1].strip().strip("\"'")
+
+    def handle_data(self, data):
+        if self.legacy_x_link:
+            self.legacy_x_text += data
+
+    def handle_endtag(self, tag):
+        if tag == "blockquote" and self.x_quote_depth:
+            self.x_quote_depth -= 1
+        if tag == "a" and self.legacy_x_link:
+            url, label = self.legacy_x_link
+            if self.legacy_x_text == label:
+                self.x_posts[url, "legacy-link"] += 1
+            self.legacy_x_link = None
 
 
 def public_url(lang, file):
@@ -106,6 +139,8 @@ class Build:
         self.sitemaps = {}
         self.search_links = {}
         self.edges = Counter()
+        self.x_warnings = 0
+        self.x_warning_urls = set()
         for lang in HOSTS:
             root = output / lang
             self.files[lang] = {
@@ -132,6 +167,10 @@ class Build:
             self.report_duplicates("URL de sitemap duplicada", f"{lang}/sitemap.xml", self.sitemaps[lang])
             self.search_links[lang] = self.read_search(lang, root)
         for line in log.read_text(encoding="utf-8").splitlines():
+            if X_WARNING.match(line):
+                self.x_warnings += 1
+                if request := X_OEMBED.search(line):
+                    self.x_warning_urls.update(parse_qs(urlsplit(request[0]).query).get("url", ()))
             if "Duplicate target paths:" in line:
                 paths = line.split("Duplicate target paths:", 1)[1].strip()
                 for file, count in re.findall(r"(.+?) \((\d+)\)(?:, |$)", paths):
@@ -252,6 +291,65 @@ def issue_list(issues):
             for (kind, source, target), count in sorted(issues.items())]
 
 
+def x_post_inventory(build):
+    report = {"warnings": build.x_warnings, "quotes": 0, "fallbacks": []}
+    references = Counter()
+    for lang, pages in build.pages.items():
+        for file, page in sorted(pages.items()):
+            source = f"{lang}/{file}"
+            for (post, state), count in sorted(page.x_posts.items()):
+                references[source, post] += count
+                if state == "quote":
+                    report["quotes"] += count
+                else:
+                    if state == "legacy-link":
+                        state = "request-error" if post in build.x_warning_urls else "unknown-legacy"
+                    report["fallbacks"].append({"source": source, "post": post, "reason": state, "count": count})
+    return report, references
+
+
+def compare_x_posts(before, after):
+    base, base_references = x_post_inventory(before)
+    candidate, candidate_references = x_post_inventory(after)
+    removed = [
+        {"source": source, "post": post, "count": count}
+        for (source, post), count in sorted((base_references - candidate_references).items())
+    ]
+    return {"base": base, "candidate": candidate, "removed": removed}
+
+
+def x_post_summary(report):
+    lines = ["", "### Citas de X", "",
+             "| Compilación | Avisos de Hugo | Citas publicadas | Enlaces alternativos | Páginas afectadas |",
+             "| --- | ---: | ---: | ---: | ---: |"]
+    details = []
+    reasons = {
+        "request-error": "Fallo al recuperar el recurso",
+        "not-found": "Publicación no disponible",
+        "invalid-response": "Respuesta ilegible",
+        "missing-quote": "Respuesta sin texto de la cita",
+        "unknown-legacy": "Enlace de la plantilla anterior sin causa identificada",
+    }
+    for name, label in (("base", "Base"), ("candidate", "Candidato")):
+        tree = report[name]
+        fallbacks = tree["fallbacks"]
+        total = sum(item["count"] for item in fallbacks)
+        pages = len({item["source"] for item in fallbacks})
+        lines.append(f"| {label} | {tree['warnings']} | {tree['quotes']} | {total} | {pages} |")
+    for name, label in (("base", "Base"), ("candidate", "Candidato"), ("removed", "Ausentes en el candidato")):
+        entries = report[name] if name == "removed" else report[name]["fallbacks"]
+        if not entries:
+            continue
+        details.extend(["", "<details>", f"<summary>{label} · {len(entries)} entradas</summary>", ""])
+        for entry in entries:
+            lang, file = entry["source"].split("/", 1)
+            reason = "Referencia ausente" if name == "removed" else reasons.get(entry["reason"], "Causa sin identificar")
+            details.append(f"- [{lang.upper()} {quote(file)}]({public_url(lang, file)}) · "
+                           f"[Publicación]({entry['post']}) · {reason} · {entry['count']}")
+        details.extend(["", "</details>"])
+    return lines, details
+
+
 def valid_fragment(page, fragment):
     if page.reveal and fragment.startswith("/"):
         fragment = fragment[1:]
@@ -306,10 +404,11 @@ def main(work):
     new_issues = after.issues - before.issues
     removed_issues = before.issues - after.issues
     featured_images = check_featured_images(Path(__file__).resolve().parents[2], work / "hugo-audit")
+    x_posts = compare_x_posts(before, after)
     report = {"base_sha": os.environ.get("BASE_SHA"), "candidate_sha": os.environ.get("GITHUB_SHA"),
               "editions": {}, "base_issues": issue_list(before.issues),
               "candidate_issues": issue_list(after.issues), "regressions": issue_list(new_issues),
-              "resolved": issue_list(removed_issues), "featured_images": featured_images}
+              "resolved": issue_list(removed_issues), "featured_images": featured_images, "x_posts": x_posts}
     summary = ["### Salida de Hugo", "",
                "| Edición | Archivos base → PR | Añadidos | Retirados | Páginas con cambios de metadatos | Enlaces internos revisados en la PR |",
                "| --- | ---: | ---: | ---: | ---: | ---: |"]
@@ -330,14 +429,15 @@ def main(work):
         json.dump(report, file, ensure_ascii=False, sort_keys=True)
     cover_errors = [f"- Error de portada en `{check['artifact']}`. {check['error']}"
                     for check in featured_images if check["error"]]
+    x_summary, x_details = x_post_summary(x_posts)
     summary += ["", f"Hallazgos nuevos: {sum(new_issues.values())}. Resueltos: {sum(removed_issues.values())}.",
                 "", f"Controles de portadas ES, EN y CA: {len(featured_images)}. Errores: {len(cover_errors)}.",
-                *cover_errors, "",
-                f"Comparación e informe: {perf_counter() - started:.2f} s."]
-    print("\n".join(summary), flush=True)
+                *cover_errors, *x_summary]
+    timing = ["", f"Comparación e informe: {perf_counter() - started:.2f} s."]
+    print("\n".join(summary + timing), flush=True)
     if path := os.environ.get("GITHUB_STEP_SUMMARY"):
         with Path(path).open("a", encoding="utf-8") as file:
-            file.write("\n".join(summary) + "\n")
+            file.write("\n".join(summary + x_details + timing) + "\n")
     for record in report["regressions"][:20]:
         print(f"{record['kind']}: {record['source']} → {record['target']!r} ({record['count']})")
     return bool(new_issues or cover_errors)

@@ -2,6 +2,7 @@ from hashlib import sha256
 from pathlib import Path
 import runpy
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
 
 
@@ -41,6 +42,43 @@ class MarkupTests(unittest.TestCase):
             self.assertEqual(checker["Page"](path).duplicate_attributes, {
                 ("a", "aria-label"): 2, ("img", "loading"): 1, ("input", "disabled"): 1,
             })
+
+    def test_x_report_distinguishes_fallbacks_from_removed_references(self):
+        unavailable = "https://x.com/Example/status/1"
+        removed = "https://x.com/Example/status/2"
+        link_only = "https://x.com/Example/status/3"
+        regular = "https://x.com/Example/status/4"
+        before = f'''
+            <blockquote data-x-post><p>A quote</p><a href="{unavailable}">@Example</a></blockquote>
+            <blockquote data-x-post><p>Another quote</p><a href="{removed}">@Example</a></blockquote>
+            <a href="{link_only}">@Example</a>
+            <a href="{regular}" target="_blank" rel="noopener">@Example</a>
+            <a href="{regular}"><em>@Example</em></a>
+        '''
+        after = f'''
+            <a href="{unavailable}" data-x-fallback="not-found">@Example</a>
+            <blockquote data-x-quote><p>Recovered text</p><a href="{link_only}">@Example</a></blockquote>
+            <a href="{regular}" target="_blank" rel="noopener">@Example</a>
+        '''
+        with TemporaryDirectory() as work:
+            builds = []
+            for name, markup, failing in [("base", before, link_only), ("candidate", after, unavailable)]:
+                path = Path(work) / (name + ".html")
+                path.write_text(markup, encoding="utf-8")
+                builds.append(SimpleNamespace(
+                    pages={"es": {"article/index.html": checker["Page"](path)}},
+                    x_warnings=1, x_warning_urls={failing},
+                ))
+            report = checker["compare_x_posts"](*builds)
+
+        source = "es/article/index.html"
+        self.assertEqual(report["base"], {"warnings": 1, "quotes": 2, "fallbacks": [
+            {"source": source, "post": link_only, "reason": "request-error", "count": 1},
+        ]})
+        self.assertEqual(report["candidate"], {"warnings": 1, "quotes": 1, "fallbacks": [
+            {"source": source, "post": unavailable, "reason": "not-found", "count": 1},
+        ]})
+        self.assertEqual(report["removed"], [{"source": source, "post": removed, "count": 1}])
 
 
 class FeaturedImageTests(unittest.TestCase):
