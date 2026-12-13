@@ -133,6 +133,7 @@ La fuente principal de esta entrada es [el artículo "Análisis de algunas ideas
 
 {{% callout note %}}
 Con esta entrada no pretendo minimizar el impacto de la pérdida de hielo en el Ártico y en la Antártida. Más allá de su efecto en los ecosistemas de la zona, hay un efecto físico obvio; el hielo refleja muy bien la luz del Sol y perderlo ahonda más en el calentamiento global.
+
 ![albedo](https://services.meteored.com/img/article/el-artico-mas-oscuro---1_1024.jpg "https://www.tiempo.com/ram/76292/el-artico-mas-oscuro/")
 {{% /callout %}}
 

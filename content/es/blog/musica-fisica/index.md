@@ -33,7 +33,8 @@ Entrada basada en el siguiente hilo de Twitter:
 La música es un lenguaje universal. Una pieza de piano, una canción de rock o una banda sonora nos emociona y nos transporta a otro mundo. Sin quitarle esa magia, veamos la ciencia que hay detrás. Hablaremos de [**cuerdas**](https://es.wikipedia.org/wiki/Cuerda_vibrante), [**notas musicales**](https://es.wikipedia.org/wiki/Nota_(sonido))[^1], [**armónicos**](https://es.wikipedia.org/wiki/Armónico), [**acordes**](https://es.wikipedia.org/wiki/Acorde)...
 
 [^1]: Aunque se salga de la física, me parece curioso de dónde vienen los nombres de las notas: salvo el *Do*, que apareció después, las introdujo [Guido de Arezzo](https://es.wikipedia.org/wiki/Guido_de_Arezzo) en este himno dedicado a San Juan, ¡del año 1026!
-  ![nombres notas](nombres-notas.png "La nota *Si* proviene de las iniciales de San Juan (**S**ancte **I**oannes). Fuente: https://microsonus.com/biblioteca-musical/microseries/fundamentos-del-sonido/fundamentos-notas-frecuencias/.")
+
+    ![nombres notas](nombres-notas.png "La nota *Si* proviene de las iniciales de San Juan (**S**ancte **I**oannes). Fuente: https://microsonus.com/biblioteca-musical/microseries/fundamentos-del-sonido/fundamentos-notas-frecuencias/.")
 
 Empecemos con una cuerda de longitud *L* sujeta por ambos extremos. Si la hacemos vibrar, oiremos un sonido. El parámetro que nos dice lo agudo o grave que será es su [**frecuencia**](https://es.wikipedia.org/wiki/Frecuencia). Para cualquier onda podemos relacionar la velocidad de propagación con su frecuencia y su [**longitud de onda**](https://es.wikipedia.org/wiki/Longitud_de_onda).
 
@@ -138,7 +139,8 @@ Quienes seáis músicos y estéis leyendo esto quizá sabréis qué es el [**cí
 Muchas canciones de pop combinan C, G, Am y F (p. ej. [*Hello*](https://es.wikipedia.org/wiki/Hello_(canción_de_Adele)) o [*Despacito*](https://es.wikipedia.org/wiki/Despacito)[^3]); aprovechan el accesible sonido de la quinta justa, pasando entre acordes vecinos del círculo de quintas. Hay mucho más, se lo dejo a un divulgador musical, pero son buenos ejemplos de la potencia de la relación de frecuencias.
 
 [^3]: Despacito usa los mismos acordes (IV, IV, I, V) en otra tonalidad (F♯m: F♯m, A, E, D), de nuevo saltando entre vecinos del círculo de quintas, como podéis ver en la imagen. Aparte de que los acordes se forman con la primera y su quinta justa, como hemos visto antes, las transiciones de acordes de quinta justa se dan en los ejemplos entre el I (C o A), el V (G o E) y de nuevo entre el IV (F o D) y el I (C o A).
-  ![círculo de quintas](https://josesanjuan.es/blog/wp-content/uploads/2019/02/circulo-de-quintas.jpg "https://josesanjuan.es/blog/el-circulo-de-quintas/")
+
+    ![círculo de quintas](https://josesanjuan.es/blog/wp-content/uploads/2019/02/circulo-de-quintas.jpg "https://josesanjuan.es/blog/el-circulo-de-quintas/")
 
 Con esto termina una entrada que, como físico y amante de la música, me ha hecho especial ilusión preparar. Espero que lo hayáis disfrutado y hayáis aprendido algo de música, de física o de la relación entre ambas.
 
