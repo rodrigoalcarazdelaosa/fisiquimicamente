@@ -50,8 +50,6 @@
   {{- end -}}
 {{- end }}
   {{with $permissions_policy}}Permissions-Policy: {{replaceRE "(\\s\\s+)" " " (trim . " ")}}{{end}}
-/index.webmanifest
-  Content-Type: application/manifest+json
 /index.xml
   Content-Type: application/rss+xml
 /_search/meta.json
