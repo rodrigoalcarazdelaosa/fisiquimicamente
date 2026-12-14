@@ -18,24 +18,16 @@
     <div class="card">
       <div class="card-body">
 
-        <!-- {{- if .company_logo}}
-        {{- $svg_icon := resources.Get (printf "media/icons/brands/%s.png" .company_logo) | default (resources.Get (printf "media/icons/brands/%s.svg" .company_logo)) -}}
-        {{ if not $svg_icon }}{{ errorf "Brand logo not found at `assets/media/icons/brands/%s.svg`" .company_logo }}{{end}}
-        <div class="d-flex align-content-start">
-          <div class="mr-2 mb-2">
-            {{- with .company_url}}<a href="{{.}}" target="_blank" rel="noopener">{{end -}}
-            <img src="{{ $svg_icon.RelPermalink }}" width="56" height="56" alt="{{.company | plainify}}" loading="lazy">
-            {{- with .company_url}}</a>{{end -}}
-          </div>
-          <div>
-        {{ end }} -->
-
             <div class="section-subheading card-title exp-title text-muted my-0">{{.title | markdownify | emojify}}</div>
             <div class="section-subheading card-title exp-company text-muted my-0">
               {{- if .company_logo}}
-              {{- $svg_icon := resources.Get (printf "media/icons/brands/%s.png" .company_logo) | default (resources.Get (printf "media/icons/brands/%s.svg" .company_logo)) -}}
-              {{- with .company_url}}<a href="{{.}}" target="_blank" rel="noopener">{{end -}}<img src="{{ $svg_icon.RelPermalink }}" alt="{{.company | plainify}}" loading="lazy" style="width:auto;height:56px;vertical-align:middle;margin:0.5ex 0px">
+                {{- $logo := resources.Get (printf "media/icons/brands/%s.png" .company_logo) | default (resources.Get (printf "media/icons/brands/%s.svg" .company_logo)) -}}
+                {{- if $logo -}}
+                  {{- with .company_url}}<a href="{{.}}" target="_blank" rel="noopener">{{end -}}<img src="{{ $logo.RelPermalink }}" alt="{{.company | plainify}}" loading="lazy" style="width:auto;height:56px;vertical-align:middle;margin:0.5ex 0px">
                   {{- with .company_url}}</a>{{end -}}
+                {{- else -}}
+                  {{- errorf "Brand logo not found at `assets/media/icons/brands/%s.svg`" .company_logo -}}
+                {{- end -}}
               {{ else }}
                   {{- with .company_url}}<a href="{{.}}" target="_blank" rel="noopener">{{end}}{{.company | markdownify | emojify}}{{with .company_url}}</a>{{end -}}
               {{ end }}
@@ -52,11 +44,6 @@
                 <span>{{.}}</span>
               {{end}}
             </div>
-
-        <!-- {{- if .company_logo}}
-          </div>
-        </div>
-        {{end}} -->
 
         {{with .description}}<div class="card-text">{{. | markdownify | emojify}}</div>{{end}}
       </div>
