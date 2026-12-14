@@ -3,6 +3,7 @@
 
 # Hugo
 /.local/bin/hugo
+/.hugo_build.lock
 resources/
 public/
 .Rproj.user
