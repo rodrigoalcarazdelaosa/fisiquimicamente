@@ -103,7 +103,7 @@ jobs:
           source get_last_commit_hash.sh
           hugo --gc --minify --printPathWarnings --destination "$RUNNER_TEMP/hugo-base" 2>&1 | tee "$RUNNER_TEMP/hugo-base.log"
 
-      - name: Comparar artefactos, enlaces y destinos
+      - name: Comparar la salida e informar sobre las citas de X
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
@@ -131,8 +131,12 @@ jobs:
           node-version: '26.14.0'
           package-manager-cache: false
 
-      - name: Probar el cliente y el Worker con respuestas simuladas
-        run: node --test tests/notes-tutor*.test.mjs workers/notes-tutor/test/*.test.mjs
+      - run: bash .github/scripts/install-hugo.sh
+
+      - name: Ejecutar pruebas del sitio y del Tutor IA
+        env:
+          HUGOxPRIVACYxXxDISABLE: "true"
+        run: node --test tests/*.test.mjs workers/notes-tutor/test/*.test.mjs
 
   dependency-review:
     name: Revisión de dependencias

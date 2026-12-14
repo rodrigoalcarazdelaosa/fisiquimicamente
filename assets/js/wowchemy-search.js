@@ -20,6 +20,7 @@ export function initSearch({i18n, highlighter}) {
   let timer;
   let generation = 0;
   let showMore;
+  let composing = false;
 
   function loadHighlighter() {
     mark ??= new Promise((resolve, reject) => {
@@ -97,15 +98,17 @@ export function initSearch({i18n, highlighter}) {
   function showError(error, isCurrent) {
     console.error('Search unavailable', error);
     if (!isCurrent()) return;
-    more.hidden = true;
     errorStatus.textContent = i18n.error;
     retry.hidden = false;
+    if (document.activeElement === more) retry.focus();
+    more.hidden = true;
   }
 
   function renderResults({total, results}, query, isCurrent) {
     const header = document.createElement(total ? 'h3' : 'div');
     header.className = total ? 'mt-0' : 'search-no-results';
-    header.textContent = total ? total + ' ' + i18n.results : i18n.no_results;
+    const resultLabel = total === 1 ? i18n.result : i18n.results;
+    header.textContent = total ? total + ' ' + resultLabel : i18n.no_results;
     hits.replaceChildren(header);
     resultStatus.textContent = header.textContent;
     if (!total) return;
@@ -146,10 +149,11 @@ export function initSearch({i18n, highlighter}) {
 
     showMore = async () => {
       if (!isCurrent() || loadingMore) return;
+      const focused = document.activeElement;
       loadingMore = true;
       try {
         const next = await findResults(query, rendered);
-        if (isCurrent()) appendPage(next.results, true);
+        if (isCurrent()) appendPage(next.results, document.activeElement === focused);
       } catch (error) {
         showError(error, isCurrent);
       } finally {
@@ -159,62 +163,76 @@ export function initSearch({i18n, highlighter}) {
     appendPage(results, false);
   }
 
-  async function search() {
+  function updateQueryURL(query) {
+    const url = new URL(location.href);
+    if (query) url.searchParams.set('q', query);
+    else if (url.searchParams.has('q')) url.searchParams.delete('q');
+    else return;
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+  }
+
+  function updateSearch(immediate = false) {
+    clearTimeout(timer);
     const current = ++generation;
     const isCurrent = () => current === generation && dialog.open;
     const query = input.value.trim();
-    const url = new URL(location.href);
-    if (query) url.searchParams.set('q', query);
-    else url.searchParams.delete('q');
-    history.replaceState(history.state, '', url);
     hits.replaceChildren();
     resultStatus.textContent = '';
     more.hidden = true;
     showMore = undefined;
     clearError();
     if (suggestions) suggestions.hidden = !!query;
-    if (!query) return;
-    try {
-      const results = await findResults(query);
+    const ready = query && !composing;
+    // Drop the previous shareable query while edits are pending. WebKit limits history writes.
+    if (!immediate || !ready) updateQueryURL('');
+    if (!ready) return;
+
+    async function run() {
       if (!isCurrent()) return;
-      renderResults(results, query, isCurrent);
-    } catch (error) {
-      showError(error, isCurrent);
+      updateQueryURL(query);
+      try {
+        const results = await findResults(query);
+        if (isCurrent()) renderResults(results, query, isCurrent);
+      } catch (error) {
+        showError(error, isCurrent);
+      }
     }
+
+    if (immediate) run();
+    else timer = setTimeout(run, 250);
   }
 
   input.addEventListener('focus', () => {
     loadEngine().catch(console.error);
   });
-  input.addEventListener('input', () => {
-    ++generation;
-    more.hidden = true;
-    clearError();
+  input.addEventListener('compositionstart', () => {
+    composing = true;
     clearTimeout(timer);
-    timer = setTimeout(() => search(), 250);
   });
+  input.addEventListener('compositionend', () => {
+    composing = false;
+    updateSearch();
+  });
+  input.addEventListener('input', () => updateSearch());
   input.addEventListener('keydown', event => {
-    if (event.key !== 'Enter') return;
-    clearTimeout(timer);
-    search();
+    if (event.key !== 'Enter' || composing || event.isComposing) return;
+    updateSearch(true);
   });
-  input.addEventListener('blur', () => clearTimeout(timer));
   more.addEventListener('click', () => showMore?.());
   retry.addEventListener('click', () => {
     input.focus();
-    search();
+    updateSearch(true);
   });
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
     ++generation;
     clearTimeout(timer);
+    composing = false;
     resultStatus.textContent = '';
     clearError();
   });
 
   const initial = new URLSearchParams(location.search).get('q');
   if (initial) input.value = initial;
-  return () => {
-    if (input.value.trim()) search();
-  };
+  return () => updateSearch(true);
 }

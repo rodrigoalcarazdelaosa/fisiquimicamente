@@ -1,65 +1,52 @@
-{{/* Markdown Image Renderer for Hugo Blox Builder. */}}
-{{/* Load image from page dir falling back to media library at `assets/media/` and then to remote URI. */}}
+{{- /* Markdown Image Renderer for Hugo Blox Builder. */ -}}
+{{- /* Load image from page dir falling back to media library at `assets/media/` and then to remote URI. */ -}}
 
-{{ $destination := .Destination }}
-{{ $is_remote := strings.HasPrefix $destination "http" }}
-{{ $caption := .Title | default "" }}
-{{ $zoom := "true" }}
-{{ $id := anchorize ($caption | plainify) }}
-{{ $alt := .Text | default ($caption | plainify) }}
-{{ $img_class := "" }}
-{{ $fig_class := "" }}
-{{ $max_width := "" }}
-{{ $width := "" }}
-{{ $height := "" }}
-{{ $numbered := false }}
+{{- $block := .IsBlock -}}
+{{- $destination := .Destination -}}
+{{- $caption := .Title -}}
+{{- $alt := .PlainText -}}
+{{- if $block -}}
+  {{- $alt = .Text | default ($caption | plainify) -}}
+{{- end -}}
 
 {{/* Workaround Hugo v0.81 error on Windows when `resources.Get (path.Join "media" <URL>)` */}}
 {{- $img := "" -}}
-{{- if not $is_remote -}}
+{{- if not (strings.HasPrefix $destination "http") -}}
   {{- $img = ((partial "functions/page_resources.html" .Page).ByType "image").GetMatch $destination -}}
   {{- if not $img -}}
     {{- $img = resources.Get (path.Join "media" $destination) -}}
   {{- end -}}
 {{- end -}}
 
-<figure {{ with $fig_class }}class="{{.}}"{{end}} {{ with $id }}id="figure-{{ . }}"{{ end }}>
+{{- if $block }}
+<figure{{ with anchorize ($caption | plainify) }} id="figure-{{ . }}"{{ end }}>
   <div class="d-flex justify-content-center">
-    <div class="w-100" {{ with $max_width }}style="max-width: {{.}}"{{end}}>
-      {{- if $img -}}
-        {{- $isSVG := eq $img.MediaType.SubType "svg" -}}
-        {{- $isGIF := eq $img.MediaType.SubType "gif" -}}
-        {{- if $isSVG | or $isGIF -}}
-          {{- $size := partial "functions/figure_image_size.html" (dict "image" $img "width" $width "height" $height) -}}
-          <img alt="{{ $alt }}"
-           src="{{ $img.RelPermalink }}"
-           loading="lazy"
-           {{- if $zoom }} data-zoomable{{end}}
-           {{- with $size.width }} width="{{ . }}"{{ end }}
-           {{- with $size.height }} height="{{ . }}"{{ end }}
-           {{- with $size.style }} style="{{ . | safeCSS }}"{{ end }}
-           {{- with $img_class }} class="{{.}}"{{end}} />
-        {{- else }}
-          {{- $raster := partial "functions/figure_raster.html" (dict "page" .Page "image" $img "width" $width) -}}
-          <img alt="{{ $alt }}" src="{{ $raster.src }}" srcset="{{ $raster.srcset }}" sizes="{{ $raster.sizes }}"
-               width="{{ $raster.width }}" height="{{ $raster.height }}"
-               loading="lazy"
-               {{- if $zoom }} data-zoomable data-zoom-src="{{ $raster.zoom }}"{{end}}
-               {{- with $img_class }} class="{{.}}"{{end}} />
-        {{- end }}
-      {{- else -}}
-        <img src="{{ $destination | safeURL }}" alt="{{ $alt }}" loading="lazy" {{ if $zoom }}data-zoomable{{end}}
-             {{- with $width }} width="{{.}}"{{end}} {{- with $height }} height="{{.}}"{{end}}
-             {{- with $img_class }} class="{{.}}"{{end}} />
-      {{- end -}}
+    <div class="w-100">
+{{- end -}}
+<img alt="{{ $alt }}" loading="lazy"
+  {{- if $block }} data-zoomable
+  {{- else }}{{ with $caption }} title="{{ . }}"{{ end }}
+  {{- end -}}
+  {{- if not $img }} src="{{ $destination | safeURL }}"
+  {{- else if in (slice "svg" "gif") $img.MediaType.SubType -}}
+    {{- $size := partial "functions/figure_image_size.html" (dict "image" $img "width" "" "height" "") }}
+    src="{{ $img.RelPermalink }}"
+    {{- with $size.width }} width="{{ . }}"{{ end }}
+    {{- with $size.height }} height="{{ . }}"{{ end }}
+    {{- with $size.style }} style="{{ . | safeCSS }}"{{ end }}
+  {{- else -}}
+    {{- $raster := partial "functions/figure_raster.html" (dict "page" .Page "image" $img "width" "") }}
+    src="{{ $raster.src }}" srcset="{{ $raster.srcset }}" sizes="{{ $raster.sizes }}"
+    width="{{ $raster.width }}" height="{{ $raster.height }}"
+    {{- if $block }} data-zoom-src="{{ $raster.zoom }}"{{ end }}
+  {{- end }} />
+{{- if $block }}
     </div>
   </div>
-
-  {{- if $caption -}}
-    {{/* Localize the figure numbering (if enabled). */}}
-    {{- $figure := split (i18n "figure" | default "Figure %d:") "%d" -}}
-    <figcaption{{ if eq $numbered "true" }} data-pre="{{- trim (index $figure 0) " " -}}&nbsp;" data-post="{{ index $figure 1 }}&nbsp;" class="numbered"{{ end }}>
-      {{ $caption | .Page.RenderString | emojify }}
+  {{- with $caption }}
+    <figcaption>
+      {{ . | $.Page.RenderString | emojify }}
     </figcaption>
-  {{- end -}}
+  {{- end }}
 </figure>
+{{- end -}}

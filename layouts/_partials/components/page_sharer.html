@@ -82,7 +82,7 @@
         {{ $link = replace $link "+" "%20" }}
       {{ end }}
       <li>
-        <a href="{{$link|safeURL}}" data-toggle="tooltip" data-placement="bottom" title aria-label="{{.title}}" data-original-title="{{.title}}" target="_blank" rel="noopener" class="share-btn-{{.id}}" aria-label="{{.icon}}">
+        <a href="{{$link|safeURL}}" data-toggle="tooltip" data-placement="bottom" title aria-label="{{.title}}" data-original-title="{{.title}}" target="_blank" rel="noopener" class="share-btn-{{.id}}">
 		{{ if eq $pack "emoji" }}
             {{- .icon | markdownify | emojify -}}
           {{ else if eq $pack "svg" }}

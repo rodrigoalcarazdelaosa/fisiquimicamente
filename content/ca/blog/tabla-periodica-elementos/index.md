@@ -11,6 +11,8 @@ tags:
 categories:
 - Química
 image:
+  filename: featured-en.jpg
+  publish_as: featured.jpg
   placement: 3
 #  caption: Tabla Periódica DC
 ---

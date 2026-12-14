@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="256" viewBox="0 0 440 256">
+  <title>Fuerzas verticales sobre un sólido sumergido</title>
+  <desc>La cara superior está a profundidad x y recibe una fuerza p₁A hacia abajo. La inferior, a profundidad x más h, recibe una fuerza mayor p₂A hacia arriba. El peso mg actúa hacia abajo.</desc>
+  <defs>
+    <marker id="flecha-presion" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#165b77"/>
+    </marker>
+    <marker id="flecha-peso" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#8b3545"/>
+    </marker>
+  </defs>
+  <rect width="440" height="256" rx="8" fill="#f7fafb"/>
+  <path d="M40 47H400V238H40Z" fill="#e2f1f7"/>
+  <path d="M40 35V238H400V35" fill="none" stroke="#344b58" stroke-width="2"/>
+  <path d="M41 47H399" stroke="#5992aa" stroke-width="2"/>
+  <rect x="124" y="106" width="128" height="68" fill="#d3d9df" stroke="#344b58" stroke-width="2"/>
+  <path d="M252 106H328M252 174H328" stroke="#526a77" stroke-dasharray="4 4"/>
+  <path d="M323 47V174M318 47H328M318 106H328M318 174H328" fill="none" stroke="#344b58" stroke-width="1.5"/>
+  <g stroke="#165b77" stroke-width="2.5" marker-end="url(#flecha-presion)">
+    <path d="M188 72V106"/>
+    <path d="M188 227V174"/>
+  </g>
+  <path d="M188 140V166" stroke="#8b3545" stroke-width="2.5" marker-end="url(#flecha-peso)"/>
+  <circle cx="188" cy="140" r="3" fill="#8b3545"/>
+  <g fill="#24343f" font-family="system-ui, sans-serif" font-size="21">
+    <text x="52" y="31" font-size="19">Nivel del agua</text>
+    <text x="188" y="130" font-size="18" text-anchor="middle">Sólido</text>
+    <text x="334" y="83" font-style="italic">x</text>
+    <text x="334" y="147" font-style="italic">h</text>
+    <text x="202" y="86" fill="#165b77" font-style="italic">p₁A</text>
+    <text x="202" y="216" fill="#165b77" font-style="italic">p₂A</text>
+    <text x="202" y="161" fill="#8b3545" font-style="italic">mg</text>
+  </g>
+</svg>

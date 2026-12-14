@@ -1,6 +1,6 @@
 ---
 title: Protección radiológica de los trabajadores
-summary:
+summary: Póster de la SEPR para el personal sanitario sobre medidas de protección radiológica, señalización de riesgos y uso del dosímetro.
 tags:
 - trabajadores
 weight: 4

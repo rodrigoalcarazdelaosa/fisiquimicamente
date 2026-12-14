@@ -46,13 +46,23 @@ Esta misma pregunta se la hicieron a estudiantes de ESO, Bachillerato y Magister
 
 {{< figure src="https://upload.wikimedia.org/wikipedia/commons/7/72/Archimedes-principle.svg" title="https://commons.wikimedia.org/wiki/File:Archimedes-principle.svg" lightbox="false" width="100%" >}}
 
-Entendamos el principio de Arquímedes con dibujos tomados de [la web del prof. Ángel Franco García](http://www.sc.ehu.es/sbweb/fisica/fluidos/estatica/arquimedes/arquimedes.htm). Primero pensemos en una porción de fluido en equilibro con el resto. Ahí, el empuje es igual al peso:
+Entendamos el principio de Arquímedes a partir de [la explicación del prof. Ángel Franco García](http://www.sc.ehu.es/sbweb/fisica/fluidos/estatica/arquimedes/arquimedes.htm). Primero pensemos en una porción de fluido en equilibrio con el resto. Ahí, el empuje es igual al peso:
 
-![Arquímedes 1](http://www.sc.ehu.es/sbweb/fisica/fluidos/estatica/arquimedes/arquimedes_1.gif "http://www.sc.ehu.es/sbweb/fisica/fluidos/estatica/arquimedes/arquimedes.htm")
+{{< figure
+  src="arquimedes-fluido.svg"
+  id="httpwwwscehuessbwebfisicafluidosestaticaarquimedesarquimedeshtm"
+  alt="El fluido presiona sobre todas las caras de una porción sumergida. El empuje resultante hacia arriba y el peso hacia abajo tienen la misma magnitud."
+  caption="Esquema de una porción de fluido en equilibrio basado en la explicación de [Ángel Franco García](http://www.sc.ehu.es/sbweb/fisica/fluidos/estatica/arquimedes/arquimedes.htm)." lightbox="false" width="100%"
+>}}
 
 Ahora reemplazamos esa porción por un cuerpo sólido y homogéneo. El empuje, debido a la diferencia entre la presión inferior y superior del agua, empuja hacia arriba. El peso trata de hundir al objeto. Haciendo un diagrama de fuerzas:
 
-![Arquímedes 2](http://www.sc.ehu.es/sbweb/fisica/fluidos/estatica/arquimedes/arquimedes_6.gif "La fuerza resultante viene dada por la expresión $F_\mathrm{res} = mg + p_1A - p_2A$, donde $mg$ es el peso del objeto, $p_i$ son las presiones y $A$ es la superficie del objeto. Fuente: http://www.sc.ehu.es/sbweb/fisica/fluidos/estatica/arquimedes/arquimedes.htm.")
+{{< figure
+  src="arquimedes-solido.svg"
+  id="la-fuerza-resultante-viene-dada-por-la-expresión-f_mathrmres--mg--p_1a---p_2a-donde-mg-es-el-peso-del-objeto-p_i-son-las-presiones-y-a-es-la-superficie-del-objeto-fuente-httpwwwscehuessbwebfisicafluidosestaticaarquimedesarquimedeshtm"
+  alt="Sobre el sólido actúan la fuerza de presión p₁A hacia abajo en la cara superior, la fuerza de presión p₂A hacia arriba en la inferior y el peso mg hacia abajo. La cara superior está a profundidad x y la inferior a x + h."
+  caption=`La fuerza resultante viene dada por la expresión $F_\mathrm{res} = mg + p_1A - p_2A$, donde $mg$ es el peso del objeto, $p_i$ son las presiones y $A$ es la superficie del objeto. El esquema sigue la explicación de [Ángel Franco García](http://www.sc.ehu.es/sbweb/fisica/fluidos/estatica/arquimedes/arquimedes.htm).` lightbox="false" width="100%"
+>}}
 
 Si ahora sustituimos las presiones por el producto de densidades, la gravedad y la profundidad de la cara superior e inferior (*x* y *x+h*, respectivamente) y reordenamos, llegamos al principio de Arquímedes, que relaciona el empuje con el peso del fluido desplazado:
 
@@ -123,6 +133,7 @@ La fuente principal de esta entrada es [el artículo "Análisis de algunas ideas
 
 {{% callout note %}}
 Con esta entrada no pretendo minimizar el impacto de la pérdida de hielo en el Ártico y en la Antártida. Más allá de su efecto en los ecosistemas de la zona, hay un efecto físico obvio; el hielo refleja muy bien la luz del Sol y perderlo ahonda más en el calentamiento global.
+
 ![albedo](https://services.meteored.com/img/article/el-artico-mas-oscuro---1_1024.jpg "https://www.tiempo.com/ram/76292/el-artico-mas-oscuro/")
 {{% /callout %}}
 

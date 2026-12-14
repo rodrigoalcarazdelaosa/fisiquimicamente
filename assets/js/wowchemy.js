@@ -10,6 +10,7 @@ function initSearchDialog(onOpen) {
   const dialog = document.querySelector('#search');
   if (!dialog) return;
   const input = dialog.querySelector('#search-query');
+  const header = dialog.querySelector('.search-header');
   let opener;
 
   function open(trigger = document.activeElement) {
@@ -27,9 +28,28 @@ function initSearchDialog(onOpen) {
 
   dialog.querySelector('.search-dismiss').addEventListener('click', () => dialog.close());
   dialog.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing) return;
-    event.preventDefault();
-    dialog.close();
+    if (event.defaultPrevented || event.isComposing) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      dialog.close();
+    }
+    if (event.key === 'Tab' && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      // Keep Tab inside the modal and include links that WebKit may skip.
+      const controls = [...dialog.querySelectorAll('button, input, a[href]')]
+        .filter(control => !control.matches(':disabled') && !control.closest('[hidden]'));
+      const current = controls.indexOf(document.activeElement);
+      const next = event.shiftKey
+        ? (current <= 0 ? controls.length - 1 : current - 1)
+        : (current + 1) % controls.length;
+      event.preventDefault();
+      const control = controls[next];
+      control.focus();
+      if (!header.contains(control)) {
+        // Native focus scrolling can leave the control under the sticky header.
+        const gap = control.getBoundingClientRect().top - header.getBoundingClientRect().bottom;
+        if (gap < 4) dialog.scrollTop += gap - 4;
+      }
+    }
   });
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
@@ -50,7 +70,15 @@ function initSearchDialog(onOpen) {
     event.preventDefault();
     open();
   });
-  if (new URLSearchParams(location.search).get('q')) open();
+  if (new URLSearchParams(location.search).get('q')) {
+    if (location.hash && document.readyState !== 'complete') {
+      // Initial fragment navigation can clear autofocus after showModal().
+      window.addEventListener('pageshow', () => {
+        if (dialog.open && !dialog.contains(document.activeElement)) input.focus({preventScroll: true});
+      }, {once: true});
+    }
+    open();
+  }
 }
 
 function prepareContent() {

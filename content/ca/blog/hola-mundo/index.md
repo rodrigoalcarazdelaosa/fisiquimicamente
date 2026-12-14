@@ -9,9 +9,11 @@ authors:
 tags:
 - blog
 image:
+  filename: featured-en.webp
+  publish_as: featured.webp
   preview_only: true
   placement: 3
-  caption: Foto de [**Jon Tyson**](https://unsplash.com/@jontyson) a [Unsplash](https://unsplash.com)
+  caption: Foto de [**Octavian Dan**](https://unsplash.com/@octadan) a [Unsplash](https://unsplash.com)
 featured: true
 ---
 

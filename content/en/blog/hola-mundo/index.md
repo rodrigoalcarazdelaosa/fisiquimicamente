@@ -8,6 +8,8 @@ authors:
 tags:
 - blog
 image:
+  filename: featured-en.webp
+  publish_as: featured.webp
   preview_only: true
   placement: 3
   caption: Photo by [**Octavian Dan**](https://unsplash.com/@octadan) on [Unsplash](https://unsplash.com)
