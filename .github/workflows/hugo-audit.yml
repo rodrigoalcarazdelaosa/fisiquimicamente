@@ -118,8 +118,8 @@ jobs:
           if-no-files-found: ignore
           compression-level: 0
 
-  tutor-tests:
-    name: Pruebas del Tutor IA
+  site-tests:
+    name: Pruebas del sitio
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -133,10 +133,33 @@ jobs:
 
       - run: bash .github/scripts/install-hugo.sh
 
-      - name: Ejecutar pruebas del sitio y del Tutor IA
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: resources
+          key: fisiquimicamente-hugo-resources-${{ hashFiles('build-versions.env', '.github/scripts/install-hugo.sh', 'config/_default/hugo.yaml') }}
+
+      - name: Ejecutar pruebas del sitio
         env:
           HUGOxPRIVACYxXxDISABLE: "true"
-        run: node --test tests/*.test.mjs workers/notes-tutor/test/*.test.mjs
+        run: node --test tests/seasonal.test.mjs tests/deferred-embeds.test.mjs tests/portfolio.test.mjs tests/markdown-images.test.mjs tests/slides-fragments.test.mjs tests/csp-reports.test.mjs
+
+  tutor-tests:
+    name: Pruebas del Tutor IA
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.14.0'
+          package-manager-cache: false
+
+      - name: Ejecutar pruebas del Tutor IA
+        env:
+          HUGOxPRIVACYxXxDISABLE: "true"
+        run: node --test tests/notes-tutor*.test.mjs workers/notes-tutor/test/*.test.mjs
 
   dependency-review:
     name: Revisión de dependencias
