@@ -37,7 +37,7 @@
   {{/* Only show filter buttons if there are multiple filters. */}}
   {{ if gt (len $block.Params.content.filter_button) 1 }}
   <div class="project-toolbar">
-    <div class="project-filters">
+    <div class="project-filters"{{ if not $masonry }} data-category-param="{{ i18n "category_query_parameter" }}"{{ end }}>
       <div class="btn-toolbar {{if eq $columns "1"}}d-flex justify-content-center{{end}}">
         <div class="btn-group flex-wrap">
           {{ range $idx, $item := $block.Params.content.filter_button }}
@@ -59,7 +59,7 @@
               {{ $href = $page.RelPermalink }}
               {{ if not $is_default }}
                 {{ $category = strings.TrimPrefix ".js-id-" $data_filter }}
-                {{ $href = printf "%s?categoria=%s" $href (urlquery $category) }}
+                {{ $href = printf "%s?%s=%s" $href (i18n "category_query_parameter") (urlquery $category) }}
               {{ end }}
             {{ end }}
             <a href="{{ $href }}" data-filter="{{ $data_filter | safeHTMLAttr }}"{{ if not $masonry }} data-category="{{ $category }}"{{ if $is_default }} aria-current="true"{{ end }}{{ end }} class="btn btn-primary btn-lg{{ if $is_default }} active{{ end }}">{{ .name }}</a>

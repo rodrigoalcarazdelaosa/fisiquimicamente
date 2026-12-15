@@ -142,16 +142,19 @@ function initPortfolio(container) {
 
   if (filters[0]?.hasAttribute('data-category')) {
     const defaultFilter = filters.find(filter => filter.dataset.category === '');
+    const categoryParam = section.querySelector('.project-filters').dataset.categoryParam;
 
     function categoryURL(category) {
       const url = new URL(location.href);
-      if (category) url.searchParams.set('categoria', category);
-      else url.searchParams.delete('categoria');
+      url.searchParams.delete('categoria');
+      if (category) url.searchParams.set(categoryParam, category);
+      else url.searchParams.delete(categoryParam);
       return url;
     }
 
     function restoreCategory() {
-      const category = new URLSearchParams(location.search).get('categoria');
+      const params = new URLSearchParams(location.search);
+      const category = params.get(categoryParam) ?? params.get('categoria');
       selectFilter(filters.find(filter => filter.dataset.category === category) ?? defaultFilter);
       for (const filter of filters) filter.href = categoryURL(filter.dataset.category).href;
     }
