@@ -35,17 +35,13 @@ jobs:
           path: resources
           key: fisiquimicamente-hugo-resources-${{ hashFiles('build-versions.env', '.github/scripts/install-hugo.sh', 'config/_default/hugo.yaml') }}
 
-      - name: Preparar la revisión base con los recursos restaurados
+      - name: Preparar la revisión base
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           base="$RUNNER_TEMP/hugo-base-source"
           git clone --quiet --shared --no-checkout . "$base"
           git -C "$base" checkout --quiet --detach "$BASE_SHA"
-          if [ -d resources ]; then
-            mkdir -p "$base/resources"
-            cp -a resources/. "$base/resources/"
-          fi
 
       - name: Compilar y auditar los tres idiomas
         shell: bash
@@ -99,6 +95,10 @@ jobs:
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo-cache
         run: |
+          if [ -d resources ]; then
+            mkdir -p "$RUNNER_TEMP/hugo-base-source/resources"
+            cp -a resources/. "$RUNNER_TEMP/hugo-base-source/resources/"
+          fi
           cd "$RUNNER_TEMP/hugo-base-source"
           source get_last_commit_hash.sh
           hugo --gc --minify --printPathWarnings --destination "$RUNNER_TEMP/hugo-base" 2>&1 | tee "$RUNNER_TEMP/hugo-base.log"
@@ -118,8 +118,8 @@ jobs:
           if-no-files-found: ignore
           compression-level: 0
 
-  tutor-tests:
-    name: Pruebas del Tutor IA
+  site-tests:
+    name: Pruebas del sitio
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -133,10 +133,33 @@ jobs:
 
       - run: bash .github/scripts/install-hugo.sh
 
-      - name: Ejecutar pruebas del sitio y del Tutor IA
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: resources
+          key: fisiquimicamente-hugo-resources-${{ hashFiles('build-versions.env', '.github/scripts/install-hugo.sh', 'config/_default/hugo.yaml') }}
+
+      - name: Ejecutar pruebas del sitio
         env:
           HUGOxPRIVACYxXxDISABLE: "true"
-        run: node --test tests/*.test.mjs workers/notes-tutor/test/*.test.mjs
+        run: node --test tests/seasonal.test.mjs tests/deferred-embeds.test.mjs tests/portfolio.test.mjs tests/markdown-images.test.mjs tests/slides-fragments.test.mjs tests/csp-reports.test.mjs
+
+  tutor-tests:
+    name: Pruebas del Tutor IA
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.14.0'
+          package-manager-cache: false
+
+      - name: Ejecutar pruebas del Tutor IA
+        env:
+          HUGOxPRIVACYxXxDISABLE: "true"
+        run: node --test tests/notes-tutor*.test.mjs workers/notes-tutor/test/*.test.mjs
 
   dependency-review:
     name: Revisión de dependencias
