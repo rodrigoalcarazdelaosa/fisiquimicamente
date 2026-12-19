@@ -1,5 +1,4 @@
 ---
-translationKey: "/recursos-fisica-quimica/apuntes/1bach/termodinamica"
 title: Termodinámica
 url: "/recursos-fisica-quimica/apuntes/1bach/termodinamica/"
 subtitle: Sistemas, variables y procesos termodinámicos. Intercambios de energía entre sistemas

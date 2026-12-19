@@ -33,7 +33,7 @@ links:
 #   E.g. `slides = "example-slides"` references `content/slides/example-slides.md`.
 #   Otherwise, set `slides = ""`.
 
-slides: diapositives
+slides: diapositivas
 
 math: true
 type: apuntes-cuarto-eso

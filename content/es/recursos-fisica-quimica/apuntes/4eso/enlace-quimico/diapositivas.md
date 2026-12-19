@@ -1,6 +1,5 @@
 ---
 title: Enlace químico
-translationKey: "/recursos-fisica-quimica/apuntes/4eso/enlace-quimico/slides"
 url: "/recursos-fisica-quimica/apuntes/4eso/enlace-quimico/diapositivas/"
 summary: "Enlace iónico, covalente y metálico. Fuerzas intermoleculares."
 

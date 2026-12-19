@@ -1,6 +1,5 @@
 ---
 title: Formulación y nomenclatura de Química Orgánica
-translationKey: "/recursos-fisica-quimica/apuntes/formulacion-nomenclatura-quimica/organica/slides"
 summary: "Recomendaciones y nombres preferidos de la IUPAC de 2013."
 url: "/recursos-fisica-quimica/apuntes/formulacion-nomenclatura-quimica/organica/diapositivas/"
 

@@ -41,7 +41,7 @@ links:
     name: ✏️ Exercicis
     url: quimica-organica-exercicis.pdf
 
-slides: diapositives
+slides: diapositivas
 
 threedmol: true
 type: apuntes-segundo-bach-quimica

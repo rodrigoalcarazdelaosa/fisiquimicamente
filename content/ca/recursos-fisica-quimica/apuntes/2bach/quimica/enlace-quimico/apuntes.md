@@ -37,7 +37,7 @@ links:
   name: ✏️ Exercicis
   url: enllac-quimic-exercicis.pdf
 
-slides: diapositives
+slides: diapositivas
 
 math: true
 ---

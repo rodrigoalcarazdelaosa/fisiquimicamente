@@ -1,5 +1,4 @@
 ---
-translationKey: "/recursos-fisica-quimica/apuntes/1bach/cinematica-vectorial"
 title: Vector Kinematics
 url: "/physics-chemistry-notes/16-17-year-olds/vector-kinematics/"
 subtitle: Kinematic quantities and rectilinear motions

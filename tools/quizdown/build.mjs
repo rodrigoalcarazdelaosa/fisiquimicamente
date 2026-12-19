@@ -3,10 +3,10 @@ import { createHash } from 'node:crypto';
 import { mkdtemp, mkdir, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
+import { compileString } from 'sass';
 import { compile, preprocess } from 'svelte/compiler';
-import sveltePreprocess from 'svelte-preprocess';
 
 const sourceCommit = 'fa3587db8d27ab2985042c286aff0c92c04efdab';
 const sourceSha256 = '97e0538bbb4a31ff7ee86107ff59597dc7da0e24db45ead8763521d46affee9d';
@@ -30,16 +30,23 @@ try {
   execFileSync('tar', ['-xzf', archive, '-C', source, '--strip-components=1']);
   execFileSync('patch', ['-p1', '-i', join(builder, 'source.patch')], { cwd: source });
 
-  const finishStyles = sveltePreprocess({
-    typescript: false,
-    scss: { includePaths: [dependencies] },
-  });
+  const styles = {
+    style({ content, filename, attributes }) {
+      if (attributes.lang !== 'scss') return;
+      const { css } = compileString(content, {
+        url: pathToFileURL(filename),
+        loadPaths: [dependencies],
+        charset: false,
+      });
+      return { code: attributes.global ? `:global {\n${css}\n}` : css };
+    },
+  };
   const sourceFiles = await readdir(join(source, 'src'), { recursive: true });
   const components = new Map();
   for (const filename of sourceFiles.filter((file) => file.endsWith('.svelte')).sort()) {
     const path = join(source, 'src', filename);
     const input = await readFile(path, 'utf8');
-    const processed = await preprocess(input, finishStyles, { filename: path });
+    const processed = await preprocess(input, styles, { filename: path });
     const component = compile(processed.code, {
       filename: relative(source, path),
       css: 'injected',

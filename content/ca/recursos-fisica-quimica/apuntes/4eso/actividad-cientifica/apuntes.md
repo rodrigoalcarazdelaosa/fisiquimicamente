@@ -32,7 +32,7 @@ links:
   name: 📜 Pòster
   url: activitat-cientifica-poster.pdf
 
-slides: diapositives
+slides: diapositivas
 
 math: true
 type: apuntes-cuarto-eso

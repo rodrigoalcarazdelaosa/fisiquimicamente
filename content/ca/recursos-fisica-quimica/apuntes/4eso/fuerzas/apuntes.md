@@ -28,7 +28,7 @@ links:
   name: 📜 Pòster
   url: forces-poster.pdf
 
-slides: diapositives
+slides: diapositivas
 
 math: true
 type: apuntes-cuarto-eso

@@ -41,7 +41,7 @@
   version = "3.1.0"
   path = "js/vendor/chartjs-plugin-annotation.min.js"
 [js.chartSankey]
-  version = "0.25.0"
+  version = "0.25.2"
   path = "js/vendor/chartjs-chart-sankey.min.js"
 [js.modelViewer]
   version = "4.4.0"

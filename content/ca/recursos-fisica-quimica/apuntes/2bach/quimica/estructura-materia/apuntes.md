@@ -35,7 +35,7 @@ links:
   name: ✏️ Exercicis
   url: estructura-materia-exercicis.pdf
 
-slides: diapositives
+slides: diapositivas
 
 math: true
 type: apuntes-segundo-bach-quimica

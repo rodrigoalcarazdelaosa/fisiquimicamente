@@ -33,7 +33,7 @@ links:
   name: ✏️ Exercicis
   url: equilibri-quimic-exercicis.pdf
 
-slides: diapositives
+slides: diapositivas
 
 math: true
 type: apuntes-segundo-bach-quimica
