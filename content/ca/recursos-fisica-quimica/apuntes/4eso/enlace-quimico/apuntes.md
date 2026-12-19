@@ -28,7 +28,7 @@ links:
   name: 📜 Pòster
   url: enllac-quimic-poster.pdf
 
-slides: diapositives
+slides: diapositivas
 
 math: true
 type: apuntes-cuarto-eso

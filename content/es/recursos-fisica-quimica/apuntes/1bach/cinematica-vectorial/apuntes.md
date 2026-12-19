@@ -1,5 +1,4 @@
 ---
-translationKey: "/recursos-fisica-quimica/apuntes/1bach/cinematica-vectorial"
 title: Cinemática vectorial
 url: "/recursos-fisica-quimica/apuntes/1bach/cinematica-vectorial/"
 subtitle: Magnitudes cinemáticas y movimientos rectilíneos

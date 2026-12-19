@@ -33,7 +33,7 @@ links:
   name: ✏️ Exercicis
   url: sistema-periodic-exercicis.pdf
 
-slides: diapositives
+slides: diapositivas
 
 math: true
 type: apuntes-cuarto-eso

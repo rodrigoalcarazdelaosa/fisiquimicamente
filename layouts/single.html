@@ -10,8 +10,9 @@
 {{ end }}
 {{- with .Parent }}
   {{- if .Params.topic_bundle }}
-    {{- /* Keep direct URLs to all the topic's attachments, including shared translations. */}}
-    {{- range where .Resources "Params.slide_only" "!=" true }}
+    {{- /* Keep direct URLs to attachments published alongside the notes. */}}
+    {{- $attachments := where .Resources "Params.slide_only" "!=" true }}
+    {{- range where $attachments "Params.publish_with_notes" "!=" false }}
       {{- $published := .RelPermalink }}
     {{- end }}
   {{- end }}

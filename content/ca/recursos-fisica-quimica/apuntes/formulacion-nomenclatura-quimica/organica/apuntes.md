@@ -29,7 +29,7 @@ links:
   name: 📜 Pòster
   url: formulacio-nomenclatura-organica-poster.pdf
 
-slides: diapositives
+slides: diapositivas
 
 threedmol: true
 type: apuntes-formulacion

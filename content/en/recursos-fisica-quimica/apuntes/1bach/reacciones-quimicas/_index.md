@@ -9,4 +9,7 @@ resources:
 - src: slide-*.{svg,png,jpg,pdf,webp}
   params:
     slide_only: true
+- src: "ajust-equacions-quimiques-exercicis.pdf"
+  params:
+    publish_with_notes: false
 ---

@@ -1,6 +1,5 @@
 ---
 title: Fluidos
-translationKey: "/recursos-fisica-quimica/apuntes/4eso/fluidos/slides"
 url: "/recursos-fisica-quimica/apuntes/4eso/fluidos/diapositivas/"
 summary: Concepto de presión, principios de la hidrostática y física de la atmósfera.
 

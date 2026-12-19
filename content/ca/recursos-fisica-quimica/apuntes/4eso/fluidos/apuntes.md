@@ -29,7 +29,7 @@ links:
   name: 📜 Pòster
   url: fluids-poster.pdf
 
-slides: diapositives
+slides: diapositivas
 
 math: true
 type: apuntes-cuarto-eso

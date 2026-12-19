@@ -28,7 +28,7 @@ links:
   name: 📜 Pòster
   url: acid-base-poster.pdf
 
-slides: diapositives
+slides: diapositivas
 
 math: true
 type: apuntes-segundo-bach-quimica

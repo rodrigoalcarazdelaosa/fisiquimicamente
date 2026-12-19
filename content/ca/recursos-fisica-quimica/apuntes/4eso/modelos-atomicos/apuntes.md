@@ -34,7 +34,7 @@ links:
   name: ✏️ Exercicis
   url: models-atomics-exercicis.pdf
 
-slides: diapositives
+slides: diapositivas
 type: apuntes-cuarto-eso
 commentable: true
 editable: true

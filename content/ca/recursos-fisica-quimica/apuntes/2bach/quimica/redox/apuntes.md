@@ -37,7 +37,7 @@ links:
 
 math: true
 
-slides: diapositives
+slides: diapositivas
 type: apuntes-segundo-bach-quimica
 commentable: true
 editable: true
