@@ -3,33 +3,20 @@ name: Publicar vista previa en Cloudflare Pages
 on:
   push:
     branches: [dev]
-  workflow_call:
-    inputs:
-      ref:
-        type: string
-        required: true
-    secrets:
-      CLOUDFLARE_API_TOKEN:
-        required: true
-      CLOUDFLARE_ACCOUNT_ID:
-        required: true
-      PDF_EMBED_API_KEY_ES:
-        required: false
-
-concurrency:
-  group: pages-dev
-  cancel-in-progress: true
+  workflow_dispatch:
 
 jobs:
   preview:
-    if: github.repository == 'rodrigoalcarazdelaosa/fisiquimicamente'
+    if: github.repository == 'rodrigoalcarazdelaosa/fisiquimicamente' && github.ref == 'refs/heads/dev'
+    concurrency:
+      group: pages-dev
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ inputs.ref }}
           fetch-depth: 0
 
       - name: Instalar Hugo y Dart Sass

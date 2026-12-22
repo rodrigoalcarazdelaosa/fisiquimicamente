@@ -57,14 +57,18 @@ jobs:
           esac
 
   preview:
+    name: Solicitar la vista previa de dev
     needs: sync
     if: needs.sync.outputs.advanced == 'true'
-    uses: ./.github/workflows/publish-dev.yml
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
-      contents: read
-    with:
-      ref: refs/heads/dev
-    secrets:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      PDF_EMBED_API_KEY_ES: ${{ secrets.PDF_EMBED_API_KEY_ES }}
+      actions: write
+    steps:
+      - name: Ejecutar la publicación en la rama dev
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/actions/workflows/publish-dev.yml/dispatches" \
+            --raw-field ref=dev --silent
