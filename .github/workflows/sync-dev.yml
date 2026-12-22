@@ -1,0 +1,45 @@
+name: Sincronizar dev con main
+
+on:
+  pull_request_target:
+    types: [closed]
+    branches: [main]
+
+concurrency:
+  group: sync-dev
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Avanzar dev por fast-forward
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          repo="repos/${GITHUB_REPOSITORY}"
+          main_sha=$(gh api "$repo/git/ref/heads/main" --jq '.object.sha')
+          status=$(gh api "$repo/compare/dev...${main_sha}?per_page=1" --jq '.status')
+
+          case "$status" in
+            ahead)
+              gh api --method PATCH "$repo/git/refs/heads/dev" \
+                --raw-field "sha=$main_sha" --field force=false >/dev/null
+              echo "dev ha avanzado hasta $main_sha."
+              ;;
+            identical)
+              echo "dev y main ya están sincronizadas."
+              ;;
+            behind|diverged)
+              echo "::notice::dev tiene commits que main aún no contiene. Se omite la sincronización."
+              ;;
+            *)
+              echo "::error::Resultado inesperado al comparar dev con main: $status"
+              exit 1
+              ;;
+          esac
