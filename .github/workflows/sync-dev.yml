@@ -7,13 +7,19 @@ on:
 jobs:
   sync:
     if: github.event.deleted == false && github.event.forced == false
+    concurrency:
+      group: sync-dev
+      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
       pull-requests: read
+    outputs:
+      advanced: ${{ steps.fast-forward.outputs.advanced }}
     steps:
       - name: Avanzar dev por fast-forward
+        id: fast-forward
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -35,6 +41,7 @@ jobs:
             ahead)
               gh api --method PATCH "$repo/git/refs/heads/dev" \
                 --raw-field "sha=$main_sha" --field force=false >/dev/null
+              echo 'advanced=true' >> "$GITHUB_OUTPUT"
               echo "dev ha avanzado hasta $main_sha."
               ;;
             identical)
@@ -48,3 +55,16 @@ jobs:
               exit 1
               ;;
           esac
+
+  preview:
+    needs: sync
+    if: needs.sync.outputs.advanced == 'true'
+    uses: ./.github/workflows/publish-dev.yml
+    permissions:
+      contents: read
+    with:
+      ref: refs/heads/dev
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PDF_EMBED_API_KEY_ES: ${{ secrets.PDF_EMBED_API_KEY_ES }}
