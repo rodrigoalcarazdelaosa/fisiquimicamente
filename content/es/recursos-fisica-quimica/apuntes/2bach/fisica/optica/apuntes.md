@@ -459,6 +459,10 @@ Las imágenes, además de reales y virtuales, pueden ser derechas/invertidas o a
 
 {{< figure library="true" src="optica-2Bach-fisica/imagen-derecha-invertida-aumentada-reducida.svg" width="100%" lightbox="false" theme="light" >}}
 
+{{% callout note %}}
+**Practica** el **trazado de rayos** con [esta excelente **aplicación**](https://trazo.fiquipedia.es).
+{{% /callout %}}
+
 ### Formación de imágenes en espejos
 
 #### Espejo plano
