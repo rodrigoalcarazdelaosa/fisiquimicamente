@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  {{ $theme_init := resources.Get "js/theme-init.js" | js.Build (dict "minify" hugo.IsProduction) }}
+  {{ $theme_init := partialCached "functions/theme_init.html" . }}
   <script data-cfasync="false">{{ $theme_init.Content | safeJS }}</script>
   {{ hugo.Generator }}
 

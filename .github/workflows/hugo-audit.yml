@@ -12,7 +12,8 @@ jobs:
     name: Hugo audit
     runs-on: ubuntu-latest
     env:
-      HUGO_MINIFY_TDEWOLFF_HTML_KEEPCOMMENTS: "true"
+      # Keep Goldmark’s raw HTML omission markers in both builds.
+      HUGO_MINIFY_DISABLEHTML: "true"
       HUGO_ENABLEMISSINGTRANSLATIONPLACEHOLDERS: "true"
       HUGOxPARAMSxSECURITYxCSPxENFORCE_SCRIPTS: "true"
       HUGOxPARAMSxSECURITYxCSPxENFORCE_CONNECTIONS_AND_FRAMES: "true"
@@ -141,7 +142,7 @@ jobs:
       - name: Ejecutar pruebas del sitio
         env:
           HUGOxPRIVACYxXxDISABLE: "true"
-        run: node --test tests/seasonal.test.mjs tests/deferred-embeds.test.mjs tests/portfolio.test.mjs tests/markdown-images.test.mjs tests/slides-fragments.test.mjs tests/csp-reports.test.mjs
+        run: node --test tests/seasonal.test.mjs tests/quizdown.test.mjs tests/deferred-embeds.test.mjs tests/portfolio.test.mjs tests/markdown-images.test.mjs tests/slides-fragments.test.mjs tests/csp-reports.test.mjs
 
   tutor-tests:
     name: Pruebas del Tutor IA

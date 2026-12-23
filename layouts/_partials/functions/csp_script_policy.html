@@ -1,7 +1,10 @@
-{{- $theme := resources.Get "js/theme-init.js" | js.Build (dict "minify" hugo.IsProduction) | fingerprint "sha256" -}}
+{{- $theme := partialCached "functions/theme_init.html" . -}}
 {{- $tutor := resources.FromString "js/tutor-math-importmap.json" (partial "functions/tutor_math_importmap.html" .) | fingerprint "sha256" -}}
 {{- $sources := slice "'self'" "'wasm-unsafe-eval'" -}}
-{{- range slice $theme $tutor -}}
+{{- /* myminify runs the inline script through its JS minifier after js.Build.
+      The audit keeps the unminified HTML, so allow both forms of the same script. */ -}}
+{{- $inline := resources.FromString "csp/theme-init.js" $theme.Content | minify -}}
+{{- range slice ($theme | fingerprint "sha256") ($inline | fingerprint "sha256") $tutor -}}
   {{- $sources = $sources | append (printf "'%s'" .Data.Integrity) -}}
 {{- end -}}
 

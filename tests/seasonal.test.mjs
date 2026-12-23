@@ -1,5 +1,6 @@
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -20,6 +21,9 @@ before(() => {
       cwd: root,
       env: {
         ...process.env,
+        HUGOxPARAMSxSECURITYxCSPxENFORCE_SCRIPTS: 'true',
+        // Exercise both the deployment and audit HTML pipelines.
+        HUGO_MINIFY_DISABLEHTML: String(mode === 'false'),
         HUGOxPARAMSxSEASONALxCHRISTMAS: String(christmas),
         HUGOxPARAMSxSEASONALxHALLOWEEN: String(halloween),
       },
@@ -47,6 +51,18 @@ for (const [language, privacy, snowLabel] of [
   ['en', 'privacy', 'Falling snow'],
   ['ca', 'privacitat', 'Flocs de neu'],
 ]) {
+  test(`${language}: CSP allows the exact theme initializer emitted by Hugo`, () => {
+    for (const mode of [true, false]) {
+      const html = page(mode, language);
+      const script = html.match(/<script data-cfasync="false">([\s\S]*?)<\/script>/)?.[1];
+      assert.match(script, /wcTheme/);
+      const hash = createHash('sha256').update(script).digest('base64');
+      const headers = page(mode, language, '_headers');
+      const policy = headers.match(/^\s*Content-Security-Policy: .*?\bscript-src ([^;\n]+)/m)?.[1];
+      assert.ok(policy?.split(' ').includes(`'sha256-${hash}'`), `Theme blocked in build ${mode}`);
+    }
+  });
+
   test(`${language}: Christmas decorations are enabled on home and inner pages`, () => {
     const home = page(true, language);
     for (const html of [home, page(true, language, `${privacy}/index.html`)]) {
