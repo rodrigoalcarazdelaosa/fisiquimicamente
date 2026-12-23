@@ -1,0 +1,33 @@
+{{- /* Use the same short, localized labels as the navigation. */ -}}
+{{- $trail := slice -}}
+{{- range partial "components/breadcrumb-ancestors.html" . -}}
+  {{- if or .IsHome (eq .Path "/recursos-fisica-quimica") -}}
+    {{- continue -}}
+  {{- end -}}
+  {{- $label := .Params.breadcrumb_title | default .LinkTitle -}}
+  {{- with .Params.breadcrumb_sections -}}
+    {{- $courses := slice -}}
+    {{- range . -}}
+      {{- with site.GetPage . -}}
+        {{- $courses = $courses | append (.Params.breadcrumb_title | default .LinkTitle) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $label = delimit $courses " · " -}}
+  {{- end -}}
+  {{- with ($label | plainify | htmlUnescape | emojify) -}}
+    {{- $trail = $trail | append . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $section := "" -}}
+{{- if $trail -}}
+  {{- $section = index $trail 0 -}}
+  {{- $trail = after 1 $trail -}}
+{{- end -}}
+{{- if eq .Type "slides" -}}
+  {{- $section = i18n "slides" -}}
+{{- end -}}
+{{- with $section -}}
+  {{- return (dict "section" . "trail" $trail) -}}
+{{- end -}}
+{{- return dict -}}

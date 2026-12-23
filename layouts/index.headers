@@ -72,7 +72,7 @@
   "/js/notes-tutor.min.*.mjs" "/js/notes-tutor-loader.min.*.mjs" "/js/wowchemy-slides.*.js"
   "/js/vendor/mark.min.*.js" "/js/vendor/medium-zoom.esm.*.js"
   "/js/vendor/reveal.min.*.js" "/tutor/*.json" "/media/immutable/*"
-  "/_search/client.min.*.js" "/_search/c_*.json" "/_search/r_*.json" "/_search/f_*.json"
+  "/_search/client.min.*.js" "/_search/c_*.json" "/_search/r_*.json" "/_search/f_*.json" "/_search/m_*.json"
 }}
 {{ . }}
   Cache-Control: public, max-age=31536000, immutable

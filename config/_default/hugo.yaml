@@ -144,7 +144,7 @@ security:
 sitemap:
   changefreq: weekly
 minify:
-  disableHTML: true
+  minifier: myminify
 privacy:
   x:
     enableDNT: true

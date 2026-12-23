@@ -62,11 +62,11 @@ for (const [language, privacy, snowLabel] of [
     assert.match(home, /family=Mountains\+of\+Christmas/);
     const css = stylesheet(true, language, home);
     assert.match(css, /h1,h2,h3,h4,h5,h6\{font-family:mountains of christmas,/i);
-    assert.match(css, /--christmas-bows:url\(['"]?\/media\/christmas\/garland-bows-light\.svg/);
-    assert.match(css, /--christmas-lights:url\(['"]?\/media\/christmas\/garland-light\.svg/);
-    assert.match(css, /--christmas-lights-animated:url\(['"]?\/media\/christmas\/garland-lights-light\.svg/);
-    assert.match(css, /\.seasonal-christmas\[data-theme=dark\]\{[^}]*--christmas-bows:url\(['"]?\/media\/christmas\/garland-bows\.svg[^}]*--christmas-lights:url\(['"]?\/media\/christmas\/garland\.svg[^}]*--christmas-lights-animated:url\(['"]?\/media\/christmas\/garland-lights\.svg/);
-    assert.match(css, /@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*\.seasonal-christmas:not\(\[data-theme\]\)\{[^}]*--christmas-bows:url\(['"]?\/media\/christmas\/garland-bows\.svg/);
+    assert.match(css, /--christmas-bows:\s*url\(['"]?\/media\/christmas\/garland-bows-light\.svg/);
+    assert.match(css, /--christmas-lights:\s*url\(['"]?\/media\/christmas\/garland-light\.svg/);
+    assert.match(css, /--christmas-lights-animated:\s*url\(['"]?\/media\/christmas\/garland-lights-light\.svg/);
+    assert.match(css, /\.seasonal-christmas\[data-theme=dark\]\{[^}]*--christmas-bows:\s*url\(['"]?\/media\/christmas\/garland-bows\.svg[^}]*--christmas-lights:\s*url\(['"]?\/media\/christmas\/garland\.svg[^}]*--christmas-lights-animated:\s*url\(['"]?\/media\/christmas\/garland-lights\.svg/);
+    assert.match(css, /@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*\.seasonal-christmas:not\(\[data-theme\]\)\{[^}]*--christmas-bows:\s*url\(['"]?\/media\/christmas\/garland-bows\.svg/);
     assert.match(css, /\.christmas-garland::?before\{[^}]*background-color:var\(--page-text\)[^}]*\/media\/christmas\/garland-wire\.svg/);
     assert.match(css, /\.christmas-garland-lights::?after\{[^}]*var\(--christmas-bows\)[^}]*repeat-x/);
     assert.match(css, /@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{\s*\.christmas-garland-lights\{[^}]*var\(--christmas-lights-animated\)/);
@@ -180,7 +180,7 @@ test('anchor navigation accounts for the seasonal header height', () => {
     const selector = 'html:has(.page-header #navbar-main){';
     const rule = css.slice(css.indexOf(selector)).split('}')[0];
     assert.ok(rule.startsWith(selector), 'missing header scroll offset');
-    assert.match(rule, /--navbar-scroll-offset:calc\([^;]*var\(--navbar-height\)[^;]*var\(--christmas-garland-height,0px\)/);
+    assert.match(rule, /--navbar-scroll-offset:\s*calc\([^;]*var\(--navbar-height\)[^;]*var\(--christmas-garland-height,\s*0px\)/);
     assert.match(rule, /scroll-padding-top:var\(--navbar-scroll-offset\)/);
   }
 });

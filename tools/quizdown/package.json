@@ -10,10 +10,10 @@
     "@fortawesome/free-regular-svg-icons": "7.3.1",
     "@fortawesome/free-solid-svg-icons": "7.3.1",
     "auto-bind": "5.0.1",
-    "dompurify": "3.5.1",
-    "marked": "18.4.2",
+    "dompurify": "3.5.2",
+    "marked": "18.4.4",
     "strip-indent": "4.1.1",
-    "svelte": "5.61.1",
+    "svelte": "5.63.0",
     "svelte-i18n": "4.0.1",
     "yaml": "2.9.1"
   },
@@ -21,7 +21,7 @@
     "esbuild": "0.28.2",
     "highlight.js": "11.13.0",
     "katex": "0.19.1",
-    "sass": "2.2.0"
+    "sass": "2.3.0"
   },
   "overrides": {
     "svelte-i18n": {

@@ -1,16 +1,6 @@
 {{- $page := .page -}}
 {{- if and (not $page.IsHome) (ne $page.Kind "404") (ne $page.Params.show_breadcrumb false) -}}
-  {{- $ancestors := $page.Ancestors.Reverse -}}
-  {{- $parent := $page.Params.breadcrumb_parent -}}
-  {{- /* Author terms are mounted under the taxonomy, but belong to the team in navigation. */ -}}
-  {{- if and (eq $page.Kind "term") (eq $page.Type "authors") -}}
-    {{- $parent = "/equipo" -}}
-  {{- end -}}
-  {{- with $parent -}}
-    {{- with $page.Site.GetPage . -}}
-      {{- $ancestors = .Ancestors.Reverse | append . -}}
-    {{- end -}}
-  {{- end -}}
+  {{- $ancestors := partial "components/breadcrumb-ancestors.html" $page -}}
   <nav aria-label="breadcrumb"{{ with .navClass }} class="{{ . }}"{{ end }}>
     <ol class="breadcrumb{{ with .listClass }} {{ . }}{{ end }}">
       {{- range $ancestors -}}
