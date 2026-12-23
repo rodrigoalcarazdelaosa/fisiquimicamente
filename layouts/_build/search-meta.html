@@ -4,12 +4,17 @@
   {{- if or .IsHome (eq .Path "/recursos-fisica-quimica") -}}
     {{- continue -}}
   {{- end -}}
+  {{- if not (or .RelPermalink .Params.breadcrumb_title .Params.breadcrumb_sections) -}}
+    {{- continue -}}
+  {{- end -}}
   {{- $label := .Params.breadcrumb_title | default .LinkTitle -}}
   {{- with .Params.breadcrumb_sections -}}
     {{- $courses := slice -}}
     {{- range . -}}
       {{- with site.GetPage . -}}
-        {{- $courses = $courses | append (.Params.breadcrumb_title | default .LinkTitle) -}}
+        {{- if .RelPermalink -}}
+          {{- $courses = $courses | append (.Params.breadcrumb_title | default .LinkTitle) -}}
+        {{- end -}}
       {{- end -}}
     {{- end -}}
     {{- $label = delimit $courses " · " -}}

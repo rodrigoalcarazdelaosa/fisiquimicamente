@@ -142,7 +142,7 @@ jobs:
       - name: Ejecutar pruebas del sitio
         env:
           HUGOxPRIVACYxXxDISABLE: "true"
-        run: node --test tests/seasonal.test.mjs tests/quizdown.test.mjs tests/deferred-embeds.test.mjs tests/portfolio.test.mjs tests/markdown-images.test.mjs tests/slides-fragments.test.mjs tests/csp-reports.test.mjs
+        run: node --test tests/seasonal.test.mjs tests/quizdown.test.mjs tests/search-meta.test.mjs tests/deferred-embeds.test.mjs tests/portfolio.test.mjs tests/markdown-images.test.mjs tests/slides-fragments.test.mjs tests/csp-reports.test.mjs
 
   tutor-tests:
     name: Pruebas del Tutor IA
