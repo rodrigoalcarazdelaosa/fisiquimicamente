@@ -117,6 +117,31 @@
   font-style: normal;
 }
 
+.search-hit + .search-hit {
+  margin-top: 0.9rem;
+}
+
+.search-hit mark {
+  padding: 0 0.08em;
+  border-radius: 0.15em;
+}
+
+.search-hit-section {
+  display: inline-block;
+  margin-inline-end: 0.5rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.3rem;
+  background: rgba(nord.$nord9, 0.16);
+  color: var(--page-text);
+  font-size: 0.7rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.dark .search-hit-section {
+  color: nord.$nord6;
+}
+
 .search-hit-type {
   margin-bottom: 0; /* Override .article-metadata margin. */
 }

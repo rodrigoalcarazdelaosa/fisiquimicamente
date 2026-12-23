@@ -117,13 +117,21 @@ export function initSearch({i18n, highlighter}) {
     let loadingMore = false;
     function appendPage(page, focus) {
       const fragment = document.createDocumentFragment();
-      page.forEach(({hits: [result]}, index) => {
+      page.forEach(({hits: [result], meta}, index) => {
         const entry = template.content.firstElementChild.cloneNode(true);
         entry.id = 'summary-' + (rendered + index);
         const link = entry.querySelector('a');
         link.href = result.url;
-        link.textContent = result.anchor ? result.pageCrumbs.at(-1) || result.title : result.title;
-        const context = [...result.pageCrumbs.slice(0, -1), ...result.localCrumbs];
+        const section = link.querySelector('.search-hit-section');
+        if (meta?.section) {
+          section.textContent = meta.section;
+          section.hidden = false;
+        }
+        const title = result.anchor ? result.pageCrumbs.at(-1) || result.title : result.title;
+        link.querySelector('.search-hit-title').textContent = title;
+        const trail = meta?.trail ?? result.pageCrumbs.slice(0, -1);
+        const local = result.localCrumbs;
+        const context = [...trail, ...(local[0] === title ? local.slice(1) : local)];
         entry.querySelector('.search-hit-type').textContent = context.join(' › ');
         entry.querySelector('.search-hit-description').textContent = result.snippet;
         fragment.append(entry);
@@ -142,7 +150,7 @@ export function initSearch({i18n, highlighter}) {
       requestAnimationFrame(() => requestAnimationFrame(() => {
         if (!isCurrent()) return;
         loadHighlighter().then(Mark => {
-          if (Mark && isCurrent()) new Mark(entries).mark(query);
+          if (Mark && isCurrent()) new Mark(entries).mark(query.replaceAll('"', ''), {exclude: ['.search-hit-section']});
         }).catch(console.warn);
       }));
     }

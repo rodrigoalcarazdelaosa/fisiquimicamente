@@ -1,0 +1,13 @@
+{{- $page := . -}}
+{{- $ancestors := $page.Ancestors.Reverse -}}
+{{- $parent := $page.Params.breadcrumb_parent -}}
+{{- /* Author terms are mounted under the taxonomy, but belong to the team in navigation. */ -}}
+{{- if and (eq $page.Kind "term") (eq $page.Type "authors") -}}
+  {{- $parent = "/equipo" -}}
+{{- end -}}
+{{- with $parent -}}
+  {{- with $page.Site.GetPage . -}}
+    {{- $ancestors = .Ancestors.Reverse | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $ancestors -}}

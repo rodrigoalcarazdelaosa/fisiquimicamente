@@ -282,7 +282,7 @@ class Build:
             raise ValueError(f"{lang}/{name}: {error}") from error
         chunks = [chunk[2] for chunk in index.get("chunks") or []]
         self.search_index[lang] = dict(inventory, chunks=sorted(chunks))
-        files = chunks + (index.get("recordBuckets") or [])
+        files = chunks + (index.get("recordBuckets") or []) + (index.get("metaBuckets") or [])
         if index.get("facetsFile"):
             files.append(index["facetsFile"])
         return name, destinations, {f"/_search/{file}" for file in files}

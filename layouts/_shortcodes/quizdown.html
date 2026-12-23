@@ -1,9 +1,10 @@
 {{ $_hugo_config := `{ "version": 1 }` }}
 <div class="quizdown-block">
   <div class="quizdown" tabindex="-1" data-quizdown-pending>
-    <div class="quizdown-source">
+    {{/* Quizdown parses Markdown line breaks after HTML minification. */}}
+    <pre class="quizdown-source">
     {{ .Inner }}
-    </div>
+    </pre>
   </div>
   <p class="quizdown-status mb-0" role="status"></p>
   <button type="button" class="quizdown-retry btn btn-primary mt-2" hidden></button>

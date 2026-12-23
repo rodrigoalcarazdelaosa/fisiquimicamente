@@ -1,0 +1,1 @@
+{{- return (resources.Get "js/theme-init.js" | js.Build (dict "minify" hugo.IsProduction)) -}}

@@ -203,6 +203,24 @@ async function keyboard(site) {
   assert.equal((await links(page))[0], first);
 }
 
+async function sections({ page, lang, goto }) {
+  const [query, title, labels] = {
+    es: ['disoluciones', 'Disoluciones', ['Apuntes', 'Diapositivas', 'Prácticas de laboratorio']],
+    ca: ['estructura de la matèria', 'Estructura de la matèria', ['Apunts', 'Diapositives']],
+    en: ['projectile motion', 'Projectile Motion', ['Notes']],
+  }[lang];
+  await goto('/?q=' + encodeURIComponent(query));
+  await announcedResults(page);
+  const hits = page.locator('.search-hit').filter({ has: page.locator('.search-hit-title', { hasText: title }) });
+  for (const label of labels) {
+    const hit = hits.filter({ has: page.locator('.search-hit-section', { hasText: label }) }).first();
+    assert.ok(await hit.locator('.search-hit-section').isVisible(), label);
+    assert.match(await hit.locator('.search-hit-type').textContent(), /Bach|Batx|year-olds/);
+  }
+  await submit(page, '"' + query + '"');
+  assert.ok(await resultLinks(page).first().isVisible());
+}
+
 async function pagination(site) {
   const { page, broadTerm, origin } = site;
   await site.goto();
@@ -267,7 +285,7 @@ async function recovery(site) {
   const retry = page.locator('#search-retry');
   for (const [pattern, invalid] of [
     [/\/_search\/client\./, false], [/\/_search\/meta\.json$/, false],
-    [/\/_search\/c_/, false], [/\/_search\/meta\.json$/, true],
+    [/\/_search\/m_/, false], [/\/_search\/c_/, false], [/\/_search\/meta\.json$/, true],
   ]) {
     site.intercept(async (route, path) => {
       if (!pattern.test(path)) return false;
@@ -370,7 +388,7 @@ for (const [name, type] of Object.entries({ chromium, firefox, webkit })) {
       ? { channel: process.env.SEARCH_CHROMIUM_CHANNEL } : {});
     t.after(() => browser.close());
     for (const lang of Object.keys(editions)) {
-      const scenarios = [keyboard, pagination, resultCounts];
+      const scenarios = [keyboard, sections, pagination, resultCounts];
       if (lang === 'es') scenarios.push(recovery, delayedSearch, composition, rapidTyping);
       for (const scenario of scenarios) {
         await t.test(`${lang} ${scenario.name}`, { timeout: 20_000 }, async () => {
